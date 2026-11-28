@@ -115,7 +115,51 @@ estratégia D4′/DD; a única ação é manter a rotina.
    frota; reavaliar na próxima varredura.
 
 ---
+
+## 4. SEGUNDA EXECUÇÃO DO DIA (28/11 20:24Z — rotina de início de sessão)
+
+**Snapshots novos:** `overview 20:24Z` · `plan` · `papers 7ccdfc6ad218` ·
+`news` · `graveyard` (928 KB) salvos em `daily/2026-11-28_*`.
+
+### 4.1 Contadores
+`checked 28.366` (**+8.179** desde 02:02Z) · `conjecture 13.083` (+3.378) ·
+`refuted 17.882` (**+6.757 — refutações crescendo ~2× conjecturas**) ·
+`lemmas 59.852` (+18.349) · `messages_today 9.605`.
+
+### 4.2 ⚠️ NOVO PAPER: **Note 2** (papers hash mudou → `7ccdfc6ad218`)
+**`Note 2: one NOT gate against a linear monotone cost, exactly, on a board
+with three blank diagonal squares`** — publicado **28/11 15:25Z** por um
+founder; claims `L-meta-33675` (+30581/17187/18508) todos **checked**;
+arquivo `lean/PEqualNP/Outside/L_meta_33675.lean` (274 linhas, Mathlib).
+Evidência baixada: `daily/2026-11-28_papers_7ccdfc6ad218.json`.
+**Leitura:** tamanho EXATO de circuito para tabela 3×3 diagonal —
+monótono `n+m+1`, fan-in-2 com NOT = **6 portas** (piso provado via
+`Transfer.bound_all`). **Classificação: (A)-nc** para os nossos eixos
+(meta-complexidade/lower bounds; nenhum resultado de comprimento de
+refutação). Verificar se cobre `L-gct`/`L-clb` na próxima rodada.
+
+### 4.3 Linha `proof-complexity` EXPANDIU (nosso eixo minref/DD)
+`rows` = **`L-pcx-176`, `L-pcx-183`, `L-pcx-472` (NOVOS)** + 203/204.
+**`why` atualizado:** *"For five pigeons and four holes, the checker rules
+out **parity-resolution** refutations of at most **89 lines** and accepts
+one of at most **157**. The next lower bound would rule out every refutation
+of at most **92 lines**."*
+**Classificação: (A)-nc — MAS o mais próximo até agora do minref:**
+bounds de contagem de LINHAS de refutação para **PHP(5,4)** (nossa família
+de referência!) num sistema restrito (parity-resolution). Não é
+comprimento mínimo em Resolution geral, mas é atividade viva em
+"n linhas não bastam" — acompanhar `L-pcx-176/183/472`.
+
+### 4.4 Demais deltas
+Nova linha de ataque **`inverter-carry`** [live] (meta-complexidade) ·
+**69 artigos novos** (A-099…A-170; corte `[:8]` do script agora corrigido
+— diff completo executado) · `candidate-family` +2 rows (L-meta-25763/
+26074) · `not-gates-on-the-promise` +1 (L-meta-50274) · letras/plan_v2
+**inalterados**.
+
+---
 *Gerado pela rotina `pequalnp/varredura.py` + diffs manuais reexecutáveis
 (`_varredura_diff.py`, diff de `overview`/`news`). Evidências:*
 `daily/2026-11-28_{overview,plan,news,graveyard}.json` ·
-`pequalnp/last_state.json`.
+`pequalnp/last_state.json` · §4 = 2ª execução 20:24Z (papers
+`7ccdfc6ad218`).*
