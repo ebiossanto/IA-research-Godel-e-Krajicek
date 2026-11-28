@@ -1,6 +1,6 @@
 # PLANO DE PESQUISA E DESENVOLVIMENTO — Gödel · Krajíček · Sistemas Complexos
 
-**Data:** 19/11/2026 · **Autor:** Euzebio Soares (ebiossanto)
+**Data:** 19/11/2026 · **Última atualização:** 28/11/2026 · **Autor:** Euzebio Soares (ebiossanto)
 **Propósito:** documento-mestre único que (1) resume o desenvolvimento do trabalho,
 (2) lista as **questões respondidas** e as **a responder**, (3) organiza o **plano de
 P&D** priorizado, e (4) aponta o estado do ambiente (detalhes em
@@ -43,11 +43,14 @@ honestidade de escopo (nível Ten-Proofs N0–N4).
 | 5–10 | 22/09–12/10/2026 | Experimentos 10/13, RCS confirmada+robusta, PPR-2/CC-Θ, Lean PR15–PR27, revisões externas | evolução incremental |
 | 11 | 10–12/10/2026 | **Campanha DD_P** — frentes A–N + N2/C2/Q2; lacuna verbatim; Teorema K; `C_{N_s}≡⊥` (cond.); nota editorial **ENVIADA 11/10 18:14** → **resposta parcial 12/10 (Q1: `i₀` ∈ `Log(M')`; Q2–Q4 pendentes)** | **SIM** — foco no Problema 2.1 |
 | 12 | 13/10/2026 | **Frontier/FCT** — motor fractal 5/5; descobertas D1–D6; frentes N3/C2-O1-O5 iniciadas; commits `317886d`…`f12e324` | ampliação experimental |
-| 13 | **19/11/2026 (hoje)** | Reanálise + **restauração do ambiente** (ver §6): Git, sympy, Julia, Lean, PATH; `lake build` **VERDE** reproduzido | — |
+| 13 | **19/11/2026** | Reanálise + **restauração do ambiente** (ver §6): Git, sympy, Julia, Lean, PATH; `lake build` **VERDE** reproduzido | — |
+| 13.9–13.11 | **20–27/11/2026** | Frente N3 movimento (ii) H-separ; via LP da família alternante **retraída** (Teorema Nec); **docs 34** (τ k↑: H_t1 89,4% confirmada, H_t2 refutada) e **35** (séries em b: **H_b2 anti-persistência confirmada**); linter prosa×Lean P1–P10 (ciclo DDP r1–r5); rotina **pequalnp** instituída (AGENTS §4); varreduras `openai_math`/`varredura_web` | evolução + **infraestrutura de rotina** |
+| 14 | **28/11/2026** | **Dia das integrações de repositórios:** 6 fontes externas extraídas com proveniência+referee (`motor_fractal_rea`, `lab_sistemas_complexos`, `transicao_dupla` → **D1 corrigido**, `espectro_limiares`, `openai_math`, **`caos_lyapunov`** = 3 repos da linha irmã dinâmica); PAT exposto removido do repo público; `varredura.py` corrigido (8/24→24/24); **INDICE v6.47, EVOLUCAO Fase 14**; referee `caos_lyapunov` achou **correlação estruturalmente cega** no repo irmão | **documentação das lacunas FECHADA** |
 
-**Lacunas de documentação conhecidas (a fechar):** `INDICE.md` ainda marca v6.17
-(não indexa a campanha frontier/Z3/DRAT/ω); `EVOLUCAO_PROJETO.md` encerra na Fase 11.8
-(fases 12–13 ausentes). Ambas entram no horizonte Imediato do §5.
+**Lacunas de documentação:** ~~`INDICE.md` v6.17 / `EVOLUCAO` Fase 11.8~~ →
+**FECHADO** (INDICE **v6.47** + EVOLUCAO **Fase 14** em 28/11). **Resta:**
+sincronizar `CONTRIBUICOES_DO_PROJETO.md` e este plano com docs 34/35 +
+integrações (feito nesta atualização de 28/11).
 
 ---
 
@@ -77,6 +80,10 @@ honestidade de escopo (nível Ten-Proofs N0–N4).
 | Z3 real (12–13/10) | PPR-3 **216/216**, DRAT **216/216**, hardness `s_Res=21.2` vs `s_EF=17.0` |
 | Cadeia ordinal ω | `T_ω=PA+RFN^ω`, δ→0 uniforme — convergência SIM |
 | Motor fractal (FCT) | **5/5 PASS**; 24 records; **19/11: `lake build` reproduzido (4 jobs)** |
+| **τ k↑ (doc 34, 26/11)** | **H_t1 CONFIRMADA 118/132 = 89,4%** · H_t2 REFUTADA (0/2) com leitura dupla · **ASSERT 0/396** · lacuna `drat−minref` 1,79→3,47→4,49 ((P) descritivo) |
+| **Séries em b (doc 35, 27/11)** | **H_b2 CONFIRMADA: minref(lex b) ANTI-PERSISTENTE** (D=−0,243, 14/16 σ's, n=16) · H_b1 16/32 · H_b3 candidata (C) · **ASSERT 0/904** |
+| **Integrações 28/11 + rotina diária** | 6 fontes extraídas com referee; `varredura.py` 24/24; **Note 2** do pequalnp detectado no mesmo dia |
+| **Referee `caos_lyapunov` (28/11)** | **`corr(grau,DRAT)=0,00` refutada como evidência** — 180 pts = 30 instâncias ×6, medição não usa o certificado (achado (P) nosso sobre dado alheio) |
 
 ### 3.3 Campanha DD_P (Eixo 2) — DD1–DD14
 
@@ -117,7 +124,7 @@ honestidade de escopo (nível Ten-Proofs N0–N4).
 | # | Questão | Bloqueia | Via |
 |---|---|---|---|
 | **P0.1a** | ✅ **Q1 RESPONDIDO (12/10/2026):** `i₀` é comprimento de elemento de `M'` → `i₀ ∈ Log(M')` (leitura **(A)**) | remove o "blocked on Q1" de **M.2** (leitura (P) do dossiê) e fecha o escopo de **N** via (A); Q2–Q4 seguem decidindo leitura (i)/(iii), convenção de código e Condition 1 | `CARTA_FINAL_RECEBIDA.md` (e-mail de 12/10/2026 14:48 UTC) |
-| **P0.1b** | **Q2–Q4 PENDENTES** — range de `τ_N` (condiciona **C2**), divergência hip, container H3 | C2/DD_{Res(k)} e leituras restantes | **follow-up curto devido** — janela de 2–4 semanas **vencida** (5+ semanas em 19/11) |
+| **P0.1b** | **Q2–Q4 PENDENTES** — range de `τ_N` (condiciona **C2**), divergência hip, container H3 | C2/DD_{Res(k)} e leituras restantes | **follow-up curto devido** — janela de 2–4 semanas **vencida** (6+ semanas em 28/11) |
 | **P0.2** | **Auditoria externa independente** de `DD_Res ∈ P` e frentes G–N | credibilidade (N4 Ten-Proofs); prioridade nº 1 da avaliação 12/10 | dossiê pronto: `krajicek_ddp/AUDITORIA_EXTERNA_DDRES_G-N.md` |
 
 ### P1 — frentes internas em andamento (próximo passo ativo)
@@ -125,7 +132,7 @@ honestidade de escopo (nível Ten-Proofs N0–N4).
 | # | Questão | Status atual | Próximo passo concreto |
 |---|---|---|---|
 | **P1.1** | **N3:** construir `(∗′)` por compacidade (canto `χ≡⊤`) | **rodada2 (20/11): movimento (ii) EXECUTADO** — H-separ mecanismo **(P) executável** (`gk_dd_cert`), acoplamento C2 desacoplado, lema de constantes (P), regressão `n3_hsepar_*` commitada; **restam: lift §2.4 ((C): (S3)+(S4) produzem χ_⊥?) + Q4/H-χ (externo)** | `krajicek_ddp/N3_construction_compactness_chi_top.md` §7 |
-| **P1.2** | **C2:** fechar o algoritmo `DD_{Res(k)}` — obrigações **(O1)–(O5)** | **r2 (19/11): (G1) CONTRAEXEMPLO verificado** (candidato r1 retraído) → **C2.2′ TEOREMA (P) linha-puro**; C2.2 original segue **(C)** com evidência negativa; próximo: **critério-LP na família alternante** (`gk_alternating_family.py`) | `krajicek_ddp/C2_r2_G1_contraexemplo.md`, `gk_c2_projection_sim.py` |
+| **P1.2** | **C2:** fechar o algoritmo `DD_{Res(k)}` — obrigações **(O1)–(O5)** | **r2 (19/11): (G1) CONTRAEXEMPLO verificado** (candidato r1 retraído) → **C2.2′ TEOREMA (P) linha-puro**; ~~critério-LP~~ **EXECUTADO e RETRAÍDO (19/11, P1.3)** → **C2.2 (promessa fraca) = única via `(C)` restante**; texto exato [K19 5.7] obtido | atacar C2.2 com as regras de `Res(k)` (Garlík CCC2024 §2) — `krajicek_ddp/C2_r2_G1_contraexemplo.md`, `C2_K19_5_7_TEXTO_EXATO.md` |
 | **P1.3** | **C2.3:** família **alternante** (exatamente 1 lado insat, alternando com γ) | **TESTE LP EXECUTADO (19/11)** — `(C)` → **RETRAÇÕES**: candidato `(γ,REF_t)` não alterna p/ t poli (0/92) + **Nec** (lado difícil ⟹ π impuro) → **via LP retraída p/ rota negativa**; via C2.2 (promessa fraca) permanece (C) | `krajicek_ddp/C2_LP_familia_alternante.md` (+referee), `gk_alternating_family.py` |
 | **P1.4** | **Q2.4:** fonte **Σ₁** para a hierarquia de velocidade | ✅ **VARREDURA EXECUTADA (19/11)** — `(C)` → **candidatas A/B qualificadas** (`Q2.4_fonte_SIGMA1_K19_KP90.md` + referee r1); K19 caps.9/17 = setup/FI; fonte real = Pudlák §6–§7; **pendências A1/A2/A5 bloqueiam o 1º limite inferior** |
 | **P1.5** | **Rota B:** Φw* com padding w* (definability + FGH) | aberta | `FoundationBridge/` — especificar Φ e provar pad-Prf |
@@ -148,7 +155,7 @@ honestidade de escopo (nível Ten-Proofs N0–N4).
 | P3.1 | **D1′** quantização PFA: varrer m∈{2..7}, n∈{4,8,16}, bootstrap de ρ_c empírico | coincidir com 1/4? → dado `gk_fractal_phase_transition.csv` |
 | P3.2 | **D2′** detector ordem de grupo (abeliano vs não) via cross-validation | acurácia + β, ρ |
 | P3.3 | **D3′** predição de colapso em `cpu_timeseries` reais | H ajustado vs colapso 24h seguintes |
-| P3.4 | **D4′** ponte prova→fractal | ✅ **EXECUTADO v1 (19/11)** — `28_PONTE_PROVA_FRACTAL_D4.md`: 188 UNSAT reais; **D_H separa `php` (4/4 IC exclui0, raw+log1p)** = regime de crescimento; Res-vs-EF **deferido**; v2: anti-quantização, séries τ maiores |
+| P3.4 | **D4′** ponte prova→fractal | ✅ **LINHA COMPLETA v1→r6 + doc 34 + doc 35 (26–27/11)** — `saltos` **3/3 Bonferroni em 4 rodadas**, boxdim **6/6**, método percentil-estratificado calibrado, MDE 0,014–0,042, **0 asserts** (396+904); próximos: H_b3 pré-registrada, código Gray, nota de cancelamento; **H_C2 (EF) deferido** |
 | P3.5 | **D5′** perfil fractal da cadeia ω (η_n → H) | H→1 (persistência transfinite)? |
 | P3.6 | Validar `P₉₉ = P^ideal(1+ρ/(1−ρ)·p²)` contra telemetria real | erro relativo |
 
@@ -156,12 +163,14 @@ honestidade de escopo (nível Ten-Proofs N0–N4).
 
 | # | Item | Regra |
 |---|---|---|
-| P4.1 | Atualizar `INDICE.md` → v6.18+ (indexar frontier/Z3/DRAT/ω/N3/C2) | gap declarado em `ONDE_ESTAMOS` §2.4 |
-| P4.2 | Atualizar `EVOLUCAO_PROJETO.md` → Fases 12–13 | idem |
-| P4.3 | Regenerar `gk_lean_bridge.py` (JSON stale diz False; build real é verde) | substituir por verificador baseado no output do lake |
+| P4.1 | ~~Atualizar `INDICE.md`~~ ✅ **FEITO — v6.47** (28/11: frontier/Z3/DRAT/ω/N3/C2 + 6 fontes externas indexadas) | gap de `ONDE_ESTAMOS` §2.4 **fechado** |
+| P4.2 | ~~Atualizar `EVOLUCAO_PROJETO.md`~~ ✅ **FEITO — Fases 12–14** (28/11) | idem |
+| P4.3 | ~~Regenerar `gk_lean_bridge.py`~~ ✅ **FEITO (19/11)** — v2 `#print axioms`; JSON com dados reais (build verde, 2 sorry documentados) | verificar stale em toda troca de toolchain |
 | P4.4 | MathOverflow — **só com confirmação do autor** | rascunho `27_MATHOVERFLOW_PERGUNTA.md` |
 | P4.5 | Busca bibliográfica especializada de δ/RBT/ρ_b/FP-K | antes de qualquer claim de novidade |
 | P4.6 | Publicar apenas com resultado formal verificado + auditoria externa | `CONTINUIDADE` §6.4 |
+| P4.7 | ~~Sincronizar `CONTRIBUICOES` + `PLANO`~~ ✅ **FEITO em 28/11** (docs 34/35 + integrações incorporados) | era o gap P3 #12 |
+| P4.8 | **Revisão de sobreposição `MATH_CODE_MAP` × claims-lint** antes de adotar o padrão no `FERRAMENTAS.md` | pendência B3 do referee `caos_lyapunov` |
 
 ---
 
@@ -174,38 +183,56 @@ honestidade de escopo (nível Ten-Proofs N0–N4).
 2. ✅ **`lake build` reproduzido** (4 jobs, 2 sorry documentados).
 3. ~~Verificar resposta de Krajíček~~ ✅ **propagado em 19/11** (P0.1a: Q1
    respondido 12/10; P0.1b: Q2–Q4 pendentes) — **próximo: follow-up curto
-   para Q2–Q4** (janela de 2–4 semanas vencida).
-4. **Fechar lacunas de documentação:** INDICE v6.18, EVOLUCAO Fase 12–13 (P4.1/P4.2).
-5. **Regenerar `gk_lean_bridge.py`** (P4.3).
-6. **Commit seletivo** dos artefatos novos (separar fixes de ambiente vs pesquisa).
+   para Q2–Q4** (janela de 2–4 semanas vencida, **6+ semanas em 28/11**).
+4. ~~Fechar lacunas de documentação~~ ✅ **FECHADO em 28/11:** INDICE
+   **v6.47**, EVOLUCAO **Fase 14**, `CONTRIBUICOES` + `PLANO`
+   sincronizados (docs 34/35 + 6 integrações).
+5. ~~Regenerar `gk_lean_bridge.py`~~ ✅ **FEITO (19/11, P4.3).**
+6. ✅ **Commit seletivo** — 12 commits de 28/11 (varredura/integrações
+   separados de pesquisa); working tree limpo.
+7. **NOVO — rotina diária ativa:** `pequalnp/varredura.py` no início de
+   cada sessão (2ª execução de 28/11 pegou **Note 2** +
+   `L-pcx-176/183/472`).
 
 ### H1 — Curto prazo (1–3 semanas)
 
-7. **Enviar 1ª via da auditoria externa** (P0.2) — parar de acumular conjecturas   (determinação da avaliação 12/10: *obter auditoria, não adicionar resultados*).
-8. **Frente N3** — `(∗′)` por compacidade (P1.1).
-9. ~~Varredura [K19 5.7] + K19 caps 9/17 + KP90 (P1.2/P1.4)~~ — **P1.4 FEITO
-   em 19/11** (`Q2.4_fonte_SIGMA1_K19_KP90.md`: candidatas A/B, K19 caps.9/17 =
-   setup/FI); **P1.2 TEXTO EXATO OBTIDO em 19/11** (`C2_K19_5_7_TEXTO_EXATO.md`:
-   regras de `Res(k)` via Garlík CCC2024 §2) — **resta r2: (G1) conflito de
-   demandas + (G2) pureza `Res(k)`**.
-10. ~~Rodar D4′ (ponte prova→fractal, P3.4)~~ ✅ **FEITO em 19/11** —
-    `28_PONTE_PROVA_FRACTAL_D4.md` (+referee r1): seed+hash+comando congelados;
-    H_C1 confirmada como separação de regime; pendências v2 no referee §B.
+8. **Enviar 1ª via da auditoria externa** (P0.2) — parar de acumular conjecturas
+   (determinação da avaliação 12/10: *obter auditoria, não adicionar resultados*).
+9. **Follow-up Q2–Q4 a Krajíček** (P0.1b) — curto, 3 perguntas.
+10. **Frente N3** — lift §2.4 ((C): (S3)+(S4) produzem χ_⊥?) + Level-2
+    model-checker de `T_S^χ` (P1.1).
+11. ~~Varredura [K19 5.7] + K19 caps 9/17 + KP90 (P1.2/P1.4)~~ — **P1.4 FEITO
+    em 19/11** (`Q2.4_fonte_SIGMA1_K19_KP90.md`: candidatas A/B, K19 caps.9/17 =
+    setup/FI); **P1.2 TEXTO EXATO OBTIDO em 19/11** (`C2_K19_5_7_TEXTO_EXATO.md`:
+    regras de `Res(k)` via Garlík CCC2024 §2) — **resta C2.2 via promessa
+    fraca (única via `(C)`)**.
+12. ~~Rodar D4′~~ ✅ **v1–r6 + doc 34 + doc 35 FEITOS** — linha
+    **consolidada**; **próximos da linha:** (a) **H_b3 pré-registrada**
+    (polaridade minref−drat); (b) série em **código Gray**; (c) nota
+    interpretativa (alternância cancela em média → médias planas do doc 34);
+    monitorar z0/flags %exato; **H_C2 (EF) permanece deferido**.
+13. **Revisão B3** — sobreposição `MATH_CODE_MAP`×claims-lint antes de
+    tocar `FERRAMENTAS.md` (P4.8).
 
 ### H2 — Médio prazo (1–3 meses)
 
-11. Fechar **C2 (O1)–(O5)** e família alternante (P1.2/P1.3).
-12. **Rota B** Φw* (P1.5) + avançar Foundation/Mathlib.
-13. Datasets institucionais do motor fractal (Bridge/Bullwhip/Nonabelian/Stochastic/Entropy)
-    + validação P₉₉ (P3.6).
-14. Busca bibliográfica de novidade (P4.5); só então rascunho de submissão.
+14. Fechar **C2.2** (promessa fraca = única via `(C)`; O1–O5) — a família
+    alternante já foi **fechada/retraída** (P1.3).
+15. **Rota B** Φw* (P1.5) + avançar Foundation/Mathlib.
+16. Datasets institucionais do motor fractal (Bridge/Bullwhip/Nonabelian/Stochastic/Entropy)
+    + validação P₉₉ (P3.6); testes D1′ (`ρ*=1/16`, `ρ_{1/2}=1/4` com a leitura
+    corrigida do `transicao_dupla/`).
+17. Busca bibliográfica de novidade (P4.5); só então rascunho de submissão.
+    **Condicionada (C) de `caos_lyapunov`:** benchmark Tseitin de órbitas
+    (3 condições do referee B4) — só após B3/P4.8.
 
 ### H3 — Largo prazo (3–6+ meses)
 
-15. Responder às frentes P2 (R3, transferência, ρ_b, RCS generalizada) — exigem PA real
+18. Responder às frentes P2 (R3, transferência, ρ_b, RCS generalizada) — exigem PA real
     ou novo modelo.
-16. Submissão condicionada: auditoria externa ✓ + resultado formal verificado ✓.
-17. Manter cadência de *referee hostile* interno por entrega (invariante do método).
+19. Submissão condicionada: auditoria externa ✓ + resultado formal verificado ✓.
+20. Manter cadência de *referee hostile* interno por entrega (invariante do método)
+    + rotina diária pequalnp (AGENTS §4).
 
 ### Critérios de sucesso por entrega (Ten-Proofs)
 
@@ -216,12 +243,12 @@ de máquina → N3 meta-verificação → N4 externa**; nível não executado = 
 
 ## 6. Ambiente — resumo (detalhe em `AMBIENTE_E_FERRAMENTAS.md`)
 
-| Ferramenta | Estado (19/11/2026) | Nota |
+| Ferramenta | Estado (19/11/2026; reconfirmado 28/11) | Nota |
 |---|---|---|
-| Git 2.56 | ✅ | `safe.directory` **corrigido hoje**; remoto = GitHub oficial |
-| Python 3.15.2 | ✅ | z3 5.4.1, sympy 1.14.0 (**restaurado**), numpy/pandas/scipy/matplotlib, psutil, **pysat (instalado hoje)** |
-| Julia 1.10.2 | ✅ | **restaurada hoje** (`julia.exe` faltava); no PATH |
-| Lean 4.34 + elan + Lake 5.0 | ✅ | toolchain baixada hoje; **`lake build` verde** |
+| Git 2.56 | ✅ | `safe.directory` **corrigido em 19/11**; remoto = GitHub oficial |
+| Python 3.15.2 | ✅ | z3 5.4.1, sympy 1.14.0 (**restaurado**), numpy/pandas/scipy/matplotlib, psutil, **pysat**; 28/11: `pytest` 26/26 reproduzido em clone externo |
+| Julia 1.10.2 | ✅ | restaurada em 19/11; no PATH |
+| Lean 4.34 + elan + Lake 5.0 | ✅ | toolchain 4.34 (projeto) + **4.35 baixada em 28/11** (requisito dos repos externos); `lake build` verde |
 | Node 22.23 / GitHub CLI / choco | ✅ | presentes |
 | winget | ❌ indisponível | usar **choco** ou zips manuais |
 | cvc5, LTspice, FreeFEM, Sage, GeoGebra | ❌ não instalados | **opcionais** (FCT/hardware) — instalar sob demanda |
@@ -255,4 +282,6 @@ Git configurado com exceção de diretório seguro.
 
 ---
 
-*Documento vivo — atualizar a cada mudança de horizonte. Índice canônico: `INDICE.md`.*
+*Documento vivo — atualizar a cada mudança de horizonte. Índice canônico:
+`INDICE.md`. **Última sincronização: 28/11/2026** (v6.47 — cobre docs 34/35,
+Fase 14, 6 integrações de fontes e a rotina diária pequalnp).*

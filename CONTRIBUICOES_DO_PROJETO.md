@@ -1,8 +1,10 @@
 # CONTRIBUIÇÕES DO PROJETO — Gödel · Krajíček · Sistemas Complexos
 
-**Data:** 19/11/2026 · **Autor:** Euzebio Soares (ebiossanto) · **Status:**
-síntese das descobertas e contribuições do projeto para as áreas estudadas.
-**Documento vivo** — atualizar a cada nova entrega.
+**Data:** 19/11/2026 · **Última atualização:** 28/11/2026 (docs 34/35 +
+integrações de 6 fontes externas + rotina pequalnp) · **Autor:** Euzebio
+Soares (ebiossanto) · **Status:** síntese das descobertas e contribuições do
+projeto para as áreas estudadas. **Documento vivo** — atualizar a cada nova
+entrega.
 
 > **Taxonomia (AGENTS.md §2):** **(A)** = literatura · **(P)** = próprio ·
 > **(C)** = conjectura/programa · **retr** = retraído.
@@ -31,6 +33,9 @@ síntese das descobertas e contribuições do projeto para as áreas estudadas.
 | 1.6 | **Ponte prova→fractal (D4′) — linha completa v1→r6 (6 rodadas)**: v1 D_H **separa** por **regime de crescimento** (4/4 IC95) e **refutou** "prova dura = mais fractal"; v2/r2 mínimos canônicos + TOST; r3 métrica **pré-registrada**; r4 **diagnóstico do bootstrap** (viés de bloco fixo medido); r5 **`saltos` confirmado 3/3 Bonferroni** + método percentil-estratificado **selecionado por calibração** (tipo-I 0,075; incidência 33%→4,4%); r6 estratos **exatos** do `relinc` + **boxdim 6/6** + Cochran **sem tendência** (4 rodadas) + MDE 0,014–0,042 — inferência **consolidada** | **(P)+(C)** | N1+N2, referees r1–r6 — primeira linha de medição fractal de refutações `Res(k)`/τ reais com método e régua calibrados |
 | 1.7 | **Primeiras refutações reais da família `τ(g)ᵦ` medidas** (DRAT via Cadical195) | **(P)** | N2 (19/11) |
 | 1.8 | **`Log(M[G]) = Log(M)`** no forcing de Kra95/98 → **`(F-b')` refutado**; errata 9.4.2; **obstrução ZFC** (`T_PV`+falsificador+`(F-sent)` é falso → correção `2.1→(F-sent)` é alvo de reductio) | **(P)** | RECOMENDADO |
+| 1.9 | **τ k↑ (doc 34): `minref_deep` estende o minref para n>6** — **H_t1 CONFIRMADA 118/132 = 89,4%**; H_t2 **REFUTADA (0/2)** pela regra com leitura dupla obrigatória (contrastes inconclusivos, MDE 0,53/0,59); **0 asserts em 396**; médias minref **planas** (6,95/6,71/6,82) vs **drat crescente** (8,74/10,18/11,31) → **lacuna 1,79→3,47→4,49 = (P) descritivo, candidata (C) não-claim**; fronteira %exato 100/89/42 | **(P)+(C)** | EXECUTADO (26/11) — R1 aprovado com 4 condições de redação |
+| 1.10 | **Séries em b (doc 35): H_b2 CONFIRMADA — minref(lex b) ANTI-PERSISTENTE** para σ fixo (D=−0,243 [−0,365;−0,109] percentil + BCa concordante, dirn=−1, n=16, 14/16 σ's no sinal) — 3ª rodada da série `saltos`; **H_b3 candidata (C)**: D_minref −0,23 vs D_drat **+0,80** (polaridades opostas, sem verbo); **0 asserts em 904** | **(P)+(C)** | EXECUTADO (27/11) — R1 aprovado com 4 condições (escopo: σ's sem minref≥8 = 16/32) |
+| 1.11 | **Cross-check externo (fraco) da tese "instância domina tamanho de prova":** `corr(cláusulas, DRAT)=0,96` em n=30 instâncias Tseitin de órbitas (repo irmão `caos_lyapunov/`) — **contexto (A)-nc com caveat do referee B2** (6 tamanhos de CNF, relação quase tautológica); **`corr(grau)=0,00` é estrutural, NÃO é evidência** (o certificado nunca entra na medição) | **(A)-nc** | REFEREE r1 (28/11) — não citar como apoio do doc 34 |
 
 ---
 
@@ -104,6 +109,18 @@ síntese das descobertas e contribuições do projeto para as áreas estudadas.
    ponto-a-ponto; pacote de auditoria pronto.
 5. **Retrações como resultado de primeira classe** — o que não funciona fica
    documentado e fechado, não escondido.
+6. **Integração de fontes externas com proveniência + referee próprio**
+   (28/11): 6 repositórios/linhas externos extraídos com SHAs, classificação
+   (A)/(P)/(C) e log `*_referee.md` — `motor_fractal_rea/`,
+   `lab_sistemas_complexos/`, `transicao_dupla/` (corrigiu o D1),
+   `espectro_limiares/`, `openai_math/`, `caos_lyapunov/` (3 repos; achado
+   do referee: correlação estruturalmente cega = **prova de que o referee
+   próprio pega claim alheio**).
+7. **Rotina diária pequalnp** (`pequalnp/varredura.py`, AGENTS §4): diff
+   versionado com evidências em `daily/` + classificação por eixo —
+   28/11 pegou Note 2 publicado e `L-pcx-176/183/472` (bounds de linhas
+   em parity-resolution p/ PHP(5,4) = atividade viva mais próxima do
+   minref).
 
 ---
 
@@ -123,13 +140,25 @@ síntese das descobertas e contribuições do projeto para as áreas estudadas.
 
 ## 8. Maior alavanca de valor (hoje)
 
-> **Externa:** (i) auditoria de `DD_Res∈P` + frentes G–N (dossiê pronto);
-> (ii) follow-up Q2–Q4 a Krajíček (janela de 2–4 semanas vencida há 5+).
-> É o que transforma "RECOMENDADO" em credibilidade de campo — e é o
-> horizonte **H0/H1** do `PLANO_PESQUISA_E_DESENVOLVIMENTO.md`.
+> **Externa:** (i) auditoria de `DD_Res∈P` + frentes G–N (dossiê pronto
+> desde 12/10 — **prioridade nº 1 inalterada**); (ii) follow-up Q2–Q4 a
+> Krajíček (janela de 2–4 semanas vencida **há 6+** em 28/11). É o que
+> transforma "RECOMENDADO" em credibilidade de campo — e é o horizonte
+> **H0/H1** do `PLANO_PESQUISA_E_DESENVOLVIMENTO.md`.
+>
+> **Interna (semanas):** continuação da linha D4′ (H_b3 pré-registrada,
+> série em código Gray, nota da cancelação em média — ver
+> `35_SERIES_EM_B.md` §pendências) e N3 (lift §2.4 + Level-2).
+>
+> **Documental (fechada em 28/11):** lacunas INDICE/EVOLUCAO cobertas
+> (v6.47 + Fase 14); **resta** sincronizar este documento e o
+> `PLANO_...` (era o gap P3 #12).
 
 ---
 
-*Documento vivo — atualizar a cada nova entrega. Gerado em19/11/2026 a partir
-de `INDICE.md` v6.24, `EVOLUCAO_PROJETO.md` (Fases1–13.8) e os relatórios de
-referee das frentes C2/DD_P/Frontier.*
+*Documento vivo — atualizar a cada nova entrega. Gerado em 19/11/2026 a partir
+de `INDICE.md` v6.24, `EVOLUCAO_PROJETO.md` (Fases 1–13.8) e os relatórios de
+referee das frentes C2/DD_P/Frontier; **atualizado em 28/11/2026** (Fases
+14 + docs 34/35 + integrações `INDICE` v6.47).* — **Estado das
+credibilidades (28/11): N4 externo = 0 de todas as frentes; única
+validação externa parcial = resposta de Krajíček (Q1).**
