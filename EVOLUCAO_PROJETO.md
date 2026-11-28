@@ -4,7 +4,7 @@
 **Projeto:** IA-research-Godel-e-Krajicek
 **Autor:** Euzebio Soares
 **Data da primeira versão:** Setembro 2026
-**Última atualização:** 19/11/2026 (Fase 13 — reanálise + restauração do ambiente; Fases 12–13 registradas abaixo)
+**Última atualização:** 28/11/2026 (Fase 14 — integração caos_lyapunov/; antes: 19/11/2026 â Fase 13 — reanálise + restauração do ambiente; Fases 12–13 registradas abaixo)
 
 ---
 
@@ -782,6 +782,65 @@ RECOMENDADO) · **ferramenta nova:** `gk_c2_projection_sim.py`
   **(1) lift §2.4** ("(S3)+(S4) produzem χ_⊥?" = H-om) e **(2) Q4/H-χ**
   (externo — follow-up = caminho A). Próximo interno: **Level-2**
   (model-checker finito de `T_S^χ`, checklist item2).
+
+---
+
+## Fase 14 — Integração da linha irmã de sistemas dinâmicos (28/11/2026)
+
+**Extração:** `caos_lyapunov/` (+ `referee_integracao_caos_lyapunov.md`) —
+3 repos públicos do autor (auditados com build/teste executados):
+`Indecidibilidade-Caos` (`bbc43c7`), `Orbitas-Complexidade-Provas`
+(`a93a109`), `Lyapunov-Aritmetica-Limitada` (`d5bcb00`).
+
+### O que foi integrado
+
+- **Eixo A (Caos) — verdes:** `lake build` 7 jobs + `pytest` 26/26
+  reproduzidos. **H1 do proxy de Kolmogorov REFUTADA** (fronteira de
+  `z²+c` comprime 0,140 vs 3,766 bits/símbolo → consistente com
+  Braverman–Yampolsky); **E5: redução halting→bacia 7/7** (Moore 1990);
+  **`indecidivel_por_reducao_turing` (T1) provado no kernel** = lema
+  `(P)` da vertente, **reaproveitável na linha Gödel**;
+  `MATH_CODE_MAP` = padrão mat↔código↔teste (referência p/ o
+  `FERRAMENTAS.md` **após** checar sobreposição com claims-lint).
+- **Eixo A′ (Lyapunov) — parcial:** F2/F2b/C1/M1 provados no kernel,
+  mas **3 flags de integridade** (referee r1): (1) `S2.lean` e
+  `Complementar.lean` **não compilam** e estão **fora do `lakefile`**
+  (build verde enganoso; o relatório afirma "S2 compila" = falso);
+  (2) axioma `S12_collection` **trivialmente provável** (falta
+  `∀x≤m`) → claim "H1 teorema em S²₂" **REJEITADA**; (3)
+  **`corr(grau,DRAT)=0,00` é estrutural, não empírico**: 180 pontos =
+  30 instâncias CNF únicas × 6, e `drat_linhas` vem do glucose sobre o
+  CNF (`medir_prova_drat(cnf,N)`) — **o certificado nunca entra na
+  medição**; a prova gerada do certificado é calculada e descartada.
+  **Proibido citar essa correlação como evidência.**
+- **Eixo B (Órbitas) — descartado:** stub de 3 arquivos;
+  `Ponte.lean` corrompido (65 `\n` literais, keyword `teorema`,
+  H2/H3 "provados" por `trivial` com corr empírica).
+- **Não migrado (contaminação de escopo):** §ECCR (resiliência de
+  redes `R*<1`) dentro do módulo de lógica.
+
+### Impacto e decisões
+
+1. **Cross-check do doc 34:** `corr(cláusulas,DRAT)=0,96` em **n=30**
+   (6 tamanhos de CNF) = **contexto (A)-nc com caveat B2** (relação
+   quase tautológica; **não** é evidência que apoie minref vs DRAT);
+2. **Nova candidata `(C)`:** família Tseitin de órbitas periódicas
+   (com divisores próprios) como benchmark UNSAT/DRAT paralelo ao
+   `php` — condicionada a: reimplementação sem glucose de caminho
+   fixo, fronteira N primo/composto, brute-force n≤4;
+3. **Caveat D4′ registrado:** o "proxy cego" que refutou H1 lá é a
+   mesma armadilha dos nossos boxdim/saltos — medem estrutura, não
+   "complexidade computacional";
+4. Segurança: credenciais varridas = **limpo** (diferente de
+   `motor_fractal_rea/`, que tinha PAT); histórico `--depth 1` não
+   auditado (registrado).
+
+### Status desta fase
+
+**EXECUTADO — RECOMENDADO r1** (referee hostile interno). Pendências:
+revisão de sobreposição MATH_CODE_MAP×claims-lint (B3) antes de tocar
+`FERRAMENTAS.md`; reavaliar `corr(grau)` só se o autor corrigir o
+`proof_compiler.py` para medir a prova do certificado.
 
 ---
 
