@@ -1,0 +1,486 @@
+% =====================================================================
+%  Paper em portugues -- compilavel no Overleaf (pdfLaTeX, padrao)
+%  Submeta como: main.tex  (arquivo unico; nao requer .bib externo)
+%  Repositorio: github.com/ebiossanto/IA-research-Godel-e-Krajicek
+%  Status: nao submetido; revisao interna estruturada; NAO e peer review
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,
+            urlcolor=blue!55!black,breaklinks=true}
+
+% ---- Ambientes com numeracao propria (espelha a numeracao do dossie) ----
+\newenvironment{resultado}[1]
+  {\par\medskip\noindent\textbf{#1.}\itshape\ignorespaces}
+  {\par\medskip}
+\newenvironment{definicao}[1]
+  {\par\medskip\noindent\textbf{Definicao #1.}\ignorespaces}
+  {\par\medskip}
+\newtheorem{observacao}{Observacao}
+% o ambiente `proof` ja vem do amsthm; so traduzimos o cabecalho
+\renewcommand{\proofname}{Demonstra\c c\~ao}
+
+% ---- Abreviacoes de notacao ----
+\newcommand{\vazio}{\varnothing}
+\newcommand{\res}{\mathrm{Res}}
+\newcommand{\taut}{\mathrm{TAUT}}
+\newcommand{\prop}{\mathrm{P}}
+% uniao disjunta (o `\bigsqcup` e o operador padrao de uni~ao disjunta)
+\newcommand{\bigdotbigvee}{\bigsqcup}
+
+% =====================================================================
+\title{\bfseries Disjuncao viavel para resolucao em tempo linear:\\
+       o algoritmo de projecao e a eliminacao do enfraquecimento}
+\author{Euz\'ebio Soares dos Santos\\
+       \small Pesquisador independente (estudante e entusiasta)\\
+       \small euambiente@gmail.com\quad github.com/ebiossanto}
+\date{29 de novembro de 2026 --- vers\~ao de trabalho}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small\centering
+\textbf{Status e escopo.} Este \'e um trabalho de pesquisador independente,
+desenvolvido com o apoio de ferramentas de intelig\^encia artificial. Os
+resultados passaram por \emph{revis\~ao interna estruturada} (logs de
+\emph{referee hostile} no reposit\'orio) e por uma \emph{auditoria externa
+independente} (1\'a via recebida em 28--29/11/2026: \emph{``a prova se
+sustenta, com dois ajustes pequenos''}, ambos aplicados); uma 2\'a via de
+auditoria permanece \textbf{pendente}. \textbf{N\~ao \'e peer review nem
+validacao pela comunidade.} Marcadores: \textbf{(A)} = resultado da
+literatura (fonte citada), \textbf{(P)} = demonstracao propria, \textbf{(C)}
+= conjectura ou status aberto. N\~ao se afirma nenhum lower bound, n\~ao se
+afirma $\mathrm{P}\neq\mathrm{NP}$, e o problema geral $\mathrm{DD_P}$ segue
+\textbf{aberto}.}}
+\end{center}
+
+\begin{abstract}
+Estudamos a propriedade de disjun\c c\~ao vi\'avel (\emph{feasible
+disjunction property}, FDP) e o problema de busca de disjun\c c\~ao vi\'avel
+$\mathrm{DD_P}$ para o sistema de prova de resolu\c c\~ao proposicional.
+Mostramos que uma refuta\c c\~ao $\Pi$ de uma disjun\c c\~ao disjunta
+$\Lambda=\bigdotbigvee_{i<m}\Lambda_i$, com blocos puros sobre vari\'aveis
+disjuntas, pode ser \emph{recortada} numa deriva\c c\~ao por resolu\c c\~ao
+\emph{pura} (sem enfraquecimento, sem l\'inhas-replica) preservando o
+tamanho, em tempo $O(\|\Pi\|)$ no modelo RAM; a partir da\'i devolve-se, em
+tempo $O(\|\Pi\|+\|\Lambda\|)$ \emph{sem fator} $m$, um \'indice $i^*$ tal
+que $\Lambda_{i^*}$ \'e insatisfat\'ivel, junto de uma refuta\c c\~ao pura de
+$\Lambda_{i^*}$ com no m\'aximo $|\Pi|$ l\'inhas. Como corol\'ario, a FDP
+vale para resolu\c c\~ao com polin\^omio $p(t)=t$. A prova usa dois lemas
+auxiliares: elimina\c c\~ao do enfraquecimento por uma fun\c c\~ao
+representante $r(\cdot)$, e um lema de pureza. Apresentamos a verifica\c c\~ao
+computacional do algoritmo (3.000/3.000 inst\^ancias sint\'eticas corretas;
+fuzz independente com 26.300 provas aleat\'orias, 0 falhas, custo medido
+$\le 2\|\Pi\|$) e delimitamos honestamente o que \emph{n\~ao} \'e
+reivindicado. Classifica\c c\~ao: (P) para os teoremas; (A) para as
+refer\^encias da literatura.
+\end{abstract}
+
+\noindent\textbf{Palavras-chave:} resolu\c c\~ao proposicional, propriedade
+de disjun\c c\~ao vi\'avel, complexidade de provas, enfraquecimento,
+algoritmo de proje\c c\~ao.
+
+% =====================================================================
+\section{Introdu\c c\~ao}
+
+A propriedade de disjun\c c\~ao vi\'avel pergunta se, dada uma refuta\c c\~ao
+de uma disjun\c c\~ao $\bigvee_{i<m}\alpha_i$, \'e poss\'ivel \emph{efetivamente
+extrair} um \'indice $i$ para o qual $\alpha_i$ \'e tautologia, com custo
+polinomial no tamanho da prova. O problema de busca correspondente,
+$\mathrm{DD_P}$, formaliza essa extrac\c c\~ao~\cite{Pud03,Rud97}. A
+quest\~ao conecta-se \`a fronteira $\mathrm{NP}$ vs.\ $\mathrm{coNP}$: um
+polin\^omio de FDP para um sistema $P$ corresponde a um algoritmo
+polinomial que, a partir de uma prova de tautologia de uma disjun\c c\~ao,
+produz um disjunto tautol\'ogico~\cite{K19}.
+
+Para resolu\c c\~ao pura (sem enfraquecimento), o fato \`a ser demonstrado
+construtivamente \'e conhecido e atribu\'ido como ``known and easy to
+see''~\cite{Gar24}. O ponto que este trabalho endere\c ca \'e o seguinte:
+\emph{a literatura consultada n\~ao discute a regra de enfraquecimento}
+(``de $C$ derive $C\vee D$'', na apresenta\c c\~ao de~\cite{Pap26}) em
+rela\c c\~ao \`a FDP, e as refer\^encias bibliogr\'aficas can\^onicas
+do tema~\cite{K97,K19,Gar24,Pap26} n\~ao cont\'em o lema que elimina
+enfraquecimento preservando tamanho. Este trabalho fornece esse lema
+(Lema~4.1) e o algoritmo correspondente (Teorema~4.3).
+
+\paragraph{Contribui\c c\~oes.}
+\begin{enumerate}
+\item \textbf{Lema de recorte (P).} Dada uma refuta\c c\~ao $\Pi$ de
+$\Lambda$ por resolu\c c\~ao \emph{e} enfraquecimento (tree-like ou
+dag-like), existem cl\'ausulas $E_i\subseteq D_i$ e uma fun\c c\~ao
+representante $r(\cdot)$ tais que as l\'inhas \emph{reais} ($r(i)=i$)
+formam uma deriva\c c\~ao por resolu\c c\~ao pura de $\Lambda$, com
+$E_s=\vazio$, em tempo $O(\|\Pi\|)$.
+\item \textbf{Lema de pureza (P).} Toda linha de uma refuta\c c\~ao pura de
+uma disjun\c c\~ao de blocos puros \'e pura, e as premissas do resolvente
+final compartilham o mesmo bloco.
+\item \textbf{Teorema principal (P).} $\mathrm{DD_{Res}}\in\prop$ com
+sub-prova \'otima: em tempo $O(\|\Pi\|+\|\Lambda\|)$ (RAM, \emph{sem fator}
+$m$) devolve-se $i^*$ com $\Lambda_{i^*}$ insatisfat\'ivel e uma
+refuta\c c\~ao pura de $\Lambda_{i^*}$ com no m\'aximo $|\Pi|$ l\'inhas.
+Corol\'ario: FDP para resolu\c c\~ao com $p(t)=t$.
+\item \textbf{Verifica\c c\~ao computacional (P).} Teste do algoritmo em
+3.000 inst\^ancias sint\'eticas e \emph{fuzz} independente com 26.300 provas
+aleat\'orias (enfraquecimento livre, DAG com reuso, resolventes
+tautol\'ogicos): 0 falhas, custo medido $\le 2\|\Pi\|$ em todas.
+\end{enumerate}
+
+\paragraph{Contexto no reposit\'orio.} Este paper \'e a vers\~ao condensada
+da nota $\langle$Equipe C$\rangle$ \texttt{krajicek\_ddp/C\_disjuncao\_viavel.md},
+parte de uma campanha de verifica\c c\~ao independente sobre
+Kraj\'{\i}cek~\cite{Kra25}. O dossi\^{e} can\^onico, os logs de
+\emph{referee} e a auditoria externa est\~ao indexados em
+\texttt{INDICE.md} do reposit\'orio.
+
+% =====================================================================
+\section{Nota\c{c}\~{o}es e preliminares}
+
+\begin{definicao}{(cl\'ausulas e refuta\c c\~ao)}
+Uma \emph{cl\'ausula} \'e um conjunto finito de literais (vari\'aveis ou
+seus negados). A resolu\c c\~ao deduz de $C\cup\{\ell\}$ e
+$D\cup\{\neg\ell\}$ a cl\'ausula $(C\cup D)\setminus\{\ell,\neg\ell\}$.
+O \emph{enfraquecimento} deduz $C\cup D$ a partir de $C$. Uma
+\emph{refuta\c c\~ao} de um conjunto $\Lambda$ \'e uma sequ\^encia de
+l\'inhas que termina na cl\'ausula vazia $\vazio$, cujas folhas pertencem
+a $\Lambda$. Em apresenta\c c\~ao \emph{dag-like} cada l\'inha \'e
+identificada por um \'indice $i\in\{1,\dots,s\}$ e citada por
+\'indice.\end{definicao}
+
+\begin{definicao}{(tamanho da prova)}
+Para $\Pi=(D_1,\dots,D_s)$ ponemos $\|\Pi\|:=\sum_{i=1}^{s}(|D_i|+1)$
+(soma do n\'umero de literais, mais um por l\'inha). Analogamente,
+$\|\Lambda\|:=\sum_{C\in\Lambda}(|C|+1)$ denota o tamanho de
+$\Lambda$. Trabalhamos no \emph{modelo RAM} com cl\'ausulas guardadas como
+conjuntos de hash, de modo que pertin\^encia e c\'opia por ponteiro custam
+$O(1)$. (Numa m\'aquina de Turing h\'a fatores polilogar\'itmicos, o que
+n\~ao altera a perten\c c\~ao a $\prop$.)
+\end{definicao}
+
+\begin{definicao}{(disjun\c c\~ao disjunta e blocos puros)}
+Sejam $X_1,\dots,X_m$ conjuntos de vari\'aveis disjuntos. Cada
+$\Lambda_i$ \'e \emph{puro sobre $X_i$} se toda cl\'ausula de $\Lambda_i$
+s\'o usa vari\'aveis de $X_i$. A \emph{disjun\c c\~ao disjunta}
+$\Lambda=\bigdotbigvee_{i<m}\Lambda_i$ \'e a uni\~ao disjunta dos blocos.
+Escrevemos $\alpha_{i}\in\taut$ quando o disjunto correspondente
+\'e tautol\'ogico; na conven\c c\~ao de apresenta\c c\~ao do dossi\^{e},
+$\pi:\res\vdash\bigdotbigvee_{i<m}\alpha_i$ significa uma refuta\c c\~ao
+por resolu\c c\~ao de $\neg\bigwedge_i\neg\alpha_i$, e
+$\mathrm{DD_P}$ pede um $i$ com $\alpha_i\in\taut$~\cite{Kra25}.
+\end{definicao}
+
+\begin{observacao}
+O caso substantivo \'e $\alpha_i$ em DNF sobre \'atomos disjuntos $X_i$:
+nesse caso $\neg\alpha_i$ \'e uma CNF $C_i$ com $|C_i|\le|\alpha_i|$
+\emph{sem blow-up}, e a refuta\c c\~ao \'e de
+$\Lambda=C_1\uplus\cdots\uplus C_m$, blocos puros por lado. Tautologia de
+DNF \'e $\mathrm{coNP}$-completa~\cite{Kra25}. Se $\alpha_i$ \'e CNF, a
+checagem \'e linear e $\mathrm{DD_P}\in\prop$ trivialmente~\cite{K19}.
+\end{observacao}
+
+% =====================================================================
+\section{O lema de recorte: eliminar o enfraquecimento}
+
+Algumas apresenta\c c\~oes de resolu\c c\~ao admitem enfraquecimento
+(``de $C$ derive $C\vee D$'', a defini\c c\~ao adotada em~\cite{Pap26}).
+O lema abaixo mostra que o enfraquecimento pode ser \emph{recortado} sem
+crescimento assint\'otico: as l\'inhas \emph{reais} restantes s\~ao uma
+deriva\c c\~ao pura.
+
+\begin{resultado}{Lema 4.1 (P) --- recorte}
+Seja $\Pi=(D_1,\dots,D_s)$ uma refuta\c c\~ao de $\Lambda$ por
+resolu\c c\~ao \emph{e} enfraquecimento (dag-like). Existem cl\'ausulas
+$E_1,\dots,E_s$ e uma fun\c c\~ao \emph{representante}
+$r:\{1,\dots,s\}\to\{1,\dots,s\}$ tais que:
+\begin{enumerate}
+\item[(a)] $E_i\subseteq D_i$ e $E_i=E_{r(i)}$, com $r(i)\le i$ e
+      $r(r(i))=r(i)$;
+\item[(b)] chamamos \emph{real} a l\'inha $i$ com $r(i)=i$ e
+      \emph{c\'opia} \`as demais. Toda l\'inha real \'e ou uma folha
+      ($E_i=D_i\in\Lambda$) ou uma resolvente
+      $E_i=(E_a\setminus\{\ell\})\cup(E_b\setminus\{\neg\ell\})$ com
+      $a,b$ linhas \emph{reais} $<i$, $\ell\in E_a$, $\neg\ell\in E_b$.
+      Logo as l\'inhas reais, em ordem, formam uma deriva\c c\~ao por
+      resolu\c c\~ao \emph{pura} de $\Lambda$;
+\item[(c)] $E_s=\vazio$; portanto a l\'inha real $t:=r(s)$ satisfaz
+      $E_t=\vazio$;
+\item[(d)] o c\'alculo custa $O(\|\Pi\|)$ no modelo RAM, com cl\'ausulas
+      em conjuntos de hash e $E_i$ compartilhada \emph{por ponteiro} com
+      $E_{r(i)}$ nas c\'opias.
+\end{enumerate}
+\end{resultado}
+
+\begin{proof}
+Processa-se $\Pi$ na ordem das l\'inhas, mantendo o invariante:
+\emph{$E_i\subseteq D_i$, $r(i)$ \'e real e $E_i=E_{r(i)}$ \'e deriv\'avel
+por resolu\c c\~ao pura a partir de $\Lambda$ usando s\'o l\'inhas reais.}
+\begin{itemize}
+\item \textbf{Folha} $D_i\in\Lambda$: $r(i):=i$, $E_i:=D_i$.
+      Custo $O(|D_i|)$.
+\item \textbf{Enfraquecimento} $D_i=D_j\cup F$: $r(i):=r(j)$,
+      $E_i:=E_j$ (ponteiro, custo $O(1)$). Vale $E_j\subseteq D_j\subseteq
+      D_i$; nenhuma infer\^encia nova \'e criada.
+\item \textbf{Resolu\c c\~ao} $D_i=(D_j\setminus\{\ell\})\cup
+      (D_k\setminus\{\neg\ell\})$ com $\ell\in D_j$, $\neg\ell\in D_k$.
+      Sejam $a:=r(j)$ e $b:=r(k)$ (l\'inhas reais; $E_j=E_a$,
+      $E_k=E_b$):
+      \begin{enumerate}
+      \item se $\ell\in E_j$ \emph{e} $\neg\ell\in E_k$:
+            $r(i):=i$, $E_i:=(E_a\setminus\{\ell\})\cup
+            (E_b\setminus\{\neg\ell\})$ --- infer\^encia de resolu\c c\~ao
+            entre as l\'inhas reais $a$ e $b$; $E_i\subseteq D_i$.
+            Como $E_a\setminus\{\ell\}$ e $E_b\setminus\{\neg\ell\}$
+            est\~ao contidos em $E_i\subseteq D_i$, vale
+            $|E_a|+|E_b|\le 2|D_i|+2$: custo $O(|D_i|+1)$;
+      \item se $\ell\notin E_j$: $r(i):=a$, $E_i:=E_j\subseteq
+            D_j\setminus\{\ell\}\subseteq D_i$ (ponteiro, $O(1)$);
+      \item sen\~ao ($\ell\in E_j$ e $\neg\ell\notin E_k$):
+            $r(i):=b$, $E_i:=E_k\subseteq D_k\setminus\{\neg\ell\}
+            \subseteq D_i$ (ponteiro, $O(1)$).
+      \end{enumerate}
+\end{itemize}
+Os testes de pertin\^encia custam $O(1)$ com conjuntos de hash. No fim,
+$E_s\subseteq D_s=\vazio$, logo $E_s=\vazio$ e $E_t=E_{r(s)}=\vazio$.
+As premissas de toda l\'inha real s\~ao reais por construc\c c\~ao (s\~ao
+$r(j)$ e $r(k)$), o que prova~(b). O custo total \'e
+$\le\sum_i(2|D_i|+2)=2\|\Pi\|$.\hfill$\square$
+\end{proof}
+
+\begin{observacao}
+O caso~(2) da prova acima \'e o essencial: quando o literal pivot
+\emph{n\~ao} sobrevive ao recorte das premissas, a l\'inha inteira vira
+c\'opia de uma premissa real, em $O(1)$. A fun\c c\~ao representante
+$r(\cdot)$ foi introduzida na revis\~ao de 29/11/2026 ap\'os uma auditoria
+independente apontar que a vers\~ao anterior supunha $E_s$ resolvente
+(possivelmente falso: $E_s$ pode ser mera c\'opia de $E_t$).
+\end{observacao}
+
+% =====================================================================
+\section{O lema de pureza}
+
+\begin{resultado}{Lema 4.2 (P) --- pureza}
+Seja $\Lambda=\Lambda_1\uplus\cdots\uplus\Lambda_m$ com $\Lambda_i$
+usando s\'o vari\'aveis de $X_i$ e $X_1,\dots,X_m$ disjuntos. Se
+$(E_1,\dots,E_t)$ \'e deriva\c c\~ao por resolu\c c\~ao pura de $\Lambda$
+com $E_t=\vazio$, ent\~ao: (1) \emph{toda} linha $E_j$ usa vari\'aveis de
+um \'unico $X_i$ (linha \emph{pura}); (2) se $E_t$ \'e resolvente de
+$E_a\ni\ell$ e $E_b\ni\neg\ell$, ent\~ao $E_a$ e $E_b$ s\~ao puras
+\emph{sobre o mesmo lado} $i^*$.
+\end{resultado}
+
+\begin{proof}
+(1) Por indu\c c\~ao: folhas s\~ao puras; resolvente de $E_a\ni v$ e
+$E_b\ni\neg v$: ambas cont\^em a vari\'avel $v$, pela hip\'otese de
+indu\c c\~ao, ambas s\~ao puras e $v$ pertence ao mesmo $X_i$ para as
+duas; o resolvente tamb\'em s\'o tem vari\'aveis de $X_i$.
+(2) Os dois pais cont\^em a vari\'avel de $\ell$; aplicando~(1), ambos
+s\~ao puros sobre o mesmo lado.\hfill$\square$
+\end{proof}
+
+% =====================================================================
+\section{O teorema principal: $\mathrm{DD_{Res}}\in\prop$}
+
+\begin{resultado}{Teorema 4.3 (P) --- $\mathrm{DD_{Res}}\in\prop$, com
+sub-prova \'otima}
+Seja $\Lambda=\bigdotbigvee_{i<m}\Lambda_i$ com $\Lambda_i$ puro sobre
+$X_i$ (disjuntos), e $\Pi$ uma refuta\c c\~ao de $\Lambda$ por
+resolu\c c\~ao (com ou sem enfraquecimento, tree-like ou dag-like). Em
+tempo $O(\|\Pi\|+\|\Lambda\|)$ (modelo RAM; \emph{sem fator} $m$)
+devolve-se um \'indice $i^*$ com $\Lambda_{i^*}$ insatisfat\'ivel (logo,
+na conven\c c\~ao da Se\c c\~ao~2, $\alpha_{i^*}\in\taut$), junto de uma
+\emph{refuta\c c\~ao pura de $\Lambda_{i^*}$ com no m\'aximo $|\Pi|$
+l\'inhas}.
+\end{resultado}
+
+\begin{proof}
+\emph{(1)} Aplique o Lema~4.1: obtenha $E$, $r$ e a
+l\'inha real $t=r(s)$ com $E_t=\vazio$. Construa, em $O(\|\Lambda\|)$,
+a tabela $\mathrm{lado}[v]$ (bloco $X_i$ de cada vari\'avel $v$) e o bloco
+de cada axioma.
+
+\emph{(2) Caso $t$ folha:} $\vazio\in\Lambda$, e $\vazio$ pertence a
+algum bloco $\Lambda_{i^*}$, que \'e insatisfat\'ivel: devolva $i^*$ e a
+refuta\c c\~ao de uma linha.
+
+\emph{(3) Caso $t$ resolvente:} por~(b), $E_t$ \'e resolvente de duas
+l\'inhas \emph{reais} $a,b$ com $\ell\in E_a$, $\neg\ell\in E_b$. Nota:
+$E_s$ pode ser mera \emph{c\'opia} de $E_t$ --- por isso o algoritmo parte
+de $t=r(s)$, e n\~ao de $s$. Como $E_a,E_b$ cont\^em $\ell,\neg\ell$,
+s\~ao n\~ao vazias; o Lema~4.2(2), aplicado \`a deriva\c c\~ao
+pura formada pelas l\'inhas reais, d\'a que ambas s\~ao puras sobre o
+mesmo lado $i^*:=\mathrm{lado}[\mathrm{var}(\ell)]$.
+
+\emph{(4)} Seja $R$ o conjunto das l\'inhas reais alcan\c c\'aveis a partir
+de $t$ pelas premissas (busca em $O(\|\Pi\|)$; l\'inhas identificadas por
+\emph{\'indice}, sem deduplicar por igualdade de cl\'ausulas, e sem
+c\'opias a atravessar, pois as premissas j\'a s\~ao reais).
+\emph{Afirma\c c\~ao:} todo $x\in R\setminus\{t\}$ \'e n\~ao vazia, tem
+todas as vari\'aveis em $X_{i^*}$, e toda folha de $R$ pertence a
+$\Lambda_{i^*}$. \emph{Prova} (indu\c c\~ao nos \'indices decrescentes):
+$x\in R\setminus\{t\}$ \'e premissa de algum $y\in R$ com piv\^{o} $v_y$, e
+$x$ cont\^em $v_y$ ou $\neg v_y$; logo $x\neq\vazio$. Para $y=t$,
+$v_t\in X_{i^*}$ por defini\c c\~ao de $i^*$. Para $y\neq t$, $y$ \'e
+n\~ao vazia e, por hip\'otese de indu\c c\~ao, tem vari\'aveis em
+$X_{i^*}$; as premissas de $y$ s\~ao puras (Lema~4.2(1)) e
+cont\^em $v_y$, logo ambas s\~ao puras sobre $\mathrm{lado}[v_y]$, e $y$,
+resolvente delas e n\~ao vazia, s\'o tem vari\'aveis desse lado; ent\~ao
+$\mathrm{lado}[v_y]=i^*$. Assim $x$ (que cont\^em $v_y$) tem vari\'aveis
+s\'o em $X_{i^*}$. Se $x$ \'e folha, \'e uma cl\'ausula n\~ao vazia de
+algum $\Lambda_j$ com vari\'avel de $X_{i^*}$, logo $j=i^*$.
+
+\emph{(5)} As l\'inhas de $R$, com as justifica\c c\~oes do
+Lema~4.1(b), formam uma refuta\c c\~ao \emph{sem
+enfraquecimento} de $\Lambda_{i^*}$ que termina em $\vazio$: cada
+infer\^encia \'e v\'alida e todas as folhas est\~ao em $\Lambda_{i^*}$.
+Logo $\Lambda_{i^*}$ \'e insatisfat\'ivel e $\alpha_{i^*}$ \'e tautologia,
+com $|R|\le s$ l\'inhas. O tempo total \'e
+$O(\|\Pi\|+\|\Lambda\|)$.\hfill$\square$
+\end{proof}
+
+\begin{observacao}[\'Otimidade e limites]
+$\bullet$ \textbf{FDP com $p(t)=t$} (\'otimo): o teorema entrega a
+propriedade de disjun\c c\~ao vi\'avel para resolu\c c\~ao com
+polin\^omio linear, de forma autocontida e construtiva, cobrindo
+enfraquecimento --- ponto n\~ao tratado nas fontes
+consultadas~\cite{K97,K19,Gar24,Pap26}.\\
+$\bullet$ \textbf{Tree-like \'e subcaso} (uma \'arvore \'e um DAG).\\
+$\bullet$ \textbf{Um s\'o lado garantido.} O algoritmo devolve
+\emph{garantidamente um} lado $i^*$ (o da \'ultima linha). Um lado
+insatisfat\'ivel \emph{n\~ao precisa} ter sua refuta\c c\~ao ``dentro''
+de $\Pi$; testar todos os lados tamb\'em \'e polinomial e encontra todos
+os lados cuja refuta\c c\~ao esteja dentro de $\Pi$, mas a
+estrutura da prova \emph{revela} (ao menos) um disjunto tautol\'ogico, sem
+``diagnosticar'' todos.\\
+$\bullet$ \textbf{Sem fator $m$.} O lado de cada vari\'avel vem de uma
+tabela; c\'opias custam $O(1)$ por ponteiro; o caso (1) do recorte custa
+$\le 2|D_i|+2$. Total $\le 2\|\Pi\|$ para o recorte, $O(\|\Pi\|+
+\|\Lambda\|)$ para o teorema.
+\end{observacao}
+
+\begin{resultado}{Corol\'ario 4.4 (P) --- $\mathrm{D_{Res}}\in\prop$}
+Dada uma entrada de $\mathrm{D_P}$ $(\pi,\bigvee_i\beta_i(p,q^i),a)$,
+restrinja $\pi$ pela atribui\c c\~ao $a$ dos \'atomos $p$: a restri\c c\~ao
+de uma refuta\c c\~ao \'e uma refuta\c c\~ao de tamanho $\le|\pi|$ (as
+regras comutam com restri\c c\~ao; cl\'ausulas satisfeitas s\~ao apagadas
+e literais falsificados removidos), cujos conjuntos s\~ao puros sobre os
+conjuntos disjuntos $q^i$. O Teorema~4.3 aplicado devolve $i$
+com $\beta_i(a,q^i)\in\taut$ em $O(\|\pi\|+\|\Lambda\|)$. Portanto
+$\mathrm{D_{Res}}\in\prop$, coerente com o resultado correspondente do
+artigo de Kraj\'{\i}cek e com o fato de que resolu\c c\~ao n\~ao \'e
+\emph{strong}~\cite{Kra25,K19}.
+\end{resultado}
+
+% =====================================================================
+\section{Verifica\c c\~ao computacional (sanity check, n\~ao \'e prova)}
+
+Os experimentos abaixo servem \emph{apenas} como saneamento do
+algoritmo e das invariantes; como declarado no dossi\^{e}, \emph{``os
+experimentos n\~ao provam nada''}.
+
+\begin{enumerate}
+\item \textbf{Algoritmo de proje\c c\~ao (3.000 inst\^ancias).} Num
+gerador sint\'etico de refuta\c c\~aos com exatamente um disjunto
+tautol\'ogico: \textbf{3.000/3.000 corretos} (100\%), distribui\c c\~ao
+sim\'etrica do lado devolvido (1.515/1.485), todos os testes de unidade
+passando.
+\item \textbf{Fuzz independente (26.300 provas).} Verifica\c c\~ao das
+invariantes (a)--(e) do Teorema~4.3 sobre provas geradas com
+enfraquecimento livre, DAG com reuso e resolventes tautol\'ogicos,
+seed 20261128: \textbf{0 falhas} em 26.300 provas (21.563 com
+l\'inha-mista; 448 terminando em c\'opia de $E_t$); o recorte
+\emph{ing\^enuo} (sem $r(\cdot)$) falhou em 773 provas, todas pelo motivo
+``reuse\_terminal'' --- reproduzindo exatamente o achado da auditoria que
+motivou a revis\~ao; $i^*$ devolvido incorreto: 0 ocorr\^encias; custo
+medido $\le 2\|\Pi\|$ em \emph{todas} as provas (m\'axima raz\~ao
+custo$/\,2\|\Pi\| = 0{,}546$). Artefato:
+\texttt{fuzz\_independente\_lema41\_teorema43\_results.json}
+(SHA-256 \texttt{3dacd76d122c9a90}\ldots\ ver no artefato).
+\end{enumerate}
+
+% =====================================================================
+\section{O que N\~AO \'e reivindicado}
+
+Para honestidade de escopo (n\'iveis de resultado do dossi\^{e}):
+\begin{itemize}
+\item \textbf{(L1)} Teoremas s\'o sobre f\'ormulas/resolu\c c\~ao:
+      $\mathrm{DD_{Res}}\in\prop$, corol\'arios de largura-$k$ e
+      tautologia/dicotomia de $\alpha$. N\~ao \'e um lower bound.
+\item \textbf{(L2)} Os resultados internos sobre modelos n\~ao-padr\~oes
+      de $\mathrm{T_{PV}}$ da campanha (frentes K, L, M, N) s\~ao
+      \emph{argumentos pr\'oprios condicionais}; seus condicionais
+      est\~ao declarados frente a frente no dossi\^{e}.
+\item \textbf{(L3)} \textbf{A ponte para consequ\^encias de complexidade
+      N\~AO foi demonstrada.} Uma f\'ormula internamente insatisfat\'ivel
+      num modelo n\~ao produz lower bound computacional. As \'unicas
+      consequ\^encias de complexidade afirmadas s\~ao condicionais e
+      expl\'icitas: $(\text{Problema }2.1)+(\text{ST})\Rightarrow
+      \mathrm{NP}\neq\mathrm{coNP}$; $\neg(\text{Problema }2.1)\Rightarrow
+      \mathrm{P}\neq\mathrm{NP}$.
+\item $\mathrm{DD_P}$ (o problema geral, qualquer pps) segue
+      \textbf{aberto}. A extens\~ao $\res(k)$ ($k$-DNF) \textbf{n\~ao}
+      est\'a provada aqui: virou programa com obriga\c c\~oes
+      expl\'icitas no dossi\^{e}.
+\item O Lean do reposit\'orio formaliza s\'o o \emph{n\'ucleo
+      proposicional} (n\~ao tempo polinomial, n\~ao
+      $\mathrm{P}\neq\mathrm{NP}$); o Teorema~4.3 \'e prova
+      escrita.
+\end{itemize}
+
+% =====================================================================
+\section{Conclus\~ao e trabalhos futuros}
+
+Eliminamos o enfraquecimento da resolu\c c\~ao via uma fun\c c\~ao
+representante $O(1)$ por l\'inha, provamos o lema de pureza, e da\'i
+extra\'imos $\mathrm{DD_{Res}}\in\prop$ com sub-prova de no m\'aximo
+$|\Pi|$ l\'inhas e custo $O(\|\Pi\|+\|\Lambda\|)$ sem fator $m$,
+correspondente \`a FDP com $p(t)=t$. A verifica\c c\~ao computacional
+(3.000 + 26.300 inst\^ancias) \'e consistente com as invariantes, sem
+substituir a prova.
+
+Trabalhos futuros: (i) a extens\~ao $\res(k)$ com as obriga\c c\~oes
+(O1)--(O5) do dossi\^{e}; (ii) a largura da sub-prova extra\'ida pelo
+algoritmo; (iii) a 2\'a via da auditoria externa independente, ainda
+pendente; (iv) a formaliza\c c\~ao dos lemas no Lean 4.
+
+% =====================================================================
+\begin{thebibliography}{9}
+\small
+\bibitem{Kra25} J. Kraj\'{\i}cek. \emph{On
+``$\mathrm{NP}$''$\cap$``$\mathrm{coNP}$'' proof complexity generators}.
+arXiv:2506.20221v4/v5; LMCS 22(2:14), 2026. (Fonte prim\'aria da campanha;
+texto integral lido na vers\~ao HTML do arXiv.)
+
+\bibitem{K19} J. Kraj\'{\i}cek. \emph{Proof Complexity}. Cambridge
+University Press, 2019. (Caps.\ 5.7, 17.7, 18.)
+
+\bibitem{K97} J. Kraj\'{\i}cek. \emph{Interpolation theorems, lower bounds
+for proof systems, and independence results for bounded arithmetic}.
+J.\ Symbolic Logic 62 (1997), 457--486.
+
+\bibitem{Gar24} M. Garl\'ik. \emph{Failure of Feasible Disjunction Property
+for $k$-DNF Resolution and NP-Hardness of Automating It}. CCC 2024 (LIPIcs
+300, 33:1--33:23); preprint arXiv:2003.10230 / ECCC TR20-037.
+
+\bibitem{Pap26} T. Papamakarios. \emph{Feasible disjunction for random
+resolution}. ECCC TR26-154, 2026.
+
+\bibitem{Pud03} P. Pudl\'ak. \emph{On reducibility and symmetry of disjoint
+NP pairs}. TCS 295 (2003), 323--339.
+
+\bibitem{Rud97} S. Rudich. RANDOM 1997. (Sem t\'itulo registrado no
+dossi\^{e}; com~\cite{Pud03}, origem da no\c c\~ao de disjun\c c\~ao
+vi\'avel, segundo~\cite{Pap26}.)
+
+\bibitem{AM20} A. Atserias, M. M\"uller. \emph{Automating resolution is
+NP-hard}. FOCS 2019 / J.\ ACM (2020).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,7 @@
+# artefatos de build do pdfLaTeX (o PDF fica versionado como preview)
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
