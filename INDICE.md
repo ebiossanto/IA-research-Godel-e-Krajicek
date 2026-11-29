@@ -1,6 +1,6 @@
 # Indice da Pesquisa Gödel–Krajíček
 
-**Versão:** 6.49 (29/11/2026 — **4ª onda: auditoria externa do PACOTE recebida e processada**: veredito *"a prova se sustenta, com dois ajustes pequenos"* → passo (3) corrigido (r(·)) + custo fechado **`O(‖Π‖+‖Λ‖)` ≤ `2‖Π‖`** em `C_disjuncao_viavel.md`/dossiê (diffs verificados byte-a-byte),6 resíduos datados/errata, fuzz com asserção `≤ 2‖Π‖`, pysat skip, F1/Lean/escopo = pendências · `CRITICA_EXTERNA_2026-11-29.md` · v6.48 (29/11/2026 — **+ fuzz independente Lema 4.1/Teorema 4.3**:
+**Versão:** 6.50 (29/11/2026 — **F1 VERIFICADO: a lacuna não existe**: `L_PV`-structure ⟹ `Log(M*)⊆M*`, `m≤|α|`, `i₀∈Log(M′)` (autor 12/10) → passo (5) **VÁLIDO (i)** com ressalvas (C) r1–r3; DD3/RELATORIO/F1 com notas datadas; carta corrigida; follow-up com parágrafo de confirmação · `krajicek_ddp/F1_REVISAO_2026-11-29.md` · v6.49 (29/11/2026 — **4ª onda: auditoria externa do PACOTE recebida e processada**: veredito *"a prova se sustenta, com dois ajustes pequenos"* → passo (3) corrigido (r(·)) + custo fechado **`O(‖Π‖+‖Λ‖)` ≤ `2‖Π‖`** em `C_disjuncao_viavel.md`/dossiê (diffs verificados byte-a-byte),6 resíduos datados/errata, fuzz com asserção `≤ 2‖Π‖`, pysat skip, F1/Lean/escopo = pendências · `CRITICA_EXTERNA_2026-11-29.md` · v6.48 (29/11/2026 — **+ fuzz independente Lema 4.1/Teorema 4.3**:
 26.300 provas / 0 falhas, fix passo(3) exercitado 773×, custo/lit ≤ 1,75 — resposta à auditoria 28/11 · v6.47 (28/11/2026 — **+ integração caos_lyapunov/**: 3 repos da linha
 irmã de sistemas dinâmicos auditados e integrados com referee (Eixo B
 descartado; claims S²₂ e corr(grau) REJEITADAS; benchmark Tseitin
@@ -98,7 +98,7 @@ em Core; rascunho MO (não postado)
 | `krajicek_ddp/C_disjuncao_viavel.md` | **`DD_Res ∈ P`** + refutação pura ≤ \|π\|; 3000/3000 exp. | **RECOMENDADO** |
 | `krajicek_ddp/D_geradores_consequencias.md` | NW/[8] reconstruído; `(K)⟹(ST)`; Lema 2 | VERIFICADO |
 | `krajicek_ddp/E_ataque_problema21.md` | Decomposição E1–E5 do passo (5); ponto frágil | VERIFICADO |
-| `krajicek_ddp/F1_verificacao_passo7.md` | **Lacuna verbatim em v4 e v5/LMCS** (referee 10/10) | **RECOMENDADO** |
+| `krajicek_ddp/F1_verificacao_passo7.md` (+ **`F1_REVISAO_2026-11-29.md`**) | Texto **verbatim** em v4 e v5/LMCS ✓ (referee 10/10); **leitura de lacuna RECLASSIFICADA (29/11, pós-auditoria): passo (5) VÁLIDO** — `L_PV`-structure ⟹ `Log(M*)⊆M*`, `m≤|α|`, `i₀∈Log(M′)` (autor); ressalvas (C) r1–r3 | **RECOMENDADO — status (i) com ressalva** |
 | `krajicek_ddp/F2_versao_finita.md` / `F3_...` | Lema de suficiência finita; obstáculos O1–O8 | RECOMENDADO |
 | `krajicek_ddp/G1_log_forcing.md` | **`Log(M[G])=Log(M)`**; **`(F-b')` refutado** (Thm 4.3) | RECOMENDADO |
 | `krajicek_ddp/G2_semente_Fsent.md` | **Obstrução ZFC** (Thm 2.1); correção `2.1→(F-sent)` | RECOMENDADO |
@@ -225,7 +225,7 @@ em Core; rascunho MO (não postado)
 | PR21 | Fechar sorries theorem4/rcs em Lean | **FEITO — provas completas sem sorry** (lake build pendente) | `Core.lean`, `15_...` |
 | **DD1** | **Campanha DD_P: teoremas exatos (A)** | **FEITO** — 3 correções aos enunciados | `krajicek_ddp/A_...` |
 | **DD2** | **`DD_Res ∈ P` + refutação pura (C)** | **FEITO — RECOMENDADO** | `krajicek_ddp/C_...` |
-| **DD3** | **Lacuna do Problema 2.1 (F1)** | **FEITO — verbatim em v4 e v5; referee 10/10** | `krajicek_ddp/F1_...` |
+| **DD3** | **Passo (5) do Problema 2.1 (F1)** | **FEITO — verbatim v4+v5 ✓; referee 10/10; **RECLASSIFICADO 29/11**: leitura de lacuna refutada pela auditoria e confirmada na verificação → **passo VÁLIDO (i) com ressalva (C)** — `F1_REVISAO_2026-11-29.md`** | `krajicek_ddp/F1_...` |
 | **DD4** | **Obstrução ZFC + correção (G1/G2)** | **FEITO — `Log(M[G])=Log(M)`; `(F-b')` refutado; `2.1→(F-sent)`** | `krajicek_ddp/G1/G2` |
 | **DD5** | **Teorema K + K-FP′ (J1/J2)** | **FEITO — coleção impossível; ponto fixo padrão** | `krajicek_ddp/J1/J2` |
 | **DD6** | **`¬φ` insatisfatível + C.3 negativa (L)** | **FEITO — `T_PV+(S4)⊢∀rφ(r)`** | `krajicek_ddp/L1_...` |

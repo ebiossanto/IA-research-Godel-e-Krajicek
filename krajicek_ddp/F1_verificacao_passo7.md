@@ -1,4 +1,13 @@
 # F1 — Verificação crítica do passo "But by (7) i_o is also already in M∗"
+> ## ⚠️ RECLASSIFICAÇÃO (29/11/2026, pós-auditoria externa): **(iii) lacuna → (i) PASSO VÁLIDO**
+> A auditoria externa de 28/11 contestou F1; a verificação contra a fonte primária
+> (`F1_REVISAO_2026-11-29.md`) confirma a leitura do auditor: `M*, M′` são **`L_PV`-structures**
+> (Problema 2.1) ⟹ `Log(M*) ⊆ M*`; `m ≤ |α|` (§1: "m is bounded by the size of the formula");
+> com a resposta do autor de 12/10 (`i₀ ∈ Log(M′)`) a cadeia fecha e o contraexemplo §2.2
+> é impossível (todo `j < m ≤ |α|` é comprimento de prefixo). **Ressalvas (C):** identidade de
+> prefixo em modelos não-padrões não verificada formalmente (r1) · coding (r2) · sentido de
+> "structure" (r3). **Corpo abaixo preservado como registro da rodada de 10/10/2026.**
+
 
 **Objeto:** Teorema 4, §3, item (5) da prova (arXiv:2506.20221v4) — a frase de onde se
 extrai a exigência E4 da tabela E1–E5: `i_0 ∈ M*`.

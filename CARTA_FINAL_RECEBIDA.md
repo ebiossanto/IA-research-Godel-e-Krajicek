@@ -2,7 +2,7 @@
 
 **Data de recebimento:** 12/10/2026, 14:48 UTC (há 1 dia em relação à data corrente)
 
-**Remetente:** Jan Krajíček (original em inglês, aniversário institucional)
+**Remetente:** Jan Krajíček (original em inglês)
 **Destinatário:** Euzébio Soares (e-mail eubiossanto/euambiente@gmail.com)
 
 **Assunto:** resposta parcial à Carta sent 11/10/2026 18:14 com questões Q1–Q4.
@@ -19,7 +19,7 @@
 
 ---
 
-## Tradução (português, revisada INSS)
+## Tradução (português, revisada)
 
 > "i₀ é o próprio comprimento de algum elemento de M' e, portanto, em Log(M').
 > Analisarei o restante do seu e-mail quando tiver mais tempo.
@@ -27,13 +27,22 @@
 
 ---
 
-## Leitura e impacto nos frentes abertos
+## Leitura e impacto
+
+> **ACRESCENTADO (29/11/2026, pós-verificação F1):** esta resposta (Q1) também é o elo que
+> fecha o **item (5) do Teorema 4/3**: com `i₀ ∈ Log(M′)` (dito pelo autor), `(7)` dá
+> `i₀ ∈ Log(M*)` e o fechamento `Log(M*) ⊆ M*` (pois `M*` é `L_PV`-structure, Problema 2.1)
+> dá `i₀ ∈ M*` — o passo "But by (7) i_o is also already in M*" é **válido**. Verificação
+> completa em `krajicek_ddp/F1_REVISAO_2026-11-29.md` (ressalvas (C): identidade de prefixo
+> em modelos não-padrões, coding, sentido de "structure"). O registro abaixo é a leitura
+> original de 12/10, **preservada** (artefatos de geração já corrigidos nas linhas acima).
+ nos frentes abertos
 
 A resposta é **parcial e curta** — o autor esclarece apenas o primeiro ponto (Q1) e promete análise ulterior.
 
 ### Q1 — "i₀ é índice ou comprimento do elemento de M'?"
 
-✅ **Resposta recebida (Origem (A)):** i₀ é o **comprimento** de algum elemento de M'. Logo i₀ pertence a Log(M'), definido como {i_N, …, i₂} — conjunto dos tamanhos-logarítmicos dos elementos M' (5.3.2). Isto corresponde ao enquadramento do DD_P, que interpreta "\bar Υ_i ∈ R^S e ∈ log(M')" como `]}" "verdadeiramente" indexado por i_0 (Q1 stabilised by Krajicek authority).
+✅ **Resposta recebida (Origem (A)):** i₀ é o **comprimento** de algum elemento de M'. Logo i₀ pertence a Log(M') = {|m| : m ∈ M'} — o conjunto dos **comprimentos** dos elementos de M' (definição do §2 do artigo). Isto corresponde ao enquadramento do DD_P, que interpreta "\bar Υ_i ∈ R^S e ∈ log(M')" como `]}" "verdadeiramente" indexado por i_0 (Q1 stabilised by Krajicek authority).
 
 **Impacto nos frentes condicionados:**
 - **M.2** (cano adversarial C_{N_s} ≡ ⊥) → resolve o caso com i₀ = length. A dobra firmada na aprovação pela semântica do τ_N ficou do lado do project DD_P. Nenhuma reabertura necessária; pode ser removida a condição "blocked on Q1" em favor de (A).

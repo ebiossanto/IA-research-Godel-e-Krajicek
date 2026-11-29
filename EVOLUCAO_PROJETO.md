@@ -898,6 +898,57 @@ removida do README em `2b67578` (11/10).
 
 ---
 
+## Fase 16 — F1 verificado: a "lacuna" não existe (29/11/2026)
+
+**Gatilho:** a auditoria externa (28/11) contestou o F1: *"A lacuna F1 não
+parece existir… i₀ é um índice, i₀ < m ≤ |α|; em modelos de PV todo j ≤ |α|
+é comprimento (prefixo de α); logo i₀ ∈ Log(M′) = Log(M*) ⊆ M* — confira no
+artigo (a) subestruturas L_PV e (b) m ≤ |α|."*
+
+**Verificação contra a fonte primária (`krajicek_ddp/F1_REVISAO_2026-11-29.md`):**
+
+- **(a) ✅ literal:** Problema 2.1 — *"**L_PV-structures** M*, M′: M ⊆ M* ⊆ M′"*
+  ⟹ fechamento sob `|·|` ⟹ **`Log(M*) ⊆ M*`** (o passo que o F1 não examinou);
+- **(b) ✅ literal:** §1 — *"m is bounded by the size of the formula"*;
+  item (2) — *"α is a disjoint disjunction ⋁̇_{i<m} α_i (**m is determined
+  by α**)"*;
+- **fato decisivo (c):** item (2) — *"Let M be a model (**necessarily
+  non-standard**) of S"* → `m` pode ser não-padrão, `i₀` não é numeral
+  trivial — o passo "by (7)" é substantivo, e **a resposta do autor de
+  12/10 (`i₀ ∈ Log(M′)`) é exatamente o elo**;
+- **cadeia fecha:** `i₀ < m ≤ |α|` → `prefix(α,i₀) ∈ M′` → `i₀ ∈ Log(M′)`
+  → `(7)` → `Log(M*)` → fechamento → **`i₀ ∈ M*`**. Contraexemplo do F1
+  §2.2 **impossível** (todo `j < m ≤ |α|` é comprimento de prefixo).
+
+**Veredito: F1 reclassificado (iii) lacuna → (i) PASSO VÁLIDO**
+(expositivamente comprimido no artigo; ressalvas **(C)** r1–r3:
+identidade de prefixo em modelos não-padrões não verificada formalmente ·
+coding · sentido de "structure").
+
+**Repercussões:**
+
+1. **DD3/INDICE/RELATORIO** atualizados com nota datada (verbatim v4+v5
+   continua ✓; a *leitura* de lacuna foi refutada);
+2. **Banner de reclassificação** no topo de `F1_verificacao_passo7.md`
+   (corpo original preservado como registro da rodada 10/10);
+3. **Errata/carta perde o ponto principal** — e a chave já estava no
+   repositório desde 12/10 (resposta Q1 registrada como "leitura (A)" para
+   M.2, **sem conectar a F1** — lição: propagar respostas do autor por
+   todas as frentes afetadas);
+4. **Frentes G–N:** nenhum lema é refutado (são resultados próprios), mas a
+   motivação muda de "reparar lacuna" para "delimitar reparações";
+   Equipe E perde o alvo;
+5. **Follow-up Q2–Q4 atualizado:** parágrafo de *confirmação* da leitura de
+   F1 (pergunta ao autor, não afirmação) — se ele confirmar, DD3 vira
+   "retirado";
+6. **Artefatos da carta corrigidos** ("aniversário institucional",
+   "revisada INSS", `Log(M')={i_N,…,i₂}` → definição correta).
+
+**Pendências:** (r1) identidade `|prefix_j(α)|=j` em modelos não-padrões —
+única rota de reabertura de F1; confirmação do autor no follow-up.
+
+---
+
 ## Fase 10 — O que está em aberto (programa δ/𝒢; a Fase 11 tem seus próprios abertos)
 
 > **Caixa PPR — regime de leitura (fixado 12/10/2026, avaliação externa P4):**

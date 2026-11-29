@@ -200,6 +200,13 @@ retomada da mesma sessão (quando falhavam, o orquestrador completava).
 
 ### 6.1 A lacuna é real e está em ambas as versões (F, G)
 
+> **NOTA DE RECLASSIFICAÇÃO (29/11/2026, pós-auditoria externa):** a contestação da
+> auditoria (28/11) foi verificada contra a fonte primária: **o passo (5) é VÁLIDO**
+> (`M*,M′` são `L_PV`-structures ⟹ `Log(M*)⊆M*`; `m≤|α|`; `i₀∈Log(M′)` pela
+> resposta do autor) — a "lacuna" era expositiva. O texto abaixo é **preservado como
+> registro** da leitura de 10/10/2026; ver
+> `krajicek_ddp/F1_REVISAO_2026-11-29.md` (ressalvas C: r1 prefixo, r2 coding, r3 structure).
+
 - **F1** (referee 10/10): a lacuna do passo (5) — *"But by (7) i_o is also already
   in M\*"* — está **verbatim** na v4 **e** na v5/LMCS (Teorema 4 → **Teorema 3**).
   A configuração natural de reparo é ZFC-falsa.
@@ -311,7 +318,9 @@ valorações falsificantes, todos provados em Lean 4 (`lake build` limpo).
 
 **Segunda onda (F–M, referee-processada):**
 
-1. **A lacuna do passo (5) é real** em v4 **e** v5/LMCS; a configuração de reparo é
+1. ~~**A lacuna do passo (5) é real**~~ — **RECLASSIFICADO (29/11): passo VÁLIDO**
+   (ver `F1_REVISAO_2026-11-29.md`; leitura original preservada no F1 com banner); a verbatim
+   do texto em v4 **e** v5/LMCS continua confirmada; a configuração de reparo é
    ZFC-falsa (G2); a correção certa é a troca `2.1→(F-sent)` — teorema condicional
    correto, **hipótese trocada falsa para a semente**.
 2. **O forcing não adianta**: `Log(M[G])=Log(M)` (G1) refuta `(F-b')`; a rota de

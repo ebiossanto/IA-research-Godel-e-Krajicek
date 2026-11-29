@@ -11,7 +11,11 @@
 > de `M'` ∈ `Log(M')`; autor: *"analisarei o resto quando tiver tempo"*).
 > Janela de follow-up de 2–4 semanas **vencida** (6+ semanas em 28/11).
 >
-> **Numeração:** este rascunho reusa **Q2/Q3/Q4 exatamente como recebidas
+> **F1 (29/11/2026):** a verificação `F1_REVISAO_2026-11-29.md` reclassificou a lacuna
+para **passo válido** — o parágrafo de confirmação (EN/PT) foi acrescentado acima; se o
+autor confirmar, a errata perde o ponto principal e `DD3` é atualizado para **retirado**.
+
+**Numeração:** este rascunho reusa **Q2/Q3/Q4 exatamente como recebidas
 > na carta de 11/10** (o que ele tem na caixa de entrada). ⚠️ Nota de
 > consistência: os docs internos (`PLANO`, `ONDE_ESTAMOS`) parafraseiam
 > Q2–Q4 como "range de τ_N / divergência hip / container H3" — se qualquer
@@ -33,6 +37,14 @@ Dear Dr. Krajíček,
 Thank you again for your reply of 12 October clarifying that i_0 is the
 length of some element of M′ and therefore lies in Log(M′). We have adopted
 that reading and updated our notes accordingly.
+
+In fact, together with (7) and the observation that M* is an
+`L_PV`-structure (so every element of Log(M*) is an element of M*),
+this appears to **close item (5) of the proof for us**: the step
+"But by (7) i_o is also already in M*" goes through via
+i_0 ∈ Log(M′) = Log(M*) ⊆ M*. An earlier "gap" we reported was,
+on reflection, only an expository compression. Could you confirm
+this reading? If so, we will withdraw that part of our note entirely.
 
 You mentioned that you would analyze the rest of our email when you had more
 time. Since then, we have only re-checked our own side: the sentence at
@@ -75,6 +87,14 @@ euambiente@gmail.com · https://github.com/ebiossanto
 > Agradeço novamente sua resposta de 12 de outubro esclarecendo que i_0 é o
 > comprimento de algum elemento de M′ e, portanto, pertence a Log(M′).
 > Adotamos essa leitura e atualizamos nossas notas.
+>
+> Na verdade, somado a (7) e à observação de que M* é estrutura
+> `L_PV` (todo elemento de Log(M*) é elemento de M*), isso parece
+> **fechar o item (5) da prova para nós**: o passo "But by (7) i_o is
+> also already in M*" vale via i_0 ∈ Log(M′) = Log(M*) ⊆ M*.
+> Uma "lacuna" anterior que reportamos era, em reflexão, apenas
+> compressão expositiva. Pode confirmar essa leitura? Se sim,
+> retiraremos essa parte da nota por completo.
 >
 > Você mencionou que analisaria o resto do nosso e-mail quando tivesse mais
 > tempo. Desde então, apenas reverificamos do nosso lado: a frase no item (5)
