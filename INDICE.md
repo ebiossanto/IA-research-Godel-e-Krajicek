@@ -1,6 +1,7 @@
 # Indice da Pesquisa Gödel–Krajíček
 
-**Versão:** 6.47 (28/11/2026 — **+ integração caos_lyapunov/**: 3 repos da linha
+**Versão:** 6.48 (29/11/2026 — **+ fuzz independente Lema 4.1/Teorema 4.3**:
+26.300 provas / 0 falhas, fix passo(3) exercitado 773×, custo/lit ≤ 1,75 — resposta à auditoria 28/11 · v6.47 (28/11/2026 — **+ integração caos_lyapunov/**: 3 repos da linha
 irmã de sistemas dinâmicos auditados e integrados com referee (Eixo B
 descartado; claims S²₂ e corr(grau) REJEITADAS; benchmark Tseitin
 =candidata (C); v6.46: **dia das integrações de repositórios**: — **dia das integrações de repositórios**:
@@ -49,6 +50,7 @@ em Core; rascunho MO (não postado)
 | **`gk_prosa_lean_lint.py`** | **Leitura adversarial prosa×Lean** (modelo red team pequalnp): P1 refs de `sorry` × warning real do Lean · P2 contagem · **P3 tokens + P3b diff dos 3 quotes A.1 + P3c fragmento F1 × 3 transcrições** · P4 reprodução `3000/3000` (`--replay`: + 5 taxas + médias) · P5/P6 guardas §9.1 · **P7 manifesto de 15 entradas (§B + E + Q2.4)** · **P8 rodadas §D.2** · **P9 cross-refs do §9.2 (4 condicionais τ_N + terminologia)** · **P10 fonte primária arXiv v4+v5 (lacuna nas duas; Thm 4→3)**. r1–r5: ver `PROSA_VS_LEAN_r*_referee.md` | **ATIVO — NO CI ao lado do `claims_lint`** (job `claims-lint`, sem `--replay`) |
 | **`gk_minref.py` (+ `gk_minref_referee.md`, `gk_minref_results.*`)** | **Comprimento MÍNIMO exato de refutação** via REF_t (fecho + pares completos); validação (units=3, ABC=5, sat=∞); benchmark17/17 exatos `{7:6,9:4,11:1,5:2}`; **6º bug (sobreposição)** encontrado; **T1 do teste LP verificado92/92** | **ATIVO — RECOMENDADO r1** |
 | **`gk_dd_cert.py` (+ teste/referee/demo)** | **EXTRATOR DE CERTIFICADOS DD** — Teorema 4.3 executável: saturação/DAG/**DRAT→DAG** (UP com rastreio) → certificado da sub-derivação pura + **verificador independente** (recusa adulteração); motor Res(k) com **detecção automática de violação (G1)**; teste7/7 no CI | **ATIVO — RECOMENDADO r1 · peça da auditoria externa** |
+| **`fuzz_independente_lema41_teorema43.py`** (+ `fuzz_independente_lema41_teorema43_results.json`, `_referee.md`)** | **FUZZ INDEPENDENTE (P) do Lema 4.1 + Teorema 4.3** — resposta direta à auditoria externa de 28/11 (implementação própria: literal sinalado, passos axiom|resolve|weaken|copy, fecho DP em bitmask; sem reuso de `experimentos_disjuncao.py`); verifica v0 (prova original válida), `E_i ⊆ D_i`, `E_s = ⊥`, sub-refutação pura ≤|π| com folhas ∈ Λ_{i*} e `i*` = lado único insat · **run 29/11 (seed 20261128): 26.300 provas / 0 falhas** · **fix do passo (3) exercitado 773×** (variante ingênua falha = `reuse_terminal`, reproduz o achado (i) da auditoria) · **custo/literais máx 1,75 · médio ~1,2** (confirma (ii): ≤2,5, refuta `O(|π|²)` como cota real) · determinismo OK · referee r1: 2 defeitos do próprio fuzz corrigidos antes do run final (máscara taut 32 bits; hash CRLF) + limites B1–B5 declarados (não é prova; provas ≤ ~30 linhas; i* único) | **EXECUTADO — RECOMENDADO r1 (N2)** |
 | `EVOLUCAO_PROJETO.md` | **HISTÓRICO VIVO** | **ATUALIZAR A CADA PASSO** |
 | `ONDE_ESTAMOS_E_PROXIMOS_PASSOS.md` | Estado honesto (Level 0→4) + descobertas possíveis D1–D6 (13/10) + gaps | ATIVO (indexado em 19/11 pelo claims-lint) |
 | `09_EVOLUCAO_PERFIL_REFLEXAO_GERADORES.md` | **NÚCLEO: g^{a,b}, δ, 𝒢, ρ_b, RBT + §35–40** | **ATIVO** |

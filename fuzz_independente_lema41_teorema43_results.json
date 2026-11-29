@@ -1,0 +1,98 @@
+{
+  "experimento": "FUZZ_INDEPENDENTE_LEMA41_TEOREMA43",
+  "python": "3.15.2",
+  "resultados": {
+    "leitura": "Verificação independente (P) dos invariantes (a)-(e) do Teorema 4.3 sobre provas geradas com enfraquecimento, cópias DAG e resolventes tautológicos. 'naive_falhou' reproduz o achado (i) da auditoria 28/11 (cadeia do passo 3); 'custo_max_ratio' confronta o achado (ii) (custo linear em literais). 'falhas' = 0 exige: prova original válida, E_i ⊆ D_i, E_s = ⊥, sub-refutação pura ≤ |π| com folhas ∈ Λ_{i*}, i* ∈ lados-insat. N2 — não substitui auditoria N4.",
+    "rodadas": [
+      {
+        "alvo": 20000,
+        "caminho_junk": 9568,
+        "caminho_replay": 10432,
+        "com_copy_on_path": 9954,
+        "com_linha_mista": 16333,
+        "com_linha_mista_on_path": 240,
+        "com_weaken_on_path": 8644,
+        "copia_final": 299,
+        "custo_max_por_linha": 5,
+        "custo_max_ratio": 1.75,
+        "custo_ratio_medio": 1.228,
+        "etiqueta": "R1_padrao",
+        "falhas": 0,
+        "falhas_dump": [],
+        "fix_cadeia": 557,
+        "i_star_errado": 0,
+        "naive_falhou": 557,
+        "naive_motivos": {
+          "reuse_terminal": 557
+        },
+        "provas": 20000,
+        "sub_max": 19,
+        "tempo_s": 438.55
+      },
+      {
+        "alvo": 6000,
+        "caminho_junk": 2889,
+        "caminho_replay": 3111,
+        "com_copy_on_path": 3283,
+        "com_linha_mista": 4980,
+        "com_linha_mista_on_path": 56,
+        "com_weaken_on_path": 2895,
+        "copia_final": 100,
+        "custo_max_por_linha": 4,
+        "custo_max_ratio": 1.65625,
+        "custo_ratio_medio": 1.158,
+        "etiqueta": "R2_mistura_pesada",
+        "falhas": 0,
+        "falhas_dump": [],
+        "fix_cadeia": 163,
+        "i_star_errado": 0,
+        "naive_falhou": 163,
+        "naive_motivos": {
+          "reuse_terminal": 163
+        },
+        "provas": 6000,
+        "sub_max": 18,
+        "tempo_s": 125.79
+      },
+      {
+        "alvo": 300,
+        "caminho_junk": 132,
+        "caminho_replay": 168,
+        "com_copy_on_path": 202,
+        "com_linha_mista": 250,
+        "com_linha_mista_on_path": 3,
+        "com_weaken_on_path": 150,
+        "copia_final": 49,
+        "custo_max_por_linha": 3,
+        "custo_max_ratio": 1.4848484848484849,
+        "custo_ratio_medio": 1.2,
+        "etiqueta": "R3_copias_pesadas",
+        "falhas": 0,
+        "falhas_dump": [],
+        "fix_cadeia": 53,
+        "i_star_errado": 0,
+        "naive_falhou": 53,
+        "naive_motivos": {
+          "reuse_terminal": 53
+        },
+        "provas": 300,
+        "sub_max": 15,
+        "tempo_s": 6.36
+      }
+    ],
+    "sanidade": "OK (2 casos)",
+    "sha256": "e3168d51f11628f698caa4ecd423639d231bf36c7a70bcb0128674fdf2a3ef6f",
+    "totais": {
+      "com_linha_mista": 21563,
+      "copia_final": 448,
+      "custo_max_ratio": 1.75,
+      "falhas": 0,
+      "i_star_errado": 0,
+      "naive_falhou": 773,
+      "provas": 26300
+    }
+  },
+  "seed": 20261128,
+  "timestamp_utc": "2026-11-29T02:17:14+00:00",
+  "versao": "1.0.0"
+}
