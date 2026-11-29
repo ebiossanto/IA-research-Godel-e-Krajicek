@@ -93,9 +93,9 @@ pontos (L4 e, sem o ramo L8-A3, L1).
 > **Teorema C2.2′ (P).** Seja `Λ = Λ₁ ⊎ … ⊎ Λ_m` (CNF, variáveis disjuntas)
 > e `Π` uma refutação `Res(k)` de `Λ` **linha-pura**: *toda linha de `Π` usa
 > variáveis de um único `X_i`* (exclui enfraquecimentos mistos). Então existe
-> algoritmo `O(|Π|·m)` que devolve `i*` com refutação `Res(k)` de `Λ_{i*}` com
+> algoritmo `O(|Π|·m)` *(cota revista em 29/11/2026 pos-auditoria: `O(|P| + |L|)` em notacao unicode = `O(‖Π‖+‖Λ‖)` — ver `C_disjuncao_viavel.md` §2.3)* que devolve `i*` com refutação `Res(k)` de `Λ_{i*}` com
 > `≤ |Π|` linhas e largura `k`. Em particular `DD_{Res(k)} ∈ P` **sob a
-> promessa linha-pura** (verificável em `O(|Π|·k·m)`).
+> promessa linha-pura** (verificável em `O(|Π|·k·m)` → `O(‖Π‖)` *(cota revista em 29/11/2026 pos-auditoria: `O(|P| + |L|)` em notacao unicode = `O(‖Π‖+‖Λ‖)` — ver `C_disjuncao_viavel.md` §2.3)*).
 
 **Prova.** Para cada linha `v` denote `s(v)` o lado único de `λ(v)`.
 (i) *Corte preserva o lado:* as premissas `A∨t` e `B∨(¬l₁…¬lⱼ)` compartilham
@@ -111,7 +111,7 @@ premissas estruturais; por (i)–(iii) toda linha acessível tem o **mesmo** lad
 `∅`, pois suas conclusões contêm termo/premissa não-vazio). Folhas acessíveis pertencem a `Λ_{i*}`; restringir `Π` às
 linhas acessíveis dá uma refutação `Res(k)` válida de `Λ_{i*}` (cada
 inferência continua válida e toda folha é de `Λ_{i*}`) com `≤ |Π|` linhas e
-largura `≤ k`. Verificar a promessa: `O(|Π|·k·m)`. ∎
+largura `≤ k`. Verificar a promessa: `O(|Π|·k·m)` → `O(‖Π‖)` *(cota revista em 29/11/2026 pos-auditoria: `O(|P| + |L|)` em notacao unicode = `O(‖Π‖+‖Λ‖)` — ver `C_disjuncao_viavel.md` §2.3)*. ∎
 
 **Relação com o contraexemplo:** L5/L9 são enfraquecimentos **mistos** — a
 instância é excluída pela promessa de linha-pura ✓. O contraexemplo mostra que

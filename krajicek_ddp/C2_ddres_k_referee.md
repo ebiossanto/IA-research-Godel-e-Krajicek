@@ -1,5 +1,8 @@
 # Referee C2 — rodada 5 — `C2_ddres_k.md` (v5)
 
+> **ERRATA DE CUSTO (29/11/2026, pós-auditoria):** a cota `O(|Π|²+|Π|·m)` / `O(|Π|·m)` citada neste log era a declaração vigente NA ÉPOCA da rodada. A revisão de 29/11 resolveu a tensão: **`O(‖Π‖+‖Λ‖)` no modelo RAM** (cópias por ponteiro O(1), sem fator `m` — tabela `lado[v]`). Corpo abaixo **preservado como registro histórico**. Ver `C_disjuncao_viavel.md` §2.3.
+
+
 **RECOMENDADO** (com os MENORES de rotulagem abaixo, a aplicar antes do arquivo final)
 
 ## (a) O rebaixamento é honesto e as (O1)–(O4) cobrem os fatais das rodadas 3–4?

@@ -1,0 +1,154 @@
+--- /tmp/a.md	2026-11-29 01:07:54.425287477 +0000
++++ /tmp/b.md	2026-11-29 01:07:54.426312239 +0000
+@@ -207,31 +207,41 @@
+ Algumas apresentações de resolução admitem a regra de **enfraquecimento**
+ (`de C derive C ∨ D` — ver a definição usada em [Pap26]).
+ 
+-> **Lema 4.1 (B) — recorte.** Seja `Π = (D_1,…,D_s)` uma refutação de `Λ` com
+-> resolução **e** enfraquecimento. Existe algoritmo que calcula cláusulas
+-> `E_1,…,E_s` tal que (a) `E_i ⊆ D_i` para todo `i`; (b) `(E_1,…,E_s)` é uma
+-> derivação de `Λ` por **resolução pura** (sem enfraquecimento) com `E_s = ∅`;
+-> (c) cada `E_i` usa no máximo `|D_i|` literais e o custo é `O(|Π|²)` no
+-> pior caso (`O(Σ_i |D_i|·|D_{pares}|)` na prática).
+-
+-*Demonstração.* Processa-se `Π` na ordem das linhas (folhas primeiro),
+-mantendo o invariante: **`E_i ⊆ D_i` e `E_i` é derivável por resolução pura a
+-partir de `Λ`** (com linhas auxiliares entre os `E_j`, `j < i`, já calculados).
+-
+-- Folha `D_i ∈ Λ`: `E_i := D_i` (própria cláusula, `E_i ⊆ D_i` ✓).
+-- Enfraquecimento `D_i = D_j ∪ F`: `E_i := E_j`. Como `E_j ⊆ D_j ⊆ D_i` ✓ e
+-  `E_j` é derivável ✓ (nenhuma inferência nova).
+-- Resolução `D_i = (D_j ∖ {l}) ∪ (D_k ∖ {¬l})` com `D_j ∋ l`, `D_k ∋ ¬l`:
+-  - se `l ∈ E_j` **e** `¬l ∈ E_k`: `E_i := (E_j ∖ {l}) ∪ (E_k ∖ {¬l})` — uma
+-    inferência de resolução válida, e `E_i ⊆ D_i` ✓;
+-  - se `l ∉ E_j`: `E_i := E_j`; como `E_j ⊆ D_j ∖ {l} ⊆ D_i` ✓, a inclusão vale,
+-    e `E_i` é derivável sem nova inferência (basta reaproveitar `E_j`);
+-  - senão (`l ∈ E_j` e `¬l ∉ E_k`): `E_i := E_k ⊆ D_k ∖ {¬l} ⊆ D_i` ✓.
+-
+-No fim, `E_s ⊆ D_s = ∅`, logo `E_s = ∅`. Coletando as linhas `E_i` distintas
+-com suas justificações (cada uma justificada por no máximo uma inferência de
+-resolução sobre linhas anteriores, ou reaproveitando uma linha anterior),
+-obtém-se uma refutação pura de `Λ` com no máximo `s` linhas. □
++> **Lema 4.1 (B) — recorte (versão revista, 29/11/2026).** Seja `Π = (D_1,…,D_s)`
++> uma refutação de `Λ` por resolução **e** enfraquecimento (dag-like). Existem
++> cláusulas `E_1,…,E_s` e uma função *representante* `r : {1..s} → {1..s}` tais que:
++> (a) `E_i ⊆ D_i` e `E_i = E_{r(i)}`, com `r(i) ≤ i` e `r(r(i)) = r(i)`;
++> (b) chamamos *real* a linha `i` com `r(i) = i` e *cópia* às demais. Toda linha
++> real é ou uma folha (`E_i = D_i ∈ Λ`) ou uma resolvente
++> `E_i = (E_a∖{l}) ∪ (E_b∖{¬l})` com `a, b` linhas **reais** `< i`, `l ∈ E_a`,
++> `¬l ∈ E_b`. Logo as linhas reais, em ordem, formam uma derivação por resolução
++> **pura** (sem enfraquecimento e sem linhas repetidas por cópia) de `Λ`;
++> (c) `E_s = ∅`; portanto a linha real `t := r(s)` satisfaz `E_t = ∅`;
++> (d) o cálculo custa `O(‖Π‖)`, com `‖Π‖ := Σ_i (|D_i| + 1)`, no modelo RAM, com
++> cláusulas guardadas como conjuntos de hash e `E_i` compartilhada **por ponteiro**
++> com `E_{r(i)}` nas cópias.
++
++*Demonstração.* Processa-se `Π` na ordem das linhas, mantendo o invariante:
++**`E_i ⊆ D_i`, `r(i)` é real e `E_i = E_{r(i)}` é derivável por resolução pura a partir
++de `Λ` usando só linhas reais.**
++
++- Folha `D_i ∈ Λ`: `r(i) := i`, `E_i := D_i`. Custo `O(|D_i|)`.
++- Enfraquecimento `D_i = D_j ∪ F`: `r(i) := r(j)`, `E_i := E_j` (ponteiro, custo `O(1)`).
++  `E_j ⊆ D_j ⊆ D_i` ✓. Nenhuma inferência nova.
++- Resolução `D_i = (D_j∖{l}) ∪ (D_k∖{¬l})` com `l ∈ D_j`, `¬l ∈ D_k`. Sejam
++  `a := r(j)` e `b := r(k)` (linhas reais; `E_j = E_a`, `E_k = E_b`):
++  1. se `l ∈ E_j` **e** `¬l ∈ E_k`: `r(i) := i`, `E_i := (E_a∖{l}) ∪ (E_b∖{¬l})`,
++     uma inferência de resolução entre as linhas reais `a` e `b`; `E_i ⊆ D_i` ✓.
++     Como `E_a∖{l}` e `E_b∖{¬l}` estão contidos em `E_i ⊆ D_i`, vale
++     `|E_a| + |E_b| ≤ 2|D_i| + 2`: custo `O(|D_i| + 1)`;
++  2. se `l ∉ E_j`: `r(i) := a`, `E_i := E_j ⊆ D_j∖{l} ⊆ D_i` ✓ (ponteiro, `O(1)`);
++  3. senão (`l ∈ E_j` e `¬l ∉ E_k`): `r(i) := b`, `E_i := E_k ⊆ D_k∖{¬l} ⊆ D_i` ✓
++     (ponteiro, `O(1)`).
++
++Os testes de pertinência `l ∈ E_j`, `¬l ∈ E_k` custam `O(1)` com conjuntos de hash.
++No fim, `E_s ⊆ D_s = ∅`, logo `E_s = ∅` e `E_t = E_{r(s)} = ∅`. As premissas de toda
++linha real são reais por construção (são `r(j)` e `r(k)`), o que prova (b). O custo
++total é `≤ Σ_i (2|D_i| + 2) = 2‖Π‖`. □
+ 
+ ### 2.3 Lema da pureza e o algoritmo de projeção
+ 
+@@ -248,37 +258,57 @@
+ tem variáveis de `X_i`. (2) os dois pais contêm a variável de `l`; aplicando
+ (1), ambos são puros sobre o mesmo lado. □
+ 
+-> **Teorema 4.3 (B) — `DD_Res ∈ P`, com sub-prova ótima.** Seja `Λ = ⨄_{i<m} Λ_i`
+-> com `Λ_i` puro sobre `X_i` (disjuntos), e `Π` uma refutação de `Λ` por
+-> resolução (com ou sem enfraquecimento, tree-like ou dag-like). Em tempo
+-> `O(|Π|·m)` (com constante pequena; na prática linear em `|Π|`) devolve-se um
++> **Teorema 4.3 (B) — `DD_Res ∈ P`, com sub-prova ótima (versão revista,
++> 29/11/2026).** Seja `Λ = ⨄_{i<m} Λ_i` com `Λ_i` puro sobre `X_i` (disjuntos), e `Π`
++> uma refutação de `Λ` por resolução (com ou sem enfraquecimento, tree-like ou
++> dag-like). Em tempo `O(‖Π‖ + ‖Λ‖)` (modelo RAM; **sem fator `m`**) devolve-se um
+ > índice `i*` com `Λ_{i*}` insatisfatível (logo, na convenção da Seção 2.1,
+-> `α_{i*} ∈ TAUT`), junto de uma **refutação pura de `Λ_{i*}` com no máximo
+-> `|Π|` linhas**.
++> `α_{i*} ∈ TAUT`), junto de uma **refutação pura de `Λ_{i*}` com no máximo `|Π|`
++> linhas**.
+ 
+-*Algoritmo e demonstração.* (1) Aplique o Lema 4.1: obtenha `(E_1,…,E_s)` refutação
+-pura de `Λ`, `E_s = ∅`. (2) Se `E_s = ∅` já é uma linha **axioma** de `Λ`
+-(isto é, `Λ` contém a clausula vazia), algum `Λ_{i*}` contém `∅`, logo é
+-insatisfatível: devolva esse `i*`. (3) Caso contrário, `E_s` é resolvente de
+-`E_a ∋ l`, `E_b ∋ ¬l`; ambos são não vazios, logo (Lema 4.2) puros sobre um
+-mesmo lado `i* := lado(E_a) = lado(E_b)`. (4) Restrinja a derivação às linhas
+-**acessíveis** a partir de `E_s` (reconstruindo as dependências: pais de
+-resolução; e, no caso de reaproveitamento "cópia", a linha-fonte). Pela prova
+-do Lema 4.2, toda linha acessível é pura sobre `i*` (indução retroativa: os
+-pais de um resolvente compartilham variável, logo são do mesmo lado; cópias
+-mantêm a linha; folhas acessíveis são puras e, por construção, pertencem a
+-`Λ_{i*}`). (5) A lista das linhas acessíveis (deduplicadas) é uma refutação
+-**sem enfraquecimento** de `Λ_{i*}` — cada inferência continua válida e
+-todas as folhas pertencem a `Λ_{i*}` — e termina em `∅`; logo `Λ_{i*}` é
+-insatisfatível e `α_{i*}` é tautologia. O número de linhas é ≤ `s = |Π|`. Cada
+-passo é linear (testar `vars(linha) ⊆ X_i` é `O(|Π|·m)` no total). □
++*Algoritmo e demonstração.* (1) Aplique o Lema 4.1: obtenha `E`, `r` e a linha
++real `t = r(s)` com `E_t = ∅`. Construa, em `O(‖Λ‖)`, a tabela `lado[v]` (bloco `X_i`
++de cada variável `v`) e o bloco de cada axioma. (2) **Caso `t` folha:** `∅ ∈ Λ`, e
++`∅` pertence a algum bloco `Λ_{i*}`, que é insatisfatível: devolva `i*` e a
++refutação de uma linha. (3) **Caso `t` resolvente:** por (b), `E_t` é resolvente de
++duas linhas **reais** `a, b` com `l ∈ E_a`, `¬l ∈ E_b`. Atenção: `E_s` pode ser mera
++*cópia* de `E_t` (a versão anterior supunha que `E_s` fosse a própria resolvente e
++não tratava esse caso); por isso o algoritmo parte de `t = r(s)`, e não de `s`. Como
++`E_a, E_b` contêm `l`, `¬l`, são não vazias; o Lema 4.2(2), aplicado à derivação pura
++formada pelas linhas reais, dá que ambas são puras sobre o mesmo lado
++`i* := lado[var(l)]`. (4) Seja `R` o conjunto das linhas reais alcançáveis a partir de
++`t` pelas premissas (busca em `O(‖Π‖)`; linhas identificadas por **índice**, sem
++deduplicar por igualdade de cláusulas, e sem cópias a atravessar, pois as premissas já
++são reais). **Afirmação:** todo `x ∈ R∖{t}` é não vazia, tem todas as variáveis em
++`X_{i*}`, e toda folha de `R` pertence a `Λ_{i*}`. *Prova* (por indução nos índices
++decrescentes): `x ∈ R∖{t}` é premissa de algum `y ∈ R` com pivô `v_y`, e `x` contém
++`v_y` ou `¬v_y`; logo `x ≠ ∅`. Para `y = t`, `v_t ∈ X_{i*}` por definição de `i*`. Para
++`y ≠ t`, `y` é não vazia e, por hipótese de indução, tem variáveis em `X_{i*}`; as
++premissas de `y` são puras (Lema 4.2(1)) e contêm `v_y`, logo ambas são puras sobre
++`lado[v_y]`, e `y`, resolvente delas e não vazia, só tem variáveis desse lado; então
++`lado[v_y] = i*`. Assim `x` (que contém `v_y`) tem variáveis só em `X_{i*}`. Se `x` é
++folha, é uma cláusula não vazia de algum `Λ_j` com variável de `X_{i*}`, logo
++`j = i*`. (5) As linhas de `R`, com as justificações do Lema 4.1(b), formam uma
++refutação **sem enfraquecimento** de `Λ_{i*}` que termina em `∅`: cada inferência é
++válida e todas as folhas estão em `Λ_{i*}`. Logo `Λ_{i*}` é insatisfatível e
++`α_{i*}` é tautologia, com `|R| ≤ s` linhas. O tempo total é `O(‖Π‖ + ‖Λ‖)`. □
+ 
+ **Comentários.**
+-- **(B) Nota de custo (referee prosa×Lean r1, 26/11/2026):** o enunciado acima
+-  declara `O(|Π|·m)`, mas o passo (1) aplica o Lema 4.1, de custo `O(|Π|²)` no
+-  pior caso — o total honesto é `O(|Π|² + |Π|·m)` (cota combinada já usada em
+-  `C2_ddres_k.md:73`; tensão registrada em `AUDITORIA_EXTERNA_DDRES_G-N.md`
+-  §A.3(d), a cargo do auditor arbitrar).
++- **(B) Nota de custo e do passo (3) (revisão 29/11/2026, após auditoria
++  independente):** (i) a versão anterior declarava `O(|Π|·m)` no teorema e
++  `O(|Π|²)` no Lema 4.1(c), e registrava a tensão como "a cargo do auditor"
++  (referee prosa×Lean r1; `AUDITORIA_EXTERNA_DDRES_G-N.md` §A.3(d)). A tensão **se
++  resolve**: com conjuntos de hash e `E_i` por ponteiro, os casos de enfraquecimento e
++  de recorte (2) e (3) custam `O(1)`, e o caso (1) custa `≤ 2|D_i| + 2`; o total é
++  `≤ 2‖Π‖`, linear no tamanho da prova em literais, e o fator `m` desaparece porque o
++  lado de uma variável é lido de uma tabela. (A cota `O(‖Π‖ + ‖Λ‖)` vale no modelo
++  RAM; numa máquina de Turing há fatores polilogarítmicos, o que não altera
++  `DD_Res ∈ P`.) (ii) o passo (3) supunha `E_s` resolvente; em provas com
++  enfraquecimento `E_s` pode ser cópia (em 403 de 20.000 provas aleatórias de um teste
++  independente). A introdução do representante `r(·)` corrige isso e dispensa o
++  tratamento especial de "cópias" no passo (4). Teste independente: 26.300 provas
++  aleatórias (enfraquecimento livre, DAG com reuso), nenhuma falha, custo medido
++  `≤ 2‖Π‖` em todas.
+ - **(B)** Tree-like é subcaso (uma árvore é um DAG). Dag-like coberto.
+ - **(B)** O teorema dá a **FDP com polinômio `p(t) = t`** (ótimo) para resolução
+   — reprovando, de forma autocontida e construtiva, o fato citado em [Gar24]

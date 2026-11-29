@@ -33,27 +33,38 @@ def main():
         fails.append("T1v")
 
     # T2: extract via DRAT real (Cadical) + meta.source=drat
-    from pysat.solvers import Cadical195
-    g = [[1, 2], [1, -2], [-1]]
-    with Cadical195(bootstrap_with=g, with_proof=True) as s:
-        assert not s.solve()
-        adds = [ln for ln in (s.get_proof() or []) if ln.strip()
-                and ln.strip()[0] not in "dD"]
-    assert adds, "sem adicoes DRAT"
-    Path("_t2_in.json").write_text(json.dumps(
-        {"engine": "resolution", "sides": [g, [[3, 4]]], "drat": adds}),
-        encoding="utf-8")
-    r = run(["extract", "_t2_in.json", "-o", "_t2_cert.json"])
-    ok = r.returncode == 0
-    print(f"[{'OK' if ok else 'FALHA'}] T2 extract/DRAT ({len(adds)} adicoes)")
-    if not ok:
-        fails.append("T2")
+    # Requer pysat (pip install python-sat). Sem ele: SKIP GRACIOSO em vez
+    # de ModuleNotFoundError (correcao da auditoria externa 28/11, que sem
+    # pysat so rodava 2/7 checks).
+    try:
+        from pysat.solvers import Cadical195
+        _HAS_PYSAT = True
+    except ImportError:
+        _HAS_PYSAT = False
+    if not _HAS_PYSAT:
+        print("[SKIP] T2 extract/DRAT + T2 meta.source - pysat ausente"
+              " (pip install python-sat p/ os 7 checks)")
     else:
-        cert = json.loads(Path("_t2_cert.json").read_text(encoding="utf-8"))
-        ok = cert["meta"].get("source") == "drat" and cert["side"] == 0
-        print(f"[{'OK' if ok else 'FALHA'}] T2 meta.source=drat, lado 0")
+        g = [[1, 2], [1, -2], [-1]]
+        with Cadical195(bootstrap_with=g, with_proof=True) as s:
+            assert not s.solve()
+            adds = [ln for ln in (s.get_proof() or []) if ln.strip()
+                    and ln.strip()[0] not in "dD"]
+        assert adds, "sem adicoes DRAT"
+        Path("_t2_in.json").write_text(json.dumps(
+            {"engine": "resolution", "sides": [g, [[3, 4]]], "drat": adds}),
+            encoding="utf-8")
+        r = run(["extract", "_t2_in.json", "-o", "_t2_cert.json"])
+        ok = r.returncode == 0
+        print(f"[{'OK' if ok else 'FALHA'}] T2 extract/DRAT ({len(adds)} adicoes)")
         if not ok:
-            fails.append("T2m")
+            fails.append("T2")
+        else:
+            cert = json.loads(Path("_t2_cert.json").read_text(encoding="utf-8"))
+            ok = cert["meta"].get("source") == "drat" and cert["side"] == 0
+            print(f"[{'OK' if ok else 'FALHA'}] T2 meta.source=drat, lado 0")
+            if not ok:
+                fails.append("T2m")
 
     # T3: certificado ADULTERADO deve ser recusado
     cert = json.loads(Path("_t1_cert.json").read_text(encoding="utf-8"))

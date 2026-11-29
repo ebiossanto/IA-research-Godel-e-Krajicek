@@ -844,6 +844,60 @@ revisão de sobreposição MATH_CODE_MAP×claims-lint (B3) antes de tocar
 
 ---
 
+## Fase 15 — Auditoria externa do PACOTE + revisão do Teorema 4.3 (29/11/2026)
+
+**Evento:** a **1ª via de auditoria externa (N4 parcial)** do pacote
+`auditoria_externa_ddres_GN_2026-11-28` foi recebida e processada
+(`CRITICA_EXTERNA_2026-11-29.md`). O auditor: conferiu hash×manifesto
+(102 arquivos), leu a prova inteira, rodou os experimentos (3000/3000) e
+escreveu **implementação independente** (26.300 + 8.000 provas com asserção
+`custo ≤ 2‖Π‖`); **não** compilou Lean e **não** auditou as frentes em
+profundidade.
+
+**Veredito:** *"`DD_Res ∈ P` se sustenta, com dois ajustes pequenos"* —
+ambos **aplicados ao texto do projeto**:
+
+1. **Passo (3):** `E_s` pode ser cópia (não resolvente) → função
+   **representante `r(·)`**; algoritmo parte de `t = r(s)`; premissas já
+   reais dispensam atravessar cópias/dedup; passo (4) reescrito com indução
+   (linhas alcançáveis ≠ ∅ via pivô). Diff verificado: aplica limpo e
+   reproduz o arquivo byte-a-byte (CRLF preservado).
+2. **Custo:** tensão `O(|π|·m) × O(|π|²)` **fechada** → **`O(‖Π‖+‖Λ‖)`**
+   no modelo RAM (≤ `2‖Π‖`; hash+ponteiro = O(1); sem fator `m` — tabela
+   `lado[v]`); TM: polilog — não altera `DD_Res ∈ P`.
+3. **Resíduos:**6 arquivos /13 ocorrências processados — **docs vivos
+   corrigidos com nota datada; logs de referee com errata no topo
+   (corpos preservados como registro histórico)**.
+
+**Validação própria:** `gk_dd_cert_test.py` com **skip gracioso** sem
+pysat (correção da alegação "2/7 checks" — com pysat: 7/7 ✓; sem: exit 0 ✓);
+**fuzz (pendência E3 do referee) atualizado**: docstring reflete a revisão +
+**asserção `custo ≤ 2‖Π‖`** (razão máx ~0,50, 0 violações) + run completo
+reexecutado;9 arquivos sincronizados no pacote, resíduos
+(`__pycache__`/`_t*.json`) limpos, manifesto SHA-256 regenerado, release
+republicada com **tag no commit correto** (fecha a divergência
+manifesto×tag apontada pela auditoria).
+
+**Alegação não reproduzida:** "README lista T4.1 como completo" — a única
+menção está no contexto **RETRAÍDOS/Não usar**; a string "Teorema 4.1" foi
+removida do README em `2b67578` (11/10).
+
+**Pendências abertas (ordenadas):**
+1. **F1** (crítico): a leitura do auditor ("não é lacuna"; `i₀ ∈ Log(M′)`
+   como comprimento de prefixo, coerente com a resposta de Krajíček) decide
+   o status de G–N e da errata — exige conferir `M*,M′ ⊨ L_PV` e
+   `m ≤ |α|` **no artigo**; **não tocada nesta rodada**;
+2. **Lean sorrys:** L690 (hipótese explícita vs sorry), L628 (enunciado ×
+   negação de (ST)), `gk_lean_ppr_lemma.lean` fora dos roots;
+3. **Carta:** §"Leitura e impacto" de `CARTA_FINAL_RECEBIDA.md`
+   incoerente — corrigir antes de qualquer envio;
+4. 2ª via da auditoria: frentes G–N em profundidade + Lean.
+
+**Status de auditoria (R4):** **1ª via RECEBIDA e processada (parcial)** —
+**auditoria externa pendente** para escopo restante (frentes/Lean/F1).
+
+---
+
 ## Fase 10 — O que está em aberto (programa δ/𝒢; a Fase 11 tem seus próprios abertos)
 
 > **Caixa PPR — regime de leitura (fixado 12/10/2026, avaliação externa P4):**

@@ -14,17 +14,22 @@ Verificação **computacional independente** (fuzzing) de dois resultados de
   * **Teorema 4.3 (projeção / `DD_Res ∈ P`):** devolver um lado i* com uma
     sub-refutação pura de Λ_{i*} com no máximo |π| linhas.
 
-Motivação — auditoria externa de 28/11/2026
---------------------------------------------
+Motivação — auditoria externa de 28/11/2026 (+ revisão de 29/11)
+--------------------------------------------------------------
 A auditoria independente do pacote de auditoria gerou provas aleatórias com
 enfraquecimento livre, reuso (DAG) e resolventes tautológicos (26.300 provas,
 três rodadas) e reportou:
   (i)  o passo (3) do Teorema 4.3 pressupõe que a última linha se justifique
        por resolução, mas ela pode ser **cópia** de uma linha anterior
        (~2% das provas) — é preciso seguir a cadeia de reaproveitamento até
-       uma linha real ou um axioma ("o conserto é trivial");
+       uma linha real ou um axioma;
   (ii) o custo declarado no Lema 4.1(c) superestima: no modelo RAM com
        conjuntos-hash o total é linear em |Π| em literais (medido ≤ 2,5).
+A **revisão de 29/11/2026** (`C_disjuncao_viavel.md` §2.2–§2.3, pós-
+auditoria) adotou: função **representante r(·)** (o fix de (i), formalizado)
+e cota **`O(‖Π‖+‖Λ‖)`** com `‖Π‖ := Σ(|D_i|+1)` (resolve (ii)); o enunciado
+agora declara `custo ≤ 2‖Π‖` — verificado neste fuzz como
+**asserção explícita** (além das medições ops/literais).
 Este script **reproduz esses achados de forma independente** e verifica,
 em TODA prova gerada, os invariantes (a)–(e) do contrato da auditoria.
 
@@ -790,6 +795,15 @@ def rodada(rng, n, perfil, etiqueta):
             motivo = rf[0]["tipo"]
         else:
             ok, stats, motivo = verificar(inst, steps, E, just, custo)
+            # asserção da cota revista (29/11): custo ≤ 2‖Π‖,
+            # ‖Π‖ = Σ(|D_i|+1) = literais + nº de linhas
+            if ok:
+                pi_norm = stats["literais_pi"] + stats["n_linhas_pi"]
+                if stats["custo"] > 2 * pi_norm:
+                    ok = False
+                    motivo = "d:cota_2pi_violada"
+                    cont["cota_2pi_violacoes"] = \
+                        cont.get("cota_2pi_violacoes", 0) + 1
             if ok:
                 cont["com_linha_mista"] += int(stats["linha_mista"])
                 cont["com_linha_mista_on_path"] += int(stats["linha_mista_on_path"])
@@ -809,6 +823,10 @@ def rodada(rng, n, perfil, etiqueta):
                 cont["custo_max_por_linha"] = max(
                     cont["custo_max_por_linha"],
                     stats["custo"] // max(1, stats["n_linhas_pi"]))
+                pi_norm = stats["literais_pi"] + stats["n_linhas_pi"]
+                cont["custo_max_sobre_2pi"] = max(
+                    cont.get("custo_max_sobre_2pi", 0.0),
+                    stats["custo"] / (2 * pi_norm))
         if motivo is not None:
             cont["falhas"] += 1
             if motivo.startswith("e:i_star"):
@@ -894,6 +912,8 @@ def main():
         print(f"  custo/literais...... max {c['custo_max_ratio']:.3f}"
               f"  médio {c['custo_ratio_medio']:.3f}"
               f"  max ops/linha {c['custo_max_por_linha']}")
+        print(f"  cota ≤ 2‖Π‖ ........ razão máx {c.get('custo_max_sobre_2pi', 0):.3f}"
+              f"  (<1 = OK)  violações: {c.get('cota_2pi_violacoes', 0)}")
         print(f"  sub-prova máx...... {c['sub_max']} linhas"
               f"  (|π| ≥ isso; i* errado: {c['i_star_errado']})")
         print(f"  tempo............... {c['tempo_s']}s")
@@ -921,11 +941,14 @@ def main():
                 "Verificação independente (P) dos invariantes (a)-(e) do "
                 "Teorema 4.3 sobre provas geradas com enfraquecimento, cópias "
                 "DAG e resolventes tautológicos. 'naive_falhou' reproduz o "
-                "achado (i) da auditoria 28/11 (cadeia do passo 3); "
-                "'custo_max_ratio' confronta o achado (ii) (custo linear em "
-                "literais). 'falhas' = 0 exige: prova original válida, "
-                "E_i ⊆ D_i, E_s = ⊥, sub-refutação pura ≤ |π| com folhas ∈ "
-                "Λ_{i*}, i* ∈ lados-insat. N2 — não substitui auditoria N4."),
+                "achado (i) da auditoria 28/11 (cadeia do passo 3 — função "
+                "representante r(·) da revisão 29/11); 'custo_max_sobre_2pi' "
+                "verifica a COTA REVISTA custo ≤ 2‖Π‖ (‖Π‖=Σ(|D_i|+1)) — "
+                "razão < 1 em todas as provas; 'custo_max_ratio' confronta o "
+                "achado (ii) (≤2,5). 'falhas' = 0 exige: prova original "
+                "válida, E_i ⊆ D_i, E_s = ⊥, sub-refutação pura ≤ |π| com "
+                "folhas ∈ Λ_{i*}, i* ∈ lados-insat. N2 — não substitui "
+                "auditoria N4."),
         },
     }
     out = Path(args.out) if args.out else Path(__file__).with_name(

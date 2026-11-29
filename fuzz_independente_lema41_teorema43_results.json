@@ -2,7 +2,7 @@
   "experimento": "FUZZ_INDEPENDENTE_LEMA41_TEOREMA43",
   "python": "3.15.2",
   "resultados": {
-    "leitura": "Verificação independente (P) dos invariantes (a)-(e) do Teorema 4.3 sobre provas geradas com enfraquecimento, cópias DAG e resolventes tautológicos. 'naive_falhou' reproduz o achado (i) da auditoria 28/11 (cadeia do passo 3); 'custo_max_ratio' confronta o achado (ii) (custo linear em literais). 'falhas' = 0 exige: prova original válida, E_i ⊆ D_i, E_s = ⊥, sub-refutação pura ≤ |π| com folhas ∈ Λ_{i*}, i* ∈ lados-insat. N2 — não substitui auditoria N4.",
+    "leitura": "Verificação independente (P) dos invariantes (a)-(e) do Teorema 4.3 sobre provas geradas com enfraquecimento, cópias DAG e resolventes tautológicos. 'naive_falhou' reproduz o achado (i) da auditoria 28/11 (cadeia do passo 3 — função representante r(·) da revisão 29/11); 'custo_max_sobre_2pi' verifica a COTA REVISTA custo ≤ 2‖Π‖ (‖Π‖=Σ(|D_i|+1)) — razão < 1 em todas as provas; 'custo_max_ratio' confronta o achado (ii) (≤2,5). 'falhas' = 0 exige: prova original válida, E_i ⊆ D_i, E_s = ⊥, sub-refutação pura ≤ |π| com folhas ∈ Λ_{i*}, i* ∈ lados-insat. N2 — não substitui auditoria N4.",
     "rodadas": [
       {
         "alvo": 20000,
@@ -15,6 +15,7 @@
         "copia_final": 299,
         "custo_max_por_linha": 5,
         "custo_max_ratio": 1.75,
+        "custo_max_sobre_2pi": 0.5458015267175572,
         "custo_ratio_medio": 1.228,
         "etiqueta": "R1_padrao",
         "falhas": 0,
@@ -27,7 +28,7 @@
         },
         "provas": 20000,
         "sub_max": 19,
-        "tempo_s": 438.55
+        "tempo_s": 393.23
       },
       {
         "alvo": 6000,
@@ -40,6 +41,7 @@
         "copia_final": 100,
         "custo_max_por_linha": 4,
         "custo_max_ratio": 1.65625,
+        "custo_max_sobre_2pi": 0.53,
         "custo_ratio_medio": 1.158,
         "etiqueta": "R2_mistura_pesada",
         "falhas": 0,
@@ -52,7 +54,7 @@
         },
         "provas": 6000,
         "sub_max": 18,
-        "tempo_s": 125.79
+        "tempo_s": 132.19
       },
       {
         "alvo": 300,
@@ -65,6 +67,7 @@
         "copia_final": 49,
         "custo_max_por_linha": 3,
         "custo_max_ratio": 1.4848484848484849,
+        "custo_max_sobre_2pi": 0.49074074074074076,
         "custo_ratio_medio": 1.2,
         "etiqueta": "R3_copias_pesadas",
         "falhas": 0,
@@ -77,11 +80,11 @@
         },
         "provas": 300,
         "sub_max": 15,
-        "tempo_s": 6.36
+        "tempo_s": 5.89
       }
     ],
     "sanidade": "OK (2 casos)",
-    "sha256": "e3168d51f11628f698caa4ecd423639d231bf36c7a70bcb0128674fdf2a3ef6f",
+    "sha256": "3dacd76d122c9a90e55e59b7852562ffe0ff99b38ad3613c8a892bbd111b5809",
     "totais": {
       "com_linha_mista": 21563,
       "copia_final": 448,
@@ -93,6 +96,6 @@
     }
   },
   "seed": 20261128,
-  "timestamp_utc": "2026-11-29T02:17:14+00:00",
+  "timestamp_utc": "2026-11-29T02:45:32+00:00",
   "versao": "1.0.0"
 }

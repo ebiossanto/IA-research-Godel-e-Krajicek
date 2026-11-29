@@ -27,7 +27,7 @@ comunidade.** Os resultados (P) de K, L, M, N são **argumentos próprios
 condicionais**; nenhum item aqui é lower bound; a ponte de modelos não-padrão
 para consequências de complexidade está **aberta** (ver
 `krajicek_ddp/RELATORIO_CONSOLIDADO.md` §9.1 — **três níveis de resultado**).
-**Auditoria externa independente pendente** →
+**Auditoria externa independente — 1ª via RECEBIDA e processada** (29/11/2026, parcial: prova + experimentos; veredito: *"a prova se sustenta, com dois ajustes pequenos"* — ambos aplicados; ver `CRITICA_EXTERNA_2026-11-29.md`) — e **auditoria externa pendente** para o escopo restante (frentes G–N em profundidade, Lean, F1) →
 `krajicek_ddp/AUDITORIA_EXTERNA_DDRES_G-N.md`. **Índice canônico: [`INDICE.md`](INDICE.md).**
 
 ## Os dois eixos do repositório
@@ -69,7 +69,7 @@ Resultados principais (todos (P), com logs):
 6. **Redução da refutação interna de `{C_{N_s}}`** (N): existe ⟺ `Taut(α)` tem prova
    EF interna em `M_0` — dicotomia honesta (C1′).
 7. **`DD_Res ∈ P`** com refutação pura ≤ |π| (C) — resultado próprio **com
-   auditoria externa pendente** (`krajicek_ddp/AUDITORIA_EXTERNA_DDRES_G-N.md`
+   auditoria externa pendente** (1ª via recebida 29/11 — sustenta com 2 correções aplicadas; ver `CRITICA_EXTERNA_2026-11-29.md` → `krajicek_ddp/AUDITORIA_EXTERNA_DDRES_G-N.md`
    §A: checklist recorte/DAG/pureza); o núcleo proposicional de `DD_P` é o que
    está formalizado em Lean 4 (o teorema em si é prova escrita).
 8. **✅ Nota editorial enviada a Krajíček em 11/10/2026**
@@ -81,7 +81,7 @@ Resultados principais (todos (P), com logs):
 Consolidação: `krajicek_ddp/RELATORIO_CONSOLIDADO.md` · contexto:
 `krajicek_ddp/CONTEXTO_COMUM.md` · evolução: `EVOLUCAO_PROJETO.md` ·
 **avaliação externa de 12/10 + resposta**: `CRITICA_EXTERNA_2026-10-12.md`
-(a 1ª: `CRITICA_EXTERNA_2026-10-11.md`; **3ª onda 28/11: `CRITICA_EXTERNA_2026-11-28.md`** + `ERRATA.md`).
+(a 1ª: `CRITICA_EXTERNA_2026-10-11.md`; **3ª onda 28/11: `CRITICA_EXTERNA_2026-11-28.md`** + `ERRATA.md`; **4ª onda 29/11: `CRITICA_EXTERNA_2026-11-29.md`** — auditoria do pacote + revisão do Teorema 4.3 aplicada).
 
 ## Formalização (Lean 4)
 
@@ -94,7 +94,7 @@ Consolidação: `krajicek_ddp/RELATORIO_CONSOLIDADO.md` · contexto:
 
 **O que NÃO está formalizado:** p-time, `O(1)` rodadas, p-boundedness, NP≠coNP,
 o Problema 2.1, modelos não-padrão, o Teorema 4.3 (`DD_Res ∈ P`) — este é prova
-escrita com auditoria externa pendente. O Lean **não** é evidência de
+escrita (1ª via de auditoria externa recebida 29/11, 2 correções aplicadas; auditoria externa pendente — escopo completo). O Lean **não** é evidência de
 consequências de complexidade.
 
 **Reproduzir a compilação (instalação limpa):** (1) instalar `elan`

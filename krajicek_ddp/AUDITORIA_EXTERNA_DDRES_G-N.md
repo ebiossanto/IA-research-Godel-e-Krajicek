@@ -14,12 +14,19 @@
 
 ### A.1 Enunciado (verbatim — transcrição literal de `C_disjuncao_viavel.md` §2.2–§2.3)
 
-> **Lema 4.1 (B) — recorte.** Seja `Π = (D_1,…,D_s)` uma refutação de `Λ` com
-> resolução **e** enfraquecimento. Existe algoritmo que calcula cláusulas
-> `E_1,…,E_s` tal que (a) `E_i ⊆ D_i` para todo `i`; (b) `(E_1,…,E_s)` é uma
-> derivação de `Λ` por **resolução pura** (sem enfraquecimento) com `E_s = ∅`;
-> (c) cada `E_i` usa no máximo `|D_i|` literais e o custo é `O(|Π|²)` no
-> pior caso (`O(Σ_i |D_i|·|D_{pares}|)` na prática).
+> **Lema 4.1 (B) — recorte (versão revista, 29/11/2026).** Seja `Π = (D_1,…,D_s)`
+> uma refutação de `Λ` por resolução **e** enfraquecimento (dag-like). Existem
+> cláusulas `E_1,…,E_s` e uma função *representante* `r : {1..s} → {1..s}` tais que:
+> (a) `E_i ⊆ D_i` e `E_i = E_{r(i)}`, com `r(i) ≤ i` e `r(r(i)) = r(i)`;
+> (b) chamamos *real* a linha `i` com `r(i) = i` e *cópia* às demais. Toda linha
+> real é ou uma folha (`E_i = D_i ∈ Λ`) ou uma resolvente
+> `E_i = (E_a∖{l}) ∪ (E_b∖{¬l})` com `a, b` linhas **reais** `< i`, `l ∈ E_a`,
+> `¬l ∈ E_b`. Logo as linhas reais, em ordem, formam uma derivação por resolução
+> **pura** (sem enfraquecimento e sem linhas repetidas por cópia) de `Λ`;
+> (c) `E_s = ∅`; portanto a linha real `t := r(s)` satisfaz `E_t = ∅`;
+> (d) o cálculo custa `O(‖Π‖)`, com `‖Π‖ := Σ_i (|D_i| + 1)`, no modelo RAM, com
+> cláusulas guardadas como conjuntos de hash e `E_i` compartilhada **por ponteiro**
+> com `E_{r(i)}` nas cópias.
 >
 > **Lema 4.2 (B) — pureza.** Seja `Λ = Λ_1 ⊎ ⋯ ⊎ Λ_m` com `Λ_i` usando só
 > variáveis de `X_i` e `X_1,…,X_m` disjuntos. Se `(E_1,…,E_t)` é derivação por
@@ -28,27 +35,28 @@
 > `E_a ∋ l` e `E_b ∋ ¬l`, então `E_a` e `E_b` são puras **sobre o mesmo lado**
 > `i*`.
 >
-> **Teorema 4.3 (B) — `DD_Res ∈ P`, com sub-prova ótima.** Seja `Λ = ⨄_{i<m} Λ_i`
-> com `Λ_i` puro sobre `X_i` (disjuntos), e `Π` uma refutação de `Λ` por
-> resolução (com ou sem enfraquecimento, tree-like ou dag-like). Em tempo
-> `O(|Π|·m)` (com constante pequena; na prática linear em `|Π|`) devolve-se um
+> **Teorema 4.3 (B) — `DD_Res ∈ P`, com sub-prova ótima (versão revista,
+> 29/11/2026).** Seja `Λ = ⨄_{i<m} Λ_i` com `Λ_i` puro sobre `X_i` (disjuntos), e `Π`
+> uma refutação de `Λ` por resolução (com ou sem enfraquecimento, tree-like ou
+> dag-like). Em tempo `O(‖Π‖ + ‖Λ‖)` (modelo RAM; **sem fator `m`**) devolve-se um
 > índice `i*` com `Λ_{i*}` insatisfatível (logo, na convenção da Seção 2.1,
-> `α_{i*} ∈ TAUT`), junto de uma **refutação pura de `Λ_{i*}` com no máximo
-> `|Π|` linhas**.
+> `α_{i*} ∈ TAUT`), junto de uma **refutação pura de `Λ_{i*}` com no máximo `|Π|`
+> linhas**.
 
 *Corolário imediato (da fonte, §2.3 Comentários):* a FDP com polinômio
-`p(t) = t`. *Nota de custo (referee prosa×Lean r1):* o enunciado declara
-`O(|Π|·m)`, mas o passo (1) aplica o Lema 4.1 (`O(|Π|²)`) — o total honesto é
-`O(|Π|² + |Π|·m)`; ver A.3(d).
+`p(t) = t`. *Nota de custo (revisão 29/11/2026):* a tensão `O(|Π|·m)` × `O(|Π|²)` foi resolvida; o custo total é `O(‖Π‖ + ‖Λ‖)` (ver nota em `C_disjuncao_viavel.md` §2.3 e A.3(d)).
 
-### A.2 Prova em 5 passos (para auditor)
+### A.2 Prova em 5 passos (para auditor, versão revista)
 
-1. Lema 4.1 → refutaçãopura `E` de `Λ`; 2. caso `∅` = linha-axioma → devolve o
-lado; 3. senão `∅` = resolvente de `E_a ∋ l`, `E_b ∋ ¬l` → ambos puros sobre
-`i*` (Lema 4.2); 4. restringe às linhas **acessíveis** a partir de `∅` (pais de
-resolução + linha-fonte no caso cópia/DAG) — indução retroativa mantém pureza e
-folhas ∈ `Λ_{i*}`; 5. linhas acessíveis deduplicadas = refutação pura de
-`Λ_{i*}` terminando em `∅` (≤ |Π| linhas).
+1. Lema 4.1 → refutação pura `E` de `Λ` com representante `r(·)` e linha real
+   `t = r(s)`, `E_t = ∅`; 2. se `t` é folha (`∅ ∈ Λ`) → devolve o bloco do axioma;
+3. senão `E_t` é resolvente de duas linhas **reais** `E_a ∋ l`, `E_b ∋ ¬l` → ambas
+   puras sobre `i*` (Lema 4.2) (`E_s` pode ser cópia de `E_t`: parte-se de `t`, não de
+   `s`); 4. restringe às linhas reais **alcançáveis** de `t` pelas premissas (já reais:
+   sem cópias a atravessar nem deduplicação por igualdade) — indução retroativa mantém
+   pureza e folhas ∈ `Λ_{i*}` (cada linha alcançável é não vazia pois contém o pivô de
+   quem a usa); 5. as linhas alcançáveis = refutação pura de `Λ_{i*}` terminando em `∅`
+   (≤ |Π| linhas).
 
 ### A.3 CHECKLIST — o que o auditor deve checar (os pontos nomeados pela avaliação)
 
@@ -60,16 +68,17 @@ folhas ∈ `Λ_{i*}`; 5. linhas acessíveis deduplicadas = refutação pura de
   comentários): *"o ponto delicado (enfraquecimento) é resolvido pelo Lema 4.1,
   que não é discutido nas fontes que consultamos"* — **é este o ponto de maior
   peso**.
-- **(b) DAG.** O passo 4 reconstrói dependências incluindo "cópias" (reuso).
-  Verificar: em DAG com reuso múltiplo, a restrição às acessíveis preserva
-  **cada** inferência e o deduplicamento não corrompe justificações?
+- **(b) DAG.** Revisto: o representante `r(·)` elimina as "cópias" — as premissas de
+  toda linha real já são linhas reais, e as linhas são identificadas por índice.
+  Verificar: a restrição às alcançáveis preserva **cada** inferência (cada linha real
+  é resolvente exata de duas reais) e não há deduplicação por igualdade de cláusulas.
 - **(c) Pureza (Lema 4.2).** Indução padrão — conferir o caso `(2)` para o
   resolvente final `∅` e a indução retroativa do passo 4 (folhas acessíveis
   pertencem mesmo só a `Λ_{i*}`?).
-- **(d) Complexidade (tensão a resolver).** O **Teorema 4.3** afirma
-  `O(|Π|·m)`, mas o **Lema 4.1(c)** declara custo `O(|Π|²)` no pior caso —
-  o total honesto é `O(|Π|² + |Π|·m)` (é o bound usado em `C2_ddres_k.md`).
-  **Tensão interna reconhecida — o auditor deve arbitrar.**
+- **(d) Complexidade (resolvida na revisão de 29/11/2026).** `O(‖Π‖ + ‖Λ‖)`, com
+  `‖Π‖ = Σ_i(|D_i|+1)`, no modelo RAM: cópias por ponteiro `O(1)`, caso de resolução
+  `≤ 2|D_i|+2`, total `≤ 2‖Π‖`; o lado de cada variável vem de uma tabela (sem fator
+  `m`). O auditor pode conferir a conta do Lema 4.1(d) e a escolha do modelo de custo.
 - **(e) Limite honesto já declarado**: o algoritmo garante **um** lado (`i*`);
   lado insatisfatível **não** precisa ter refutação dentro de `Π` (exemplo no
   §2.3 comentarios da fonte).

@@ -16,7 +16,7 @@
 > RETRACTADO**; **(G2)** pureza preservada (1602 DAGs) mas insuficiente;
 > **novo TEOREMA C2.2′ (P): sob promessa de LINHA-PURA** (toda linha de um
 > só lado — exclui enfraquecimento misto) `DD_{Res(k)} ∈ P` com extração
-> `O(|Π|·m)`; **critério-LP** para a família alternante (§5 do doc r2).
+> `O(|Π|·m)` → `O(‖Π‖+‖Λ‖)` *(cota revista em 29/11/2026 pos-auditoria: `O(|P| + |L|)` em notacao unicode = `O(‖Π‖+‖Λ‖)` — ver `C_disjuncao_viavel.md` §2.3)*; **critério-LP** para a família alternante (§5 do doc r2).
 > C2.2 original permanece **(C)**.
 
 > Frente C2, **v5 — rebaixamento honesto após 4 rodadas de referee**; **rodada
@@ -70,7 +70,7 @@ declarados no §4 do documento novo.
 > **Teorema C2.1 (P).** Seja `Π` refutação de `Λ` por resolução de largura-k
 > (k constante; medida = nº de linhas). O algoritmo do Teorema 4.3 devolve um
 > lado `i*` com refutação de largura-**k** de `Λ_{i*}` com ≤ |Π| linhas, em
-> `O(|Π|² + |Π|·m)`. Logo `DD_{Res^{≤k}} ∈ P` e FDP fraca `p(t)=t`.
+> `O(|Π|² + |Π|·m)` → **`O(‖Π‖+‖Λ‖)`** *(cota revista em 29/11/2026 pos-auditoria: `O(|P| + |L|)` em notacao unicode = `O(‖Π‖+‖Λ‖)` — ver `C_disjuncao_viavel.md` §2.3)*. Logo `DD_{Res^{≤k}} ∈ P` e FDP fraca `p(t)=t`.
 
 **Prova.** O algoritmo é agnóstico de largura; o Lema 4.1 produz `E_i ⊆ D_i`
 ⟹ `|E_i| ≤ k`; pureza (Lema 4.2) e restrição são agnósticas. ∎ (Corolário do
@@ -82,7 +82,7 @@ conclusão sobre a causa da falha de FDP de [Gar24] — retraída na v2.)
 ### 3.1 A proposição conjecturada
 
 > **Conjectura C2.2 (C).** Seja `Π` refutação `Res(k)` de `Λ` **puro-respeitadora**
-> (promessa verificável em `O(|Π|·m)` — **objeto: `Π` ou `E`, a ser fixado
+> (promessa verificável em `O(|Π|·m)` → `O(‖Π‖)` com tabela `lado[v]` *(cota revista em 29/11/2026 pos-auditoria: `O(|P| + |L|)` em notacao unicode = `O(‖Π‖+‖Λ‖)` — ver `C_disjuncao_viavel.md` §2.3)* — **objeto: `Π` ou `E`, a ser fixado
 > conforme (O4)** —: toda ∧-introdução tem resultado
 > estritamente `i`-puro e pais estritamente `i`-puros do mesmo lado). Então
 > existe algoritmo p-time que devolve `i*` com refutação `Res(k)` de `Λ_{i*}`

@@ -92,9 +92,22 @@ cláusula contra `inst["cls"]`, não só por etiqueta.
 
 ## E. Pendências
 
-1. **B2/B3:** se a auditoria externa (N4) ou o autor do repo rodarem
+1. ~~**B2/B3:** se a auditoria externa (N4) ou o autor do repo rodarem
    variantes com provas maiores (|π| > 100) e enfraquecimento em cascata,
-   incorporar ao gerador;
+   incorporar ao gerador;~~ — **parcialmente endereçado**: a auditoria
+   externa (29/11) rodou provas próprias maiores sem falha; nossos
+   geradores seguem com |π| ≤ ~30 (B3 mantido);
 2. **B4:** rodada futura com múltiplos lados insatisfatíveis;
-3. Se `C_disjuncao_viavel.md` mudar (ex.: custo declarado `O(|Π|)` após a
-   arbitragem da auditoria), atualizar o docstring deste script.
+3. ~~Se `C_disjuncao_viavel.md` mudar (ex.: custo declarado `O(|Π|)` após
+   a arbitragem da auditoria), atualizar o docstring deste script.~~
+   **E3 RESOLVIDO (29/11/2026):** a revisão pós-auditoria adotou
+   `r(·)` (fix do passo 3 — equivalente ao `encanatar` deste fuzz) e a
+   cota **`O(‖Π‖+‖Λ‖)` ≤ `2‖Π‖`**; docstring atualizado e **asserção
+   `custo ≤ 2‖Π‖` adicionada** (`d:cota_2pi_violada`); smoke: razão máx
+   ~0,50 (<1 = dentro da cota), 0 violações; run completo reexecutado.
+
+### Resultado da reexecução (29/11, pós-E3)
+
+O run completo com a asserção `≤ 2‖Π‖` está em
+`fuzz_independente_lema41_teorema43_results.json` (campo
+`custo_max_sobre_2pi` por rodada; `falhas = 0` inclui a nova asserção).

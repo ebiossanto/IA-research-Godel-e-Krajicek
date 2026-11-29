@@ -1,6 +1,6 @@
 # Indice da Pesquisa Gödel–Krajíček
 
-**Versão:** 6.48 (29/11/2026 — **+ fuzz independente Lema 4.1/Teorema 4.3**:
+**Versão:** 6.49 (29/11/2026 — **4ª onda: auditoria externa do PACOTE recebida e processada**: veredito *"a prova se sustenta, com dois ajustes pequenos"* → passo (3) corrigido (r(·)) + custo fechado **`O(‖Π‖+‖Λ‖)` ≤ `2‖Π‖`** em `C_disjuncao_viavel.md`/dossiê (diffs verificados byte-a-byte),6 resíduos datados/errata, fuzz com asserção `≤ 2‖Π‖`, pysat skip, F1/Lean/escopo = pendências · `CRITICA_EXTERNA_2026-11-29.md` · v6.48 (29/11/2026 — **+ fuzz independente Lema 4.1/Teorema 4.3**:
 26.300 provas / 0 falhas, fix passo(3) exercitado 773×, custo/lit ≤ 1,75 — resposta à auditoria 28/11 · v6.47 (28/11/2026 — **+ integração caos_lyapunov/**: 3 repos da linha
 irmã de sistemas dinâmicos auditados e integrados com referee (Eixo B
 descartado; claims S²₂ e corr(grau) REJEITADAS; benchmark Tseitin

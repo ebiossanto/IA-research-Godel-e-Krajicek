@@ -158,8 +158,8 @@ ambos os pais → mesmo lado); fim: `E(raiz) = ∅` ⇒ extração retroativa pu
    provada, para pivô = **termo** (Cut premissa-1) vs pivô = **conjunto de
    singletons** (premissa-2); e a pureza da regra Weakening com adição de
    termos exigidos (§3b) depende dela.
-3. **(G3)** Custo: passada reversa é linear no DAG; total `O(|Π|²+|Π|·m)` —
-   confirmar com o Teorema 4.3.
+3. **(G3)** Custo: passada reversa é linear no DAG; total `O(|Π|²+|Π|·m)` → **`O(‖Π‖+‖Λ‖)`** *(cota revista em 29/11/2026 pos-auditoria: `O(|P| + |L|)` em notacao unicode = `O(‖Π‖+‖Λ‖)` — ver `C_disjuncao_viavel.md` §2.3)*,
+   confirmado com o Teorema 4.3 revisto.
 4. **(G4)** K19 livro integral continua não lido (ch5.7) — a regra (3)
    Weakening `A⟹A∨B` é a reconstrução sólida do layout de Garlík; **conferir
    no livro** quando houver acesso (a única leitura com risco residual);
@@ -206,7 +206,7 @@ por inspeção do DAG. **Se a promessa falhar:** a rota negativa fecha como
 1. **Referee** (obrigatório) — foco: §4 (G1) satisfatibilidade de demanda,
    (G2) pureza em `Res(k)`, (G4) conferência do livro.
 2. Se (G1)–(G3) fecharem: re-submeter `C2_ddres_k.md` §3 como **v6 (teorema
-   sob promessa)** — a promessa passa a ter verificação `O(|Π|·m)`.
+   sob promessa)** — a promessa passa a ter verificação `O(|Π|·m)` → `O(‖Π‖)` *(cota revista em 29/11/2026 pos-auditoria: `O(|P| + |L|)` em notacao unicode = `O(‖Π‖+‖Λ‖)` — ver `C_disjuncao_viavel.md` §2.3)*.
 3. Script da §5 (N2) — teste da promessa por construção na família alternante.
 4. K19 livro (acesso) → conferir regra Weakening (G4) e fechar a última (H).
 

@@ -1,5 +1,8 @@
 # REFEREE — piloto "leitura adversarial prosa×Lean" sobre §9.1 e o dossiê `DD_Res ∈ P`
 
+> **ERRATA DE CUSTO (29/11/2026, pós-auditoria):** a cota `O(|Π|²+|Π|·m)` / `O(|Π|·m)` citada neste log era a declaração vigente NA ÉPOCA da rodada. A revisão de 29/11 resolveu a tensão: **`O(‖Π‖+‖Λ‖)` no modelo RAM** (cópias por ponteiro O(1), sem fator `m` — tabela `lado[v]`). Corpo abaixo **preservado como registro histórico**. Ver `C_disjuncao_viavel.md` §2.3.
+
+
 **Rodada:** r1 · **Data:** 26/11/2026 · **Protocolo:** AGENTS §3 Passo 4 + modelo de red team
 do pequalnp.com (lê cada afirmação da prosa contra o artefato formal; recusa o que a prosa
 diz **mais** ou **menos** que o artefato).

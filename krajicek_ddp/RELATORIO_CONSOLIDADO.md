@@ -383,7 +383,7 @@ RECOMENDADO** (logs `*_referee.md`):
 
 - **C2.1 (teorema, aceito)**: o algoritmo do Teorema 4.3 é **agnóstico de
   largura** — vale para resolução de **largura-k**, preservando-a (`E_i⊆D_i`);
-  bound `O(|Π|²+|Π|·m)`; `DD_{Res^{≤k}} ∈ P`; FDP fraca `p(t)=t`. Distinção
+  bound `O(|Π|²+|Π|·m)` → **`O(‖Π‖+‖Λ‖)`** *(cota revista em 29/11/2026 pos-auditoria: `O(|P| + |L|)` em notacao unicode = `O(‖Π‖+‖Λ‖)` — ver `C_disjuncao_viavel.md` §2.3)*; `DD_{Res^{≤k}} ∈ P`; FDP fraca `p(t)=t`. Distinção
   largura-`Res(k)` provada **só para FDP**; `DD` de `Res(k)` segue **aberto**.
 - **C2.2 = PROGRAMA (C)** — **rebaixamento honesto** após 4 rodadas de fato
   novo na mecânica do recorte: as 4 objeções do referee viraram **obrigações
@@ -473,7 +473,7 @@ repositório pode saltá-la.
 5. **Pacote de auditoria (P6/P10)**: `AUDITORIA_EXTERNA_DDRES_G-N.md` — dossiê
    autossuficiente com o enunciado (T4.3/L4.1/L4.2), a **prova em 5 passos**, o
    **checklist exato** (recorte×enfraquecimento em todas as variantes; DAG;
-   pureza; **tensão `O(|Π|·m)` × `O(|Π|²)` reconhecida**), a tabela das frentes
+   pureza; **tensão `O(|Π|·m)` × `O(|Π|²)` — reconhecida na auditoria e **RESOLVIDA na revisão de 29/11: `O(‖Π‖+‖Λ‖)` no modelo RAM, sem fator `m`**), a tabela das frentes
    G–N com o que checar em cada uma, o que **não** é reivindicado, e a logística.
 
 ### 9.3 O que a avaliação NÃO altera
