@@ -1,11 +1,15 @@
 ﻿# IA Research: Gödel e Krajíček
 
 **Status:** Notas exploratórias + campanha DD_P com **revisão interna estruturada** (não submetido; não peer review)
-**Última atualização:** 12 de outubro de 2026
+**Última atualização:** 28 de novembro de 2026
 
 > **Nota:** Estes trabalhos são estudos de ideias desenvolvidos com ferramentas de
 > inteligência artificial. O autor é um estudante, entusiasta e pesquisador com um
 > brinquedo nas mãos.
+
+> **ERRATA (28/11/2026):** qualquer afirmação antiga retraída (escala exponencial,
+> Teoremas 4-6, T_*, "80% provado") está consolidada em [`ERRATA.md`](ERRATA.md)
+> — **não usar como resultado**.
 
 **Ferramentas utilizadas:** Gemini MiMo, GPT Copilot, OpenCode
 
@@ -77,7 +81,7 @@ Resultados principais (todos (P), com logs):
 Consolidação: `krajicek_ddp/RELATORIO_CONSOLIDADO.md` · contexto:
 `krajicek_ddp/CONTEXTO_COMUM.md` · evolução: `EVOLUCAO_PROJETO.md` ·
 **avaliação externa de 12/10 + resposta**: `CRITICA_EXTERNA_2026-10-12.md`
-(a 1ª: `CRITICA_EXTERNA_2026-10-11.md`).
+(a 1ª: `CRITICA_EXTERNA_2026-10-11.md`; **3ª onda 28/11: `CRITICA_EXTERNA_2026-11-28.md`** + `ERRATA.md`).
 
 ## Formalização (Lean 4)
 
@@ -103,6 +107,7 @@ warnings de `sorry` (`DDP.lean:628` e `:690`).
 ## Estrutura
 
 ```
+ERRATA.md                  consolidacao das retracoes (D1-D6, T4-6, T_*)
 INDICE.md                  ← índice canônico (auditável)
 CONTRIBUICOES_DO_PROJETO.md ← síntese das descobertas/contribuições por área
 FERRAMENTAS.md              ← catálogo das ferramentas executáveis (+ ferramentas/)
