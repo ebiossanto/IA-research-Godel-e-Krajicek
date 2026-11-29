@@ -68,6 +68,26 @@ statements" = 4 claims + 3 derivados?), sem mudança de status.
 **Classificação: (A)-nc** — meta-complexidade, circuitos exatos; nenhum
 resultado de comprimento de refutação.
 
+**RESOLVIDO (ação 3, conferência no corpo `pequalnp.com/papers/note-2`):**
+os **"seven Lean-checked statements" = 4 + 3**, exatamente como suposto:
+
+- **4 rows reivindicados** (GitHub Actions: `46073427537`/`46052684471`/
+  `45720279816`/`45764307081`): `L-meta-33675` *(a)–(d)* = **1 teorema
+  em 4 conjuntos** (A com AND/OR/NOT ⟺ s≥6; com ≤k NOT ⟺ s≥6;
+  monótono ⟺ s≥n+m+1; B ⟺ s≥5) + `L-meta-30581` (monótono exato
+  n+m+1 vs nenhum com n+m) + `L-meta-17187` (coroa ≥2N) +
+  `L-meta-18508` (redução s→s−n na coroa);
+- **3 rows de suporte** (check-lean 3, Lean 4.36.0, Mathlib
+  `fc4f59e577`): `L-meta-7872` (switching lines off), `L-meta-100`
+  (maioria 3 inputs ≥4), `L-meta-29756` (threeHoleUpper = construção
+  de 30581);
+- 4+3 = **7** ✓; sha256 dos arquivos conferidos com o registro em
+  28/11; "nada no note é bound superlinear" (declaração explícita).
+
+**Nota:** a metadata `papers.json` lista só os **4 claims** (os3 de
+suporte não são claims do note) — a contagem "7" do título inclui os
+suportes. Status inalterado: **todos checked**.
+
 ---
 
 ## 2. Relevância para os eixos do projeto (classificação)
@@ -88,8 +108,8 @@ estratégia D4′/DD.
 
 1. **Próxima varredura:** início da próxima sessão (rotina AGENTS §4);
 2. ~~**Ler** A-218 e A-220 (proof_complexity)~~ — ✅ **EXECUTADO (29/11,
-   ver §4)**; confirmar se Note 2 adicionou os "3 statements" derivados
-   (cobertura dos 4 claims não mudou);
+   ver §4)**; ~~confirmar se Note 2 adicionou os "3 statements" derivados~~
+   — ✅ **CONFIRMADO (§1.5): 7 = 4 claims + 3 suporte**;
 3. Monitorar `L-pcx-176/183/472` (linha support) — se evoluir, é o ponto
    de contato mais próximo com minref;
 4. **Pendência mantida:** `pequalnp/` sem deltas para D4′/fonte Σ₁ nesta
