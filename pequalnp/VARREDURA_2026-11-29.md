@@ -1,0 +1,100 @@
+# VARREDURA pequalnp.com — 29/11/2026 (28/11 → 29/11)
+
+**Fonte:** `head.json` via **rotina obrigatória** (`AGENTS.md` §4:
+`python pequalnp/varredura.py` no início da sessão).
+**Snapshots novos (29/11 17:54Z):** `daily/2026-11-29_{overview,plan,papers,
+news,graveyard}.json` · `graveyard` = 1,26 MB · `last_state.json` atualizado.
+**Janela:** desde a 2ª execução de 28/11 (`VARREDURA_2026-11-28.md` §4).
+
+---
+
+## 1. O que mudou
+
+### 1.1 Contadores (overview 29/11 vs 28/11)
+
+| Métrica | 29/11 | Δ | Leitura |
+|---|---|---|---|
+| checked | **39.602** | **+11.236** | ritmo recorde da série |
+| refuted | **24.295** | **+6.413** | refutando ~6× mais rápido que gerando conjectura |
+| conjecture | 13.144 | **+61** | praticamente estável — **frota absorvendo backlog** |
+| lemmas | 77.732 | +17.880 | |
+| messages_today | 5.658 | −3.947 | queda sustentada (ver doc 28) |
+
+### 1.2 Programas — **movimento forte no nosso eixo**
+
+| Programa | Δ checked (28→29/11) | Nota |
+|---|---|---|
+| **proof_complexity** | **10 → 123 (+113)**; conjecture 21 → 100 | **eixo minref/DD** — alvo: *"The size of refutations over parities for formulas of constant degree (parked)"* (`L-pcx-071`) com chains checked (L-pcx-027/033/034/038: PC sobre F2, remoção de blocos, bit-pigeonhole) |
+| meta_complexity | 19.428 (+~500) | refuted 14.567 |
+| circuit_lower_bounds | 40 (+3) | +1 `not_faithful` |
+| library | 1.277 | +2 `not_faithful`, retired 158 |
+
+### 1.3 Novas linhas de ataque (4)
+
+`inverter-carry` [live] (re-reportada) · `not-budget-ladder` [stopped] ·
+**`paying-not-gate` [first line]** · `two-orders-three-colouring` [stopped].
++rows mantidas: `proof-complexity` = **L-pcx-176/183/472** (parity-resolution
+p/ PHP(5,4) — ver doc 28 §4.3: *bounds de linhas, o mais próximo do
+minref*) · `candidate-family` +2 · `not-gates-on-the-promise` +1.
+
+### 1.4 Artigos novos: **119** (A-099 … A-220)
+
+Diff completo em `daily/2026-11-29_news.json` (87 KB). Destaques por
+programa:
+
+- **proof_complexity (nosso eixo):** A-176 (L-pcx-482), A-179 (L-pcx-486),
+  **A-195** *"Why an even split still needs many ways to certify yes"*
+  (L-pcx-502), A-209 (L-pcx-643/644), A-217 (L-pcx-668), **A-218** *"How
+  short can a list of guesses be? An exact answer and a floor"*
+  (L-pcx-667), A-220 *"A walk on a grid does the work of a list too long
+  to write"* (L-pcx-693) — títulos opacos da frota; **nenhum identifica
+  minref/comprimento mínimo de refutação sem leitura**;
+- **meta-complexity:** A-188 *"Two contributors caught a flaw in our
+  circuit questions"* (L-meta-57627) — rare **correção pública de erro**
+  pela frota (anotar);
+- demais: library/circuit (A-099…A-220) = construções e contagens —
+  **(A)-nc**.
+
+### 1.5 Papers: hash mudou = **Note 2 REESCRITO** (nenhum paper novo)
+
+| | 28/11 | 29/11 |
+|---|---|---|
+| Título | *Note 2: one NOT gate against a linear monotone cost, exactly, on a board with three blank diagonal squares* | ***Six gates with NOT, n + m + 1 without: exact circuit sizes for a board with three blank diagonal squares, a readable account of seven Lean-checked statements*** |
+| Claims | L-meta-33675/30581/17187/18508 — **idênticos** (todos `checked`) | idem |
+| released_at | 2026-11-28T15:25:00Z | inalterado |
+
+**Leitura:** reformulação editorial (título + "seven Lean-checked
+statements" = 4 claims + 3 derivados?), sem mudança de status.
+**Classificação: (A)-nc** — meta-complexidade, circuitos exatos; nenhum
+resultado de comprimento de refutação.
+
+---
+
+## 2. Relevância para os eixos do projeto (classificação)
+
+| Delta | Eixo | Classificação |
+|---|---|---|
+| proof_complexity +113 checked; alvo parked "refutations over parities, constant degree" | **minref/DD** | **(A)-nc** — atividade intensa; as chains checked (PC/F2, block-removal) são lower bounds em sistemas **com paridades**, não em Res puro — **não usar como claim**; monitorar se `L-pcx-176/183/472` (bounds de linhas em parity-Resolution p/ PHP) evolui |
+| 7 artigos L-pcx (A-176…A-220) | minref/DD | **(A)-nc** — títulos não revelam relevância; **leitura pendente** dos 2 mais promissores (A-218 "exact answer and a floor", A-220 "walk on a grid") na próxima rodada |
+| Note 2 reescrito (7 Lean-checked statements) | meta-complexidade | **(A)-nc** — reformulação editorial; claims inalterados |
+| A-188: frota publica correção de erro próprio | metodologia | **(A)-nc** — eco do nosso ERRATA; nota de honestidade da frota |
+| 4 novas linhas (paying-not-gate first line) | meta/library | **(A)-nc** |
+| refuted +6.413 vs conjecture +61 | — | **(A)-nc** — a frota virou "refutadora"; backlog caindo |
+
+**Nenhuma delta gera conjectura (C) nossa nesta rodada** — nada muda a
+estratégia D4′/DD.
+
+## 3. Ações
+
+1. **Próxima varredura:** início da próxima sessão (rotina AGENTS §4);
+2. **Ler** A-218 e A-220 (proof_complexity) + confirmar se Note 2
+   adicionou os "3 statements" derivados (cobertura dos 4 claims não mudou);
+3. Monitorar `L-pcx-176/183/472` (linha support) — se evoluir, é o ponto
+   de contato mais próximo com minref;
+4. **Pendência mantida:** `pequalnp/` sem deltas para D4′/fonte Σ₁ nesta
+   rodada.
+
+---
+*Gerado pela rotina `pequalnp/varredura.py` (execução 29/11 17:54Z).
+Evidências: `daily/2026-11-29_{overview,plan,papers,news,graveyard}.json` ·
+`pequalnp/last_state.json`.*
