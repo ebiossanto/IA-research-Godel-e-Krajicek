@@ -84,9 +84,10 @@ A resposta é **parcial e curta** — o autor esclarece apenas o primeiro ponto 
   convenção-forte de `L1` §2): `krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`.
 
 **Ação recomendada (01/12):**
-1. **Decisão humana:** enviar e-mail curto de encerramento (agradecimento + no
-   máximo 1–2 das abertas: Q1/`τ_N` e/ou confirmação da cadeia do `i₀`) ou
-   encerrar o epistolário. **Não enviado automaticamente.**
+1. **✅ DECIDIDO 01/12 (humano):** enviar **e-mail curto só de agradecimento**
+   (texto pronto em `krajicek_ddp/CARTA_AGRADENCIMENTO_ENCERRAMENTO.md`;
+   sem novas perguntas — Q1/`τ_N` fica como questão interna). **Envio manual
+   pendente** (registrar protocolo ao enviar).
 2. ~~Atualizar `C2_ddres_k.md` e `N2_residuals_RA_RB.md`~~ **✅ FEITO 01/12.**
 3. Commit conjunto (`CARTA_RESPOSTA_Q2Q4_RECEBIDA.md` + propagação), push.
 
@@ -118,7 +119,8 @@ A resposta é **parcial e curta** — o autor esclarece apenas o primeiro ponto 
   "range de `τ_N`" desta paráfrase = esta Q1.
 - 🔓 **Perguntas do corpo não endereçadas:** dicotomia/chifre `P≠NP`;
   "missing argument" (medida velha abaixo de `m`); confirmação da cadeia do
-  `i₀` (parágrafo do rascunho, nunca enviado) → decisão de encerramento
-  **humana**, pendente.
+  `i₀` (parágrafo do rascunho, nunca enviado) → **fora do epistolário**
+  (decisão 01/12: **só agradecimento** —
+  `krajicek_ddp/CARTA_AGRADENCIMENTO_ENCERRAMENTO.md`, envio manual pendente).
 
 Registro completo: `krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md` (01/12/2026).

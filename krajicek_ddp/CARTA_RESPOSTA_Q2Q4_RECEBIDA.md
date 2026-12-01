@@ -217,12 +217,13 @@ hip" e "container H3" nunca saíram do repositório** — são questões interna
 ## 6. Estado epistolar
 
 - **Fechados:** Q2 (constantes), Q3 (três sub-pontos), Q4 (Condition 1).
-- **Abertos junto ao autor:** Q1 (`τ_N`); dicotomia do corpo + chifre `P≠NP`;
-  "missing argument" (medida velha); confirmação da cadeia do `i₀`.
+- **Abertos junto ao autor (não endereçados):** Q1 (`τ_N`); dicotomia do
+  corpo + chifre `P≠NP`; "missing argument" (medida velha); confirmação da
+  cadeia do `i₀`.
 - **Rascunho `CARTA_FOLLOWUP_Q2Q4_RASCUNHO.md`:** a parte Q2–Q4 está
-  **obsoleta** (respondida pelo próprio e-mail original); sobra dele, se
-  houver novo contato, só o parágrafo de confirmação de F1 (§ R4) — decisão
-  do autor humano: enviar um e-mail **curto de encerramento** (agradecimento +
-  no máximo 1–2 das abertas) ou encerrar o epistolário por aqui.
-- **Decisão pendente (humana):** enviar ou não o encerramento — **não enviado
-  automaticamente.**
+  **obsoleta** (respondida pelo próprio e-mail original).
+- **Decisão tomada (humana) em 01/12/2026:** enviar **apenas um e-mail de
+  agradecimento** (sem novas perguntas) — texto pronto em
+  **`CARTA_AGRADENCIMENTO_ENCERRAMENTO.md`** (referee dispensado: zero
+  afirmações novas); **não enviado automaticamente**. As 4 perguntas acima
+  ficam fora do epistolário (Q1/`τ_N` permanece como questão interna **(C)**).

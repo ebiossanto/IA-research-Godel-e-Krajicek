@@ -235,7 +235,9 @@ em Core; rascunho MO (não postado)
 | **DD5** | **Teorema K + K-FP′ (J1/J2)** | **FEITO — coleção impossível; ponto fixo padrão** | `krajicek_ddp/J1/J2` |
 | **DD6** | **`¬φ` insatisfatível + C.3 negativa (L)** | **FEITO — `T_PV+(S4)⊢∀rφ(r)`** | `krajicek_ddp/L1_...` |
 | **DD7** | **Canto adversarial `(C)` (M)** | **FEITO CONDICIONAL — `C_{N_s}≡⊥` sob `q` total; sob `q` parcial com merge pode falhar → Q1 da carta decide** | `krajicek_ddp/M_...` |
-| **DD8** | **Nota editorial a Krajíček** | **✅ ENVIADA 11/10/2026 18:14** (protonmail + karlin); **📨 RESPOSTA 12/10/2026 14:48 UTC** — ponto `i₀` respondido (`i₀` = comprimento de elemento de `M'` ∈ `Log(M')` → leitura (A)); **📨 RESPOSTA Q2–Q4 em 30/11/2026** — constantes **(A✔)**, `(8)` não é condição, leituras (i)–(iii) as impressas, Condition 1 = hipótese sobre `M` → **Q2/Q3/Q4 FECHADOS**; **Q1 (`τ_N`) aberta**; encerramento epistolar = decisão humana | `krajicek_ddp/CARTA_FINAL_ENVIO.md`, `CARTA_FINAL_RECEBIDA.md`, **`krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`** |
+| **DD8** | **Nota editorial a Krajíček** | **✅ ENVIADA 11/10/2026 18:14** (protonmail + karlin); **📨 RESPOSTA 12/10/2026 14:48 UTC** — ponto `i₀` respondido (`i₀` = comprimento de elemento de `M'` ∈ `Log(M')` → leitura (A)); **📨 RESPOSTA Q2–Q4 em 30/11/2026** — constantes **(A✔)**, `(8)` não é condição, leituras (i)–(iii) as impressas, Condition 1 = hipótese sobre `M` → **Q2/Q3/Q4 FECHADOS**; **Q1 (`τ_N`) aberta**; encerramento = **só
+agradecimento (decidido 01/12; texto em `krajicek_ddp/CARTA_AGRADENCIMENTO_ENCERRAMENTO.md`,
+envio manual pendente)** | `krajicek_ddp/CARTA_FINAL_ENVIO.md`, `CARTA_FINAL_RECEBIDA.md`, **`krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`** |
 | **DD9** | **Refutação interna de `{C_{N_s}}` (N)** | **FEITO — reduzida a `EF⊢Taut(α)` (N.1); dicotomia (C1′)** | `krajicek_ddp/N1_...` |
 | **DD10** | **Residuais R-α/R-β (N2)** | **FEITO (RECOMENDADO r5)** — R-α=(∗′) com 4 formas da ameaça **(C)**→N3; N2.3′ no escopo efetivo; R-β: compressão necessária≠suficiente; **N3 rodada2 (20/11): movimento (ii) EXECUTADO** — H-separ mecanismo **(P) executável**, acoplamento C2 desacoplado, lema de constantes (P), regressão commitada; lift §2.4 segue **(C)**; **Q4 respondida 30/11** (padrão "hipótese sobre M" **(A)**; H-χ segue **(C)** — nunca foi pergunta enviada) | `krajicek_ddp/N2_residuals_RA_RB.md`, **`krajicek_ddp/N3_construction_compactness_chi_top.md` §7** (+`N3_rodada2_referee.md`, `n3_hsepar_*`) |
 | **DD11** | **`DD_{Res(k)}` (C2)** | **PARCIAL (RECOMENDADO r5)** — C2.1 **teorema**; **r1:** regras exatas [K19 5.7] (A) + "Lema 4.1"=nosso; **r2: contraexemplo (G1)** (candidato retraído) → **C2.2′ teorema (P) linha-puro**; **r3/LP: critério DECIDIDO — via LP RETRAÍDA** (candidato `(γ,REF_t)` não alterna p/ t poli + **Nec**); **C2.2 = única via (C)** | `krajicek_ddp/C2_r2_G1_contraexemplo.md`, **`krajicek_ddp/C2_LP_familia_alternante.md`** (+referees), `gk_alternating_family.py`, `gk_c2_projection_sim.py` |
@@ -357,8 +359,9 @@ ao longo de uma hierarquia de reflexão $T_0 \subseteq T_1 \subseteq \cdots$?
 ~~aguardar a resposta~~ **✅ RESPOSTA PARCIAL 12/10/2026 (ponto `i₀`) e
 RESPOSTA Q2–Q4 30/11/2026** (`krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`:
 constantes (A✔), `(8)` não é condição, Condition 1 = hipótese sobre `M`);
-**Q1 da carta (semântica de `τ_N`) segue aberta** → decisão humana: e-mail
-curto de encerramento ou fim do epistolário; em paralelo: Φw* rota B
+**Q1 da carta (semântica de `τ_N`) segue aberta** → **decidido 01/12:
+só e-mail de agradecimento** (`krajicek_ddp/CARTA_AGRADENCIMENTO_ENCERRAMENTO.md`,
+envio manual pendente); em paralelo: Φw* rota B
 (definability); (τ_n,q) concretas para Q (antes de limite inferior); MathOverflow
 como pergunta
 

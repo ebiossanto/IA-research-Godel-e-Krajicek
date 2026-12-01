@@ -124,7 +124,7 @@ integrações (feito nesta atualização de 28/11).
 | # | Questão | Bloqueia | Via |
 |---|---|---|---|
 | **P0.1a** | ✅ **Q1 RESPONDIDO (12/10/2026):** `i₀` é comprimento de elemento de `M'` → `i₀ ∈ Log(M')` (leitura **(A)**) | remove o "blocked on Q1" de **M.2** (leitura (P) do dossiê) e fecha o escopo de **N** via (A); Q2–Q4 seguem decidindo leitura (i)/(iii), convenção de código e Condition 1 | `CARTA_FINAL_RECEBIDA.md` (e-mail de 12/10/2026 14:48 UTC) |
-| **P0.1b** | ✅ **Q2–Q4 RESPONDIDOS (30/11/2026, registrada 01/12):** constantes = **sim (A✔)** (condiciona a leitura do Lema (iv)/C2); `(8)` **não é condição** + leituras (i)–(iii) as impressas ([7] → (ii)+(iii)); Condition 1 = **hipótese sobre `M`** → `krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`. **Resta Q1 da carta (semântica de `τ_N`)** → mantém `M.2` condicional; "divergência hip/container H3" = internas (C), nunca enviadas; decisão de encerramento epistolar = humana |
+| **P0.1b** | ✅ **Q2–Q4 RESPONDIDOS (30/11/2026, registrada 01/12):** constantes = **sim (A✔)** (condiciona a leitura do Lema (iv)/C2); `(8)` **não é condição** + leituras (i)–(iii) as impressas ([7] → (ii)+(iii)); Condition 1 = **hipótese sobre `M`** → `krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`. **Resta Q1 da carta (semântica de `τ_N`)** → mantém `M.2` condicional; "divergência hip/container H3" = internas (C), nunca enviadas; encerramento = **só agradecimento (decidido 01/12; `krajicek_ddp/CARTA_AGRADENCIMENTO_ENCERRAMENTO.md`, envio manual pendente)** |
 | **P0.2** | **Auditoria externa independente** de `DD_Res ∈ P` e frentes G–N | credibilidade (N4 Ten-Proofs); prioridade nº 1 da avaliação 12/10 | dossiê pronto: `krajicek_ddp/AUDITORIA_EXTERNA_DDRES_G-N.md` |
 
 ### P1 — frentes internas em andamento (próximo passo ativo)
@@ -184,7 +184,8 @@ integrações (feito nesta atualização de 28/11).
 3. ~~Verificar resposta de Krajíček~~ ✅ **propagado em 19/11** (P0.1a) e
    **atualizado 01/12/2026**: **resposta de 30/11 fecha P0.1b (Q2–Q4)**
    (`CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`); **Q1 da carta (`τ_N`) segue aberta** —
-   decisão humana: e-mail de encerramento ou fim do epistolário.
+   (Q1 da carta (`τ_N`) segue aberta) — **decidido 01/12: só agradecimento**
+   (`krajicek_ddp/CARTA_AGRADENCIMENTO_ENCERRAMENTO.md`, envio manual pendente).
 4. ~~Fechar lacunas de documentação~~ ✅ **FECHADO em 28/11:** INDICE
    **v6.47**, EVOLUCAO **Fase 14**, `CONTRIBUICOES` + `PLANO`
    sincronizados (docs 34/35 + 6 integrações).

@@ -143,8 +143,9 @@ entrega.
 > **Externa:** (i) auditoria de `DD_Res∈P` + frentes G–N (dossiê pronto
 > desde 12/10 — **prioridade nº 1 inalterada**); ~~(ii) follow-up Q2–Q4 a
 > Krajíček~~ **✅ (ii) RESOLVIDO 01/12: o autor respondeu Q2–Q4 em 30/11
-> (`CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`) — sobra decisão humana de e-mail de
-> encerramento (Q1 `τ_N` aberta)**. É o que
+> (`CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`) — **decidido 01/12: só e-mail de
+> agradecimento** (`CARTA_AGRADENCIMENTO_ENCERRAMENTO.md`, envio manual
+> pendente; Q1 `τ_N` segue interna)**. É o que
 > transforma "RECOMENDADO" em credibilidade de campo — e é o horizonte
 > **H0/H1** do `PLANO_PESQUISA_E_DESENVOLVIMENTO.md`.
 >

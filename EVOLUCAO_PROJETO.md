@@ -1071,8 +1071,9 @@ coding · sentido de "structure").
 > dados reais; PR24 reproduzida). Plano-mestre consolidado em
 > **`PLANO_PESQUISA_E_DESENVOLVIMENTO.md`** (horizontes H0–H3) — começar por lá.
 > Imediatos: ~~**follow-up Q2–Q4 a Krajíček**~~ **✅ RESPOSTA DE 30/11/2026
-> (registrada 01/12) — Q2/Q3/Q4 fechados (A); Q1 (`τ_N`) aberta; decisão de
-> encerramento epistolar humana** ·
+> (registrada 01/12) — Q2/Q3/Q4 fechados (A); Q1 (`τ_N`) aberta; encerramento
+> = só agradecimento, texto pronto em `CARTA_AGRADENCIMENTO_ENCERRAMENTO.md`
+> (envio manual pendente)** ·
 > **enviar 1ª via da auditoria externa** (P0.2) · frente **N3** · varredura
 > **[K19 5.7] + K19 caps 9/17 + KP90** · experimento **D4′** (ponte prova→fractal).
 
