@@ -205,7 +205,11 @@ compacidade, `N3`); montagem particular (R-β).
 (modelos finitos de sub-teorias + amalgamação — frente nova), incorporando o
 **canto χ≡⊤** (§2.4 — coincidência denotacional `g(t̄)^{M_0} = Taut(α̂)`) e a
 formulação semântica com `τ̂` (exigências da rodada 5); (2) acoplar à resposta
-de Krajíček (Q1 da carta).
+de Krajíček (**01/12/2026:** resposta de 30/11 fecha **Q2–Q4** — constantes
+**(A✔)**, `(8)` não é condição, leituras (i)–(iii) as impressas, Condition 1
+= hipótese sobre `M`; ver `CARTA_RESPOSTA_Q2Q4_RECEBIDA.md` — mas a **Q1 da
+carta, semântica de `τ_N` (`q` total?), segue sem resposta**, que é o que
+decide o condicional de `M.2`/escopo N).
 
 **Lacunas honestas**: (∗′) **(C)** = R-α; montagem particular **(C)**; escopo
 `q`-total; `T_S` completo fora da rota Σ₁.

@@ -457,14 +457,21 @@ código; Condition 1). **Carta EN enviada em 11/10/2026 às 18:14**
 e **krajicek@karlin.mff.cuni.cz** — com a apresentação do autor: pesquisador
 independente/entusiasta, pesquisa com **OpenCode + MIMO + outras IAs gratuitas**,
 GitHub (`github.com/ebiossanto`). **→ Resposta PARCIAL recebida em 12/10/2026
-(Q1; Q2–Q4 pendentes) — ver Fase 12.0 e `CARTA_FINAL_RECEBIDA.md`.**
+(ponto `i₀`; ver Fase 12.0 e `CARTA_FINAL_RECEBIDA.md`) e SEGUNDA RESPOSTA
+em 30/11/2026 fechando Q2–Q4 (`krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`,
+propagada 01/12): Q2 constantes **(A✔)**, Q3 = `(8)` não é condição + leituras
+(i)–(iii) as impressas + característica de [7] = não-cofinalidade de `n^c`;
+Q4 Condition 1 = hipótese sobre `M`. Q1 da carta (`τ_N`) segue sem resposta.**
 
 ### 11.5 Abertos desta campanha
 
 1. ~~Revisar/traduzir/enviar a nota editorial~~ **✅ FEITA e ENVIADA (11.4)**.
 2. ~~Refutação interna de `{C_{N_s}}`~~ **✅ DECIDIDA POR REDUÇÃO (frente N, 11.6)** —
    pendências viraram residuais R-α/R-β.
-3. Resíduos J.6 = perguntas ao autor (semântica de `τ_N`; (i)/(iii); código; Condition 1).
+3. Resíduos J.6 = perguntas ao autor — ~~(i)/(iii); código; Condition 1)~~
+   **✅ respondidas 30/11/2026** (constantes (A✔); (i)–(iii) as impressas +
+   [7] produz `M′` com (ii)+(iii); Condition 1 = hipótese sobre `M`);
+   **resta: semântica de `τ_N` (Q1 da carta) — sem resposta.**
 4. Estender `DD_Res ∈ P` a `Res(k)` ou provar `∉ P` sob P≠NP.
 
 ### 11.6 Frente N — refutação interna de `{C_{N_s}}` (v3, RECOMENDADO)
@@ -564,9 +571,15 @@ registrado em **`CARTA_FINAL_RECEBIDA.md`**:
 - **Interpretação (P)** (dossiê): resolve a condição "blocked on Q1" do canto
   adversarial **M.2** em favor da leitura (A); escopo de **N** pode ser arrolado
   via (A); lacuna do passo (5) mantém a correção `2.1 → (F-sent)`.
-- **Q2–Q4 PENDENTES** (range de `τ_N` → condiciona C2; divergência hip; leitura
-  do container H3). **Follow-up curto recomendado em 2–4 semanas** —
-  **vencido** (5+ semanas em 19/11).
+- ~~**Q2–Q4 PENDENTES** (range de `τ_N` → condiciona C2; divergência hip;
+  leitura do container H3). **Follow-up curto recomendado em 2–4 semanas** —
+  **vencido** (5+ semanas em 19/11).~~
+  **→ ATUALIZADO 01/12/2026:** essas parafrases **não são a carta enviada**
+  (Q1=`τ_N`, Q2=constantes, Q3=`(8)`/(i)–(iii)/[7], Q4=Condition 1). O autor
+  respondeu **30/11/2026**: **Q2/Q3/Q4 fechados (A)** — ver
+  `krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`; **Q1 (`τ_N`) segue aberta**
+  (era a "range de `τ_N`"); "divergência hip" e "container H3" nunca foram
+  enviadas (internas (C)); follow-up tornou-se **desnecessário**.
 - Propagação de status em 19/11: INDICE **v6.19**, README, EVOLUCAO (esta seção),
   PLANO (P0.1), CONTEXTO_COMUM, RELATORIO_CONSOLIDADO.
 
@@ -1022,7 +1035,8 @@ coding · sentido de "structure").
 | **11/10/2026** | **L: `¬φ` insatisfatível** | `T_PV+(S4)⊢∀rφ(r)`; **C.3 negativa**; L.4 |
 | **11/10/2026** | **M: adversarial decidido** | `m` não-padrão; **`C_{N_s}≡⊥`**; **nota editorial v4** |
 | **11/10/2026** | **✅ CARTA ENVIADA a Krajíček (18:14)** | protonmail + karlin; errata + dicotomia + perguntas; aguardando resposta |
-| **12/10/2026** | **📨 Resposta PARCIAL de Krajíček (Q1)** | `i₀` = comprimento de elemento de `M'` ∈ `Log(M')` (leitura **(A)**); **Q2–Q4 pendentes**; `CARTA_FINAL_RECEBIDA.md`; propagação (INDICE v6.19) em 19/11 |
+| **12/10/2026** | **📨 Resposta PARCIAL de Krajíček (Q1)** | `i₀` = comprimento de elemento de `M'` ∈ `Log(M')` (leitura **(A)**); `CARTA_FINAL_RECEBIDA.md`; propagação (INDICE v6.19) em 19/11 |
+| **30/11/2026 (registrada 01/12)** | **📨 Resposta de Krajíček a Q2–Q4** | **Q2: constantes = sim (A✔)** · **Q3: "(8) não é condição" + condições = sala `M*`/(i)⇒provas/[7]→(ii)+(iii) + característica [7] = não-cofinalidade de `n^c` (A)** · **Q4: Condition 1 = hipótese sobre `M` (A✔)** · **Q1 (`τ_N`) não respondida** · corpo (dicotomia/`P≠NP`, `i₀`) não endereçado · registro+referee: `krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md` · INDICE v6.54 |
 | **11/10/2026** | **N: refutação interna decidida por redução** | `N1_...` v3 RECOMENDADO (referee 2 rodadas); **N.1** `EF⊢σ_s`⟺`EF⊢Taut(α)`; N.2 (C1′); DD9 |
 | **11/10/2026** | **Terceira onda N2/C2/Q2** | **3 entregas RECOMENDADO** (ref. 5/5/3 rodadas): N2 R-α=(∗′) 4-formas + N2.3′ efetivo; C2.1 teorema + C2.2 **programa (O1)–(O5)** + alternância; Q2.1 decidido + `(Q)\|_{Σ₁}`; DD10–DD12; §8 do consolidado |
 | **12/10/2026** | **Avaliação externa 2ª onda + resposta** | 5 reservas **aplicadas**: RECOMENDADO=revisão interna; **M.2 condicional a `q`**; **build Lean reproduzido** (4 jobs, 2 sorry); PPR=**modelo finito**; níveis L1/L2/L3 (ponte aberta); **DD13** |
@@ -1056,8 +1070,9 @@ coding · sentido de "structure").
 > (`lake build` verde; bridge v2 regenerando `gk_lean_verification.json` com
 > dados reais; PR24 reproduzida). Plano-mestre consolidado em
 > **`PLANO_PESQUISA_E_DESENVOLVIMENTO.md`** (horizontes H0–H3) — começar por lá.
-> Imediatos: **follow-up Q2–Q4 a Krajíček** (Q1 **já respondido** 12/10 —
-> `CARTA_FINAL_RECEBIDA.md`; P0.1 parcial — 5+ semanas sem retorno) ·
+> Imediatos: ~~**follow-up Q2–Q4 a Krajíček**~~ **✅ RESPOSTA DE 30/11/2026
+> (registrada 01/12) — Q2/Q3/Q4 fechados (A); Q1 (`τ_N`) aberta; decisão de
+> encerramento epistolar humana** ·
 > **enviar 1ª via da auditoria externa** (P0.2) · frente **N3** · varredura
 > **[K19 5.7] + K19 caps 9/17 + KP90** · experimento **D4′** (ponte prova→fractal).
 

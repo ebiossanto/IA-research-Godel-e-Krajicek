@@ -9,8 +9,14 @@
 > `n3_hsepar_certificate.json` (lado leal extraído,4/7 linhas, verificado);
 > (c) **Lema de constantes frescas (P)** — item1 do checklist §5;
 > (d) acoplamento H-separ×C2 **desacoplado**: o contraexemplo r2/LP afeta o
-> ramo `Res(k)`, não a projeção de resolução que H-separ usa. **Q4 (H-χ)
-> segue pendente** — o lift model-teórico de §2.4 continua (C).
+> ramo `Res(k)`, não a projeção de resolução que H-separ usa. **Q4 (Condition 1)
+> RESPONDIDA pelo autor em 30/11** (`CARTA_RESPOSTA_Q2Q4_RECEBIDA.md` §3):
+> *"hypothesis about M"* → **(A)**: o padrão do artigo é impor condições como
+> **hipóteses sobre o modelo base `M`** (verbatim: Problema 2.1 assume
+> `M ⊨ T_PV` + Condition 1). ⚠️ **Calibração honesta:** isto sanciona o
+> *padrão* de uso do canto (hipótese sobre `M`), **não** prova **H-χ**
+> (`χ≡⊤` consistente com `T_S`) — H-χ **nunca foi pergunta enviada** e segue
+> **(C)**; o lift model-teórico de §2.4 continua **(C)**.
 
 > Frente **N3**, aberta em `N2_residuals_RA_RB.md` (v5, rodada 4 ⟶ 5) e no
 > relatório consolidado §0.1 (versão honseta): o lema (*′) sustenta a frente
@@ -47,14 +53,15 @@ a frente **N3** pede:
 (*′) é o **lema** que N2/A terra (P)+(C) afirma existir; essa frente torna
 a prova do lema on-construction. Esta N3 não fechá, mas produz a **forma
 exata** do argumento, os **placeholders** e o **teste de regressão** ao qual
-ela será submetida quando a carta Q2–Q4 responderem.
+ela será submetida — **Q2–Q4 da carta respondidas em 30/11** (estado em
+`CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`; a Q1 da carta, `τ_N`, segue aberta).
 
 ### 0.1 Status honesto (preview)
 
 | Sub-bloco | Status a priori | Status após esta entrega |
 |---|---|---|
 | Setup de compacidade (linguagem, constantes) | (C) | (P)-esboço → **(P) Lema de constantes (§7.3)** |
-| Introdução de χ≡⊤ como canto universal | (H) | (H) (ainda a calibrar per Q2/Q4) |
+| Introdução de χ≡⊤ como canto universal | (H) | (H) (padrão "hipótese sobre M" sancionado pelo autor via Q4 **(A)** 30/11; consistência segue **(C)**) |
 | Extensão conservadora `T_S^∗` | (C) | (C) (aberto) |
 | **Mecanismo de H-separ (projeção)** | (H) (via H-corte) | **(P)** — Teorema 4.3 executável (§7.1); regressão ✓ (§7.4) |
 | **Lift model-teórico (χ_⊥ omittível em todo M)** | (C) | (C) (aberto em N2/§2.4 — localizado) |
@@ -75,8 +82,8 @@ de "decisão correta" via theorema `(S4)` (canto duplo).
 
 `χ : ℒ_ℒ` é o **predicate de canto** que assume `0/1` em termos técnicos (ou
 tentativas de omitir o tipo), e `χ≡⊤` é a sentença `∀x (χ(x) = ⊤)` (a
-chapeleira universal) — abreviação "canto ativo" (calibração pendente: Q4
-objeto).
+chapeleira universal) — abreviação "canto ativo" (calibração Q4 **respondida
+30/11**: condições do tipo são hipóteses sobre `M` **(A)**; H-χ segue (C)).
 
 ### 1.2 A "classe dos modelos omitentes" `K`
 
@@ -134,7 +141,9 @@ resposta depende de:
 - Se `T_S ⊢ ∃! x (χ_⊥(x)→⊥)` (correctness theorem) — pode ser fechado pelo
   Lema 4.1 de `C_disjuncao_viavel` (uma versão p-time da resolução) se (H)
   valer.
-- Se o corner χ≡⊤ é 'harmless' — definição em 1.1; essa é a calibração Q4.
+- Se o corner χ≡⊤ é 'harmless' — definição em 1.1; a Q4 do artigo (30/11)
+  sanciona o padrão "hipótese sobre o modelo base" **(A)** — a consistência
+  em si segue **(C)**.
 
 ## 3. Construção de M₀ (esboço)
 
@@ -155,7 +164,8 @@ follow-up:
 ### 3.2 Verificação da propriedade (a) — "omissão do tipo adversarial"
 
 `T_S ⊢ ∃!x (χ_⊥→⊥)` necessita:
-- `T_S ⊢ χ≡⊤` (corner — marcada (C) até Q4 fechar)
+- `T_S ⊢ χ≡⊤` (corner — **(C)**: Q4 respondeu 30/11 que o padrão é
+  "hipótese sobre M" (A); a consistência χ≡⊤ com `T_S` não foi provada)
 - e a separação 2.4.
 
 Se ambos valerem, M₀ tem (a). O "se ambos" é a ranhura de (C).
@@ -179,7 +189,8 @@ unidirecional (L2 → L3, não L3→L2).
 
 ### 4.1 Hipóteses pendentes
 
-- **H-χ**: `χ≡⊤` é consistente com `T_S` (a calibração Q4 responderá).
+- **H-χ**: `χ≡⊤` é consistente com `T_S` (**não é a Q4 da carta — esta foi
+  respondida 30/11 = "hipótese sobre M" (A); H-χ segue (C), nunca enviada)**.
 - **H-om**: tipo χ_⊥ é omittível em toda `M ⊨ T_S` (2.4).
 - **H-separ**: separação extensão do tipo vale via Lema 4.1 — **requer**
   (H-corte) de C2 `C2_O1_O5_K19_5_7.md` §2.
@@ -223,18 +234,23 @@ Para alcançar (P) futuramente, a entrega precisa:
 > é **(P) executável** (§7.1/§7.4); o que permanece (C) é exatamente **dois
 > itens localizados**: (1) o **lift** "χ_⊥ é omittível em toda `M ⊨ T_S`"
 > (§2.4 — a pergunta se (S3)+(S4) **produzem** χ_⊥) e (2) **H-χ** (canto
-> χ≡⊤ — calibração Q4, externa).
+> χ≡⊤ — **(C)**: Q4 da carta respondida 30/11 = "hipótese sobre M" (A), mas
+> a consistência χ≡⊤ nunca foi pergunta enviada).
 
 **Lacunas honestas:**
 - 2.4 não provado (aberto) — lift (C);
-- 4.1 (H-χ) não provado (Q4 pendente — follow-up = caminho A);
+- 4.1 (H-χ) não provado **(C)** — a Q4 da carta foi respondida 30/11 (Condition 1
+  = hipótese sobre `M`, **(A)** — sanciona o padrão, não prova H-χ; ver `CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`);
 - Fechar H-om via compactness não refutado;
 - "N fechado" = dependente.
 
 **Próximo epistemic move (revisado):**
 1. ~~(ii) fechar H-separ via leitura literal de [K19 5.7] com a frente C2~~
    **✅ EXECUTADO — ver §7** (mecanismo (P), acoplamento desacoplado);
-2. **(i) Q4** — pendente externo (follow-up Q2–Q4, janela vencida);
+2. ~~**(i) Q4** — pendente externo (follow-up Q2–Q4, janela vencida)~~
+   **✅ Q4 RESPONDIDA 30/11/2026** ("hypothesis about M" → **(A)**); Q2/Q3
+   também fechadas; **Q1 da carta (`τ_N`) segue aberta**. **H-χ continua (C)**
+   — a pergunta `χ≡⊤`-vs-`T_S` não foi feita ao autor (ver nota §0);
 3. **(iv) NOVO — Level-2**: model-checker de consistência finita de
    `T_S^χ` em instâncias pequenas (checklist §5 item2) — usando as
    instâncias (S2)(S3)(S4) de `A_teoremas_exatos.md`;

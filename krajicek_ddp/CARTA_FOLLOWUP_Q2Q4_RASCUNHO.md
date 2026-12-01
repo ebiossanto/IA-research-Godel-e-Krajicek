@@ -1,5 +1,13 @@
 # FOLLOW-UP Q2–Q4 PARA KRAJÍČEK — RASCUNHO (NÃO ENVIADO)
 
+> **🛑 OBSOLETO EM Q2–Q4 (01/12/2026):** o autor respondeu **espontaneamente
+> em 30/11/2026** a Q2–Q4 do e-mail original — **não enviar este rascunho**.
+> Registro da resposta: `CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`. Se houver novo
+> contato, **reusar apenas o parágrafo de confirmação de F1** (linhas abaixo —
+> "Could you confirm this reading?") e reavaliar: (a) Q1 da carta (semântica
+> de `τ_N`) segue **sem resposta**; (b) a confirmação explícita da cadeia do
+> `i₀` **nunca foi pedida**. Qualquer frase nova exige referee.
+
 > **Status:** **RASCUNHO — aguardando aprovação do autor do projeto.**
 > NÃO enviado. Revisão referee: dispensada apenas se o corpo matemático for
 > **literalmente** o das perguntas já enviadas em 11/10 (nada novo aqui);

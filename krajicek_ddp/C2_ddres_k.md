@@ -33,6 +33,17 @@
 > Lema 4.1 recorte; Lema 4.2 pureza; §3.2 `Res(k)` [Gar24]: FDP fraca falsa,
 > `DD` aberto; §0: noções (i)/(ii)/(iii)).
 
+> **📨 NOTA EPISTOLAR (01/12/2026; resposta do autor recebida em 30/11):**
+> **Q2 da carta ("os bits de `α` entram como constantes?") = SIM → (A✔)**
+> confirmada pelo autor — convenção de código que sustenta o Lema (iv)
+> (`CARTA_RESPOSTA_Q2Q4_RECEBIDA.md` §3). ⚠️ **Correção de parafrase:** o
+> rótulo antigo "range de `τ_N` condiciona C2" (`CARTA_FINAL_RECEBIDA.md`
+> L54) correspondia, na verdade, à **Q1 da carta (semântica de `τ_N`, `q`
+> total?) — que SEGUE SEM RESPOSTA** (a resposta dele começa em Q2).
+> **Sem bloqueio novo:** C2 permanece condicional a **C2.2** (programa), como
+> já estado; o condicional `τ_N` é de **`M.2`** (`M_canto_adversarial.md`),
+> não de C2.
+
 ## §0. Veredito sumário (v5 — honesto)
 
 1. **C2.1 (teorema) (P)**: `DD ∈ P` para **resolução de largura-k**; sub-prova
