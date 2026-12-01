@@ -149,8 +149,8 @@ def rule_p1_p2() -> None:
 PIVOT_TOKENS = [
     "E_i ⊆ D_i",                      # Lema 4.1(a)
     "E_s = ∅",                        # Lema 4.1(b)
-    "O(|Π|²)",                        # Lema 4.1(c)
-    "O(Σ_i |D_i|·|D_{pares}|)",       # Lema 4.1(c) — cota prática (viração de auditoria)
+    "O(|Π|²)",                        # Lema 4.1(c) — tensão histórica (resolvida 4ª onda)
+    "O(‖Π‖), com ‖Π‖ := Σ_i (|D_i| + 1)",  # Lema 4.1(c) — custo canônico pós-4ª onda (≤ 2‖Π‖ RAM)
     "se E_t é resolvente",            # Lema 4.2(2) hipótese (viração de auditoria)
     "resolução pura",
     "no máximo |Π| linhas",          # Teorema 4.3
