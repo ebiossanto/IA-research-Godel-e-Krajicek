@@ -1,6 +1,6 @@
 # PLANO DE PESQUISA E DESENVOLVIMENTO — Gödel · Krajíček · Sistemas Complexos
 
-**Data:** 19/11/2026 · **Última atualização:** 28/11/2026 · **Autor:** Euzebio Soares (ebiossanto)
+**Data:** 19/11/2026 · **Última atualização:** 02/12/2026 · **Autor:** Euzebio Soares (ebiossanto)
 **Propósito:** documento-mestre único que (1) resume o desenvolvimento do trabalho,
 (2) lista as **questões respondidas** e as **a responder**, (3) organiza o **plano de
 P&D** priorizado, e (4) aponta o estado do ambiente (detalhes em
@@ -155,7 +155,7 @@ integrações (feito nesta atualização de 28/11).
 | P3.1 | **D1′** quantização PFA: varrer m∈{2..7}, n∈{4,8,16}, bootstrap de ρ_c empírico | coincidir com 1/4? → dado `gk_fractal_phase_transition.csv` |
 | P3.2 | **D2′** detector ordem de grupo (abeliano vs não) via cross-validation | acurácia + β, ρ |
 | P3.3 | **D3′** predição de colapso em `cpu_timeseries` reais | H ajustado vs colapso 24h seguintes |
-| P3.4 | **D4′** ponte prova→fractal | ✅ **LINHA COMPLETA v1→r6 + doc 34 + doc 35 (26–27/11)** — `saltos` **3/3 Bonferroni em 4 rodadas**, boxdim **6/6**, método percentil-estratificado calibrado, MDE 0,014–0,042, **0 asserts** (396+904); próximos: H_b3 pré-registrada, código Gray, nota de cancelamento; **H_C2 (EF) deferido** |
+| P3.4 | **D4′** ponte prova→fractal | ✅ **LINHA COMPLETA v1→r6 + doc 34 + doc 35 (26–27/11)** — `saltos` **3/3 Bonferroni em 4 rodadas**, boxdim **6/6**, método percentil-estratificado calibrado, MDE 0,014–0,042, **0 asserts** (396+904); ~~próximos: H_b3 pré-registrada, código Gray~~ **pré-registrados 01/12 (docs 36/37 — T2 em curso, Gray executável)**; nota de cancelamento; **H_C2 (EF) deferido** |
 | P3.5 | **D5′** perfil fractal da cadeia ω (η_n → H) | H→1 (persistência transfinite)? |
 | P3.6 | Validar `P₉₉ = P^ideal(1+ρ/(1−ρ)·p²)` contra telemetria real | erro relativo |
 
@@ -209,8 +209,11 @@ integrações (feito nesta atualização de 28/11).
     regras de `Res(k)` via Garlík CCC2024 §2) — **resta C2.2 via promessa
     fraca (única via `(C)`)**.
 12. ~~Rodar D4′~~ ✅ **v1–r6 + doc 34 + doc 35 FEITOS** — linha
-    **consolidada**; **próximos da linha:** (a) **H_b3 pré-registrada**
-    (polaridade minref−drat); (b) série em **código Gray**; (c) nota
+    **consolidada**; **próximos da linha:** (a) **H_b3 → ✅ PRÉ-REGISTRADA
+    01/12 (`36_HB3_T2_PREREG.md`, grade nova σ 6032..6071, run pendente
+    ~15h via `gk_hb3_t2.py`)**; (b) série em **código Gray → ✅
+    PRÉ-REGISTRADA 01/12 (`37_GRAY_PREREG.md`, executável `gk_gray_t2.py`)**;
+    (c) nota
     interpretativa (alternância cancela em média → médias planas do doc 34);
     monitorar z0/flags %exato; **H_C2 (EF) permanece deferido**.
 13. **Revisão B3** — sobreposição `MATH_CODE_MAP`×claims-lint antes de
