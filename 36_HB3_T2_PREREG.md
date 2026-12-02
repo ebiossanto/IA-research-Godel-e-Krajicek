@@ -11,6 +11,27 @@
 > 5000–5004, da grade T1 6000..6031 e de r2..τk↑). O hash do commit de
 > pré-registro prova a ordem.
 
+> **AMENDMENT 1 (02/12/2026 16:15 local — orçamento, aprovado pelo
+> autor; hipóteses/portões/seeds/população NÃO alterados):**
+> o **teto de 20 h wall-clock** passa a ser **teto de TEMPO ATIVO**,
+> medido como wall-clock **menos as suspensões do Windows** (eventos
+> Kernel-Power 42/107 + Power-Troubleshooter; sem contar sleep como
+> computação), **teto de 60 h ativas** (projeção na emenda: ~9 h
+> ativas decorridas para 203 linhas/8 σ's = 17,6% → ~41 h ativas
+> restantes, + margem). **Motivo:** (i) a máquina suspendeu
+> **08:58→16:00 (~7 h)** no dia 02/12 — suspensão não é orçamento de
+> CPU; (ii) o mix de instâncias desta grade é **~3,4× mais lento** que
+> a média da T1 (`mr=7` a 3–4 min/inst — custo, não anomalia de dados);
+> (iii) o relógio do sistema foi ajustado no resume (16:00:44) — os
+> tempos por σ do log em torno do salto (ex.: `σ=6036 21477s`,
+> `σ=6037 1s`) são **inválidos**; tempo ativo só pelas events
+> Kernel-Power. **Snapshot na emenda:** 203 linhas, 7 σ's completos +
+> 6039 em curso, 0 resultados analisados (nenhum D/contraste calculado
+> — só contagens de progresso). **Nada mais muda:** gate ≥8 pares,
+> dirn=+1, seed `20261201`, S=40 intactos. O JSON final conterá a
+> caveat de teto **original** do código em memória (o script já está em
+> execução); este bloco e o referee pós-run têm precedência sobre ela.
+
 **Linha:** extensão direta do doc **`35_SERIES_EM_B.md`** §6.1 ("H_b3 com
 mais pares: 10 → 16+") e §6.2 ("pré-registrável: `D_drat − D_minref > 0`"),
 motivada pelo **A7** do referee do doc 35 (a SEPARA do piloto era
@@ -43,8 +64,9 @@ python -u gk_hb3_t2.py --analyze-only      # reanálise do CSV da T2
   **E[pares] ≈ 12,5** e P(pares ≥ 8) ≈ 0,95; S=32 daria ≈ 0,83 (risco
   desnecessário de SEM_DADOS);
 - **Orçamento:** ~46 s/inst (T1) × ~1.160 inst ≈ **15 h wall-clock**;
-  **teto 20 h** — estourou, interromper e registrar (não aumentar
-  MAX_AUX). Checkpoint atômico por `(σ, b_rank)` tolera crash
+  ~~**teto 20 h**~~ → **AMENDADO 02/12 (bloco AMENDMENT 1 acima): teto
+  60 h de TEMPO ATIVO** (exclui suspensões; não aumentar MAX_AUX).
+  Checkpoint atômico por `(σ, b_rank)` tolera crash
   (padrão `0xC0000005` da T1).
 
 ### 1.2 Hipóteses
