@@ -1,0 +1,238 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-02T03:16:11.774111Z",
+    "mode": "reindex_gray_only",
+    "seed_boot_G": 20261202,
+    "seed_boot_GLEX": 20261203,
+    "n_boot": 1000,
+    "b_shuf": 1000,
+    "grade": "reindexação Gray dos 16 σ's utilizáveis da T1 (6000-6031, doc 35 §3.1 — fixada); 0 instâncias novas; vizinhos differ 1 bit salvo lacuna (b na imagem)",
+    "runtime_s": 0.8,
+    "selftest": "OK",
+    "csv": "gk_gray_t2_series.csv",
+    "csv_sha256": "7a7d196e638eefd04e8535b7ce90d5b0ca9ebd16da3ed33bc1827c12d230a01f",
+    "sha_note": "sha256 bytes normalizados CRLF->LF",
+    "caveats": [
+      "Pré-registro: doc 37_GRAY_PREREG.md commitado ANTES desta execução (C1).",
+      "Leitura: INCONCLUSIVO (~0) → anti-persistência é artefato do índice lex; SEPARA dirn=-1 → estrutura inerente a b (candidata (C)).",
+      "H_g2 descritiva (pós-hoc declarada): sem verbo confirmatório.",
+      "Mesmas medições da T1 — nenhuma amostra nova; não é replicação independente de dados, é teste de sensibilidade à indexação.",
+      "N1+N2; não é EF; não é lower bound."
+    ]
+  },
+  "pre_registro": {
+    "H_g1": "anti-persistência sob Gray: Δ_g = média_σ D_g(minref) < 0, dirn=-1, percentil primario + BCa, gate >=8 σ's, alpha=0,05 unica confirmatoria",
+    "H_g2": "descritiva (sem veredito)"
+  },
+  "H_g1_anti_persistencia_gray": {
+    "n_sigma": 16,
+    "dado": {
+      "point": -0.17460989871112365,
+      "pct_lo": -0.23868772238972188,
+      "pct_hi": -0.11441459359976326,
+      "bca_lo": -0.23960810091940266,
+      "bca_hi": -0.11925680871476685,
+      "se_boot": 0.030759127019958338,
+      "mde80": 0.08617430887220999,
+      "z0": -0.0201,
+      "point_outside": false,
+      "excludes0": true,
+      "excludes0_bca": true,
+      "n_boot": 1000,
+      "n_jack": 16,
+      "n_sigma": 16,
+      "concordante": true,
+      "discordante": false,
+      "veredito": "SEPARA"
+    },
+    "veredito": "OK",
+    "D_por_sigma": {
+      "6000": -0.34777118644067795,
+      "6001": -0.14210736196319024,
+      "6002": -0.18970833333333348,
+      "6008": -0.12995833333333323,
+      "6010": -0.2105,
+      "6011": -0.018538461538461608,
+      "6014": -0.4484791666666666,
+      "6015": -0.22792307692307692,
+      "6019": -0.24299519230769207,
+      "6022": -0.1515833333333335,
+      "6024": -0.1382916666666668,
+      "6025": -0.002785714285713871,
+      "6026": -0.29385416666666647,
+      "6027": -0.1352500000000001,
+      "6029": 0.06494915254237285,
+      "6031": -0.1789615384615385
+    }
+  },
+  "H_g2_descritiva": {
+    "nota": "descritiva (C) — sem verbo confirmatório",
+    "n_pares": 10,
+    "media_D_drat_gray_menos_D_minref_gray": 0.9814850271330778,
+    "pareamento_gray_menos_lex_minref": [
+      -0.3577,
+      0.1781,
+      -0.0104,
+      0.0034,
+      0.1539,
+      0.4345,
+      -0.2896,
+      -0.0195,
+      0.2818,
+      -0.017,
+      -0.0066,
+      -0.0005,
+      0.4598,
+      -0.5855,
+      0.5891,
+      0.2605
+    ],
+    "media_pareada": 0.06714166619680514
+  },
+  "tabelas": {
+    "6000": {
+      "T": 28,
+      "drat_utilizavel": true,
+      "lacunas_gray": 4,
+      "D_minref_gray": -0.34777118644067795,
+      "D_minref_lex": 0.009940677966101628,
+      "D_drat_gray": null,
+      "D_drat_lex": null
+    },
+    "6001": {
+      "T": 29,
+      "drat_utilizavel": true,
+      "lacunas_gray": 3,
+      "D_minref_gray": -0.14210736196319024,
+      "D_minref_lex": -0.3201809815950921,
+      "D_drat_gray": 0.9046110325318246,
+      "D_drat_lex": 0.9266393210749645
+    },
+    "6002": {
+      "T": 29,
+      "drat_utilizavel": true,
+      "lacunas_gray": 3,
+      "D_minref_gray": -0.18970833333333348,
+      "D_minref_lex": -0.17930000000000026,
+      "D_drat_gray": 0.8731639460610362,
+      "D_drat_lex": 0.8883239886444287
+    },
+    "6008": {
+      "T": 28,
+      "drat_utilizavel": true,
+      "lacunas_gray": 4,
+      "D_minref_gray": -0.12995833333333323,
+      "D_minref_lex": -0.1333749999999999,
+      "D_drat_gray": null,
+      "D_drat_lex": null
+    },
+    "6010": {
+      "T": 28,
+      "drat_utilizavel": true,
+      "lacunas_gray": 4,
+      "D_minref_gray": -0.2105,
+      "D_minref_lex": -0.36442307692307696,
+      "D_drat_gray": null,
+      "D_drat_lex": null
+    },
+    "6011": {
+      "T": 28,
+      "drat_utilizavel": true,
+      "lacunas_gray": 4,
+      "D_minref_gray": -0.018538461538461608,
+      "D_minref_lex": -0.45303846153846156,
+      "D_drat_gray": null,
+      "D_drat_lex": null
+    },
+    "6014": {
+      "T": 28,
+      "drat_utilizavel": true,
+      "lacunas_gray": 4,
+      "D_minref_gray": -0.4484791666666666,
+      "D_minref_lex": -0.15887499999999993,
+      "D_drat_gray": null,
+      "D_drat_lex": null
+    },
+    "6015": {
+      "T": 28,
+      "drat_utilizavel": true,
+      "lacunas_gray": 4,
+      "D_minref_gray": -0.22792307692307692,
+      "D_minref_lex": -0.20846153846153845,
+      "D_drat_gray": 0.9063500000000001,
+      "D_drat_lex": 0.8968250000000001
+    },
+    "6019": {
+      "T": 29,
+      "drat_utilizavel": true,
+      "lacunas_gray": 3,
+      "D_minref_gray": -0.24299519230769207,
+      "D_minref_lex": -0.5248317307692305,
+      "D_drat_gray": 0.9371747572815534,
+      "D_drat_lex": 0.9019967637540455
+    },
+    "6022": {
+      "T": 28,
+      "drat_utilizavel": true,
+      "lacunas_gray": 3,
+      "D_minref_gray": -0.1515833333333335,
+      "D_minref_lex": -0.13454166666666667,
+      "D_drat_gray": 0.7768749999999999,
+      "D_drat_lex": 0.8719166666666669
+    },
+    "6024": {
+      "T": 28,
+      "drat_utilizavel": true,
+      "lacunas_gray": 2,
+      "D_minref_gray": -0.1382916666666668,
+      "D_minref_lex": -0.1316666666666666,
+      "D_drat_gray": 0.9181666666666666,
+      "D_drat_lex": 0.9263958333333333
+    },
+    "6025": {
+      "T": 29,
+      "drat_utilizavel": true,
+      "lacunas_gray": 3,
+      "D_minref_gray": -0.002785714285713871,
+      "D_minref_lex": -0.002249999999999641,
+      "D_drat_gray": 0.6255151515151515,
+      "D_drat_lex": 0.41209280303030316
+    },
+    "6026": {
+      "T": 28,
+      "drat_utilizavel": true,
+      "lacunas_gray": 4,
+      "D_minref_gray": -0.29385416666666647,
+      "D_minref_lex": -0.7536875000000001,
+      "D_drat_gray": 0.7707499999999998,
+      "D_drat_lex": 0.8379166666666662
+    },
+    "6027": {
+      "T": 28,
+      "drat_utilizavel": true,
+      "lacunas_gray": 4,
+      "D_minref_gray": -0.1352500000000001,
+      "D_minref_lex": 0.4502499999999998,
+      "D_drat_gray": 0.49333333333333335,
+      "D_drat_lex": 0.48766666666666636
+    },
+    "6029": {
+      "T": 28,
+      "drat_utilizavel": true,
+      "lacunas_gray": 3,
+      "D_minref_gray": 0.06494915254237285,
+      "D_minref_lex": -0.5241610169491526,
+      "D_drat_gray": null,
+      "D_drat_lex": null
+    },
+    "6031": {
+      "T": 28,
+      "drat_utilizavel": true,
+      "lacunas_gray": 2,
+      "D_minref_gray": -0.1789615384615385,
+      "D_minref_lex": -0.4394230769230769,
+      "D_drat_gray": 0.90545,
+      "D_drat_lex": 0.8444999999999999
+    }
+  }
+}

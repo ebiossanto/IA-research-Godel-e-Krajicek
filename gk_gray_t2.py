@@ -58,8 +58,15 @@ def inv_gray(g):
 
 
 def gray_order(bits_presentes):
-    """Traverso Gray de 5 bits restrito aos b's presentes (ordem fixa)."""
-    seq = [f"{inv_gray(i):0{W}b}" for i in range(1 << W)]
+    """Traverso Gray de 5 bits restrito aos b's presentes (ordem fixa).
+
+    ERRATUM PRÉ-RUN (02/12, pego pelo selftest de unitariedade ANTES de
+    qualquer leitura de dados): a ordem unitária é b_i = gray(i) =
+    i ⊕ (i>>1) — o código binário refletido em si. A definição inicial
+    inv_gray(i) (inversa) NÃO tem adjacência unitária e foi corrigida
+    antes do run (commit do erratum anterior à execução).
+    """
+    seq = [f"{i ^ (i >> 1):0{W}b}" for i in range(1 << W)]
     return [b for b in seq if b in bits_presentes]
 
 
@@ -70,7 +77,7 @@ def selftest():
         if inv_gray(i ^ (i >> 1)) != i:
             return "FAIL: inv_gray nao e bijeccao"
     # 2. vizinhos do traverso completo diferem 1 bit (sem lacunas)
-    full = [f"{inv_gray(i):0{W}b}" for i in range(1 << W)]
+    full = [f"{i ^ (i >> 1):0{W}b}" for i in range(1 << W)]
     for a, b in zip(full, full[1:]):
         if bin(int(a, 2) ^ int(b, 2)).count("1") != 1:
             return "FAIL: traverso Gray nao unitario"

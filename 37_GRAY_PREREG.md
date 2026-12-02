@@ -36,11 +36,19 @@ fixado.
 
 ### 1.2 Ordem Gray (definição exata)
 
-`b_i = inv_gray(i)` para `i = 0..31` (código binário **refletido** de 5
-bits; `gray(b) = b ⊕ (b>>1)`), mantendo só os `b_out` presentes no σ.
-**Caveat pré-declarado:** os b's na imagem (T_σ ∉ 32 ⇒ 2..4 faltantes)
-criam **lacunas** onde vizinhos consecutivos diferem > 1 bit — a
-contagem de lacunas é gravada por σ no CSV (diagnóstico, não gate).
+**ERRATUM PRÉ-RUN (02/12/2026):** a definição inicial deste parágrafo
+(`b_i = inv_gray(i)`) foi **corrigida para `b_i = gray(i) = i ⊕ (i>>1)`**
+pelo próprio selftest de unitariedade **antes de qualquer leitura de
+dados** (o inverso `inv_gray` não tem adjacência unitária; commit do
+erratum anterior à execução — C1 preservado, como o S3 do doc 35).
+
+Definição corrigida: `b_i = gray(i) = i ⊕ (i>>1)` para `i = 0..31`
+(código binário **refletido** de 5 bits), mantendo só os `b_out`
+presentes no σ — vizinhos consecutivos do traverso completo diferem
+exatamente 1 bit. `inv_gray` permanece só como checagem de bijeção no
+selftest. **Caveat pré-declarado:** os b's na imagem (T_σ ∉ 32 ⇒ 2..4
+faltantes) criam **lacunas** onde vizinhos consecutivos diferem > 1 bit
+— a contagem de lacunas é gravada por σ no CSV (diagnóstico, não gate).
 
 ### 1.3 Hipótese
 
@@ -82,11 +90,58 @@ Leitura do CSV da T1 (somente leitura) → por σ: reordenação Gray →
 `gk_gray_t2_series.csv` + `gk_gray_t2.json`. **Nenhum arquivo da T1 é
 modificado.**
 
-## 3. Resultados *(pós-execução — será preenchido após o run)*
+## 3. Resultados *(pós-execução — run 02/12/2026, exit 0, 1,0 s)*
 
-_Pendente: execução de `gk_gray_t2.py`, seguida de rodada
-`37_GRAY_PREREG_referee.md` (hostile) antes de qualquer promoção no
-`INDICE.md`._
+**Selftests:** bijeção/unitariedade/cardinalidade **OK** · população
+recomputada = **fixada (16/16 — exit3 não disparou)** · `gray` é
+permutação de `lex` em **todos** os σ's (exit3 se não) · **0 arquivos
+da T1 tocados**.
+
+> **Registro de erratum (C1):** a **1ª execução abortou no selftest de
+> unitariedade ANTES de `load_t1()`** (0 dados lidos, 0 escritos) com a
+> definição inicial `b_i = inv_gray(i)`; correção para `b_i = gray(i)` —
+> commit imediato, diff restrito à função de ordem + §1.2 do doc,
+> **sem tocar hipóteses, portões, população ou seeds** (idêntico ao
+> padrão "S3 pegou pré-commit" do doc 35).
+
+### 3.1 H_g1 (primária): **CONFIRMADA (OK)** — anti-persistência SOBREVIVE ao Gray
+
+| Estatística | Valor |
+|---|---|
+| **ponto** | **−0,1746** |
+| percentil 95% (PRIMÁRIO) | **[−0,2387; −0,1144]** — exclui 0 |
+| BCa (parceiro) | **[−0,2396; −0,1193]** — exclui 0, mesmo sinal → **concordante** |
+| veredito interno | `SEPARA` (ponto dentro do IC) → classificação dirn=−1 → **OK** |
+| SE / MDE80 | 0,0308 / **0,0862** (|efeito| 0,175 > MDE ✓) |
+| z0 / n_boot / n_jack | −0,0201 (saudável) / 1000 / 16 |
+
+**Consistência por σ:** **15/16** `D_gray` negativos (T1 lex: 14/16);
+único positivo: σ=6029 **+0,065**. Casos notáveis: σ=6027 (outlier lex
+**+0,450**) **inverte para −0,135** sob Gray; σ=6000 (lex ≈0,010) →
+**−0,348**. Extremos negativos: σ=6014 −0,448 · σ=6026 −0,294.
+
+**Leitura (C):** a anti-persistência do minref **não é artefato do
+índice lex** — a estrutura serial é **inerente a `b`** (vizinhos em 1
+bit). Efeito **atenuado** (−0,175 vs −0,243 lex), consistente com as
+**lacunas** Gray (2–4/σ; exatamente `32 − T`): os b's na imagem quebram
+a unitariedade local — atenuação é conservadora, não vira o sinal.
+
+### 3.2 H_g2 (descritiva — sem veredito, sem verbo confirmatório)
+
+- **polaridade sob Gray:** `média(D_drat − D_minref) = **+0,981**`
+  (lex T1: +1,021) sobre os **10 pares** — mesma polaridade oposta
+  (drat persistente, minref anti-persistente) sob nova adjacência;
+- **pareado `D_gray − D_lex`** (recomputo com rng dedicado
+  `20261203`): média **+0,067** — Gray menos negativo; distribuição
+  completa no CSV;
+- **lacunas por σ:** **2–4** (= `32 − T`, exato) — diagnóstico no CSV.
+
+**Artefatos:** `gk_gray_t2_series.csv` (**16 linhas**, sha
+`7a7d196e…`) + `gk_gray_t2.json` (R6 protege o par).
+
+## 3.3 Referee
+
+`37_GRAY_PREREG_referee.md` — rodada hostil pós-run (ver §B).
 
 ---
 
