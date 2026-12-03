@@ -2,7 +2,9 @@
 
 > Frente L, **v4 RECOMENDADO** (referee rodada 3 pre-comprometeu: "Com as 4 erratas
 > da §4 aplicadas: RECOMENDADO" — rodadas 1–2: L.1 CORRETA, 0 FATAL, 3 MAIOR fechados;
-> 4 erratas da rodada 3 aplicadas em v4), 11 Out 2026. Marcação: **(A)** = fonte;
+> 4 erratas da rodada 3 aplicadas em v4), 11 Out 2026. **Rodada 4 FINAL (03/12/2026):
+> dicotomia §2 fechada com condições C1–C6 — status (P)+(A) CONDICIONAL a T1∧T2**
+> (ressalvas r1–r3 (C); r1 aberta). Marcação: **(A)** = fonte;
 > **(P)** = próprio; **(C)** = conjectura. Contexto:
 > `A_teoremas_exatos.md` ((S4): §1.12; `Ref_P ∈ T_PV`: L341; Condition 1: L190/L375/L514;
 > aviso L21–22; Claim 2/KPT: L341), `J1_...` (J.5-sound, J.0(a)), `J2_...` (K-FP′,
@@ -60,18 +62,47 @@ correta é a conjunção sobre `i<m` das negações, direta.)*
 > **necessariamente num índice onde `(S4)` falha na extensão** — e este `i_0` **é** o
 > `i_0` do passo (5) do artigo, que invoca (7) **(A✔)**.
 
-**Consequência para a errata — DICOTOMIA CONVENÇÃO-FORTE (P)+(A) [referee rodadas 2–3].**
-Sob a **convenção forte** (fechamento + `Log` — a condição **(3)** do Problema 2.1,
-com **(1)** entregando **(8)**), L.1′ mostra **(1)+(2)+(3) mutuamente inconsistentes
-via (8)** — com **(2)** sendo justamente a existência do falsificador — i.e., **o
-Problema 2.1 é negativo para esta instância** — e, pelo **rodapé 2** do artigo
-(`¬2.1 ⟹ P≠NP` **(A)**), isto implicaria `P≠NP`. A alternativa: a convenção forte
-**não** é a que o artigo precisa — a análise de (1) sobrevive só numa versão
-**enfraquecida** (a direção da errata). O artigo não pode ter ambas: ou (1)+(2)+(3)
-valem e 2.1 falha para a instância (⟹ `P≠NP`), ou a análise é reenquadrada. **Isto
-estreita a errata: a lacuna `i_0 ∈ M*` não é só infundada — sob a convenção forte,
-é contraditória com L.1.** *(O alcance exato desta dicotomia depende do verbatim de
-(1)–(3) e (8) — marcado para referee final.)*
+**Consequência para a errata — DICOTOMIA CONVENÇÃO-FORTE (P)+(A) [referee rodadas 2–3;
+rodada 4 FINAL 03/12/2026: fechada com condições C1–C6 — ver `L1_referee.md` §5].**
+
+**Definição (C1).** *Convenção forte* = a condição **(3)** do Problema 2.1 **lida no sentido em
+que o item (5) da prova do artigo vale** — i.e., "nenhum elemento novo abaixo de `m`"
+(equivalentemente: **(8) exigido em `M′`**) — exatamente a leitura sob a qual o artigo escreve
+*"But by (7) `i_o` is also already in `M*` and hence by (8) we get `M′ ⊨ (¬α_{i_0}) ∈ SAT`"*
+(v4 L806–812 **(A✔)**). *(`F1` §3: **(3) sozinha não dá `i_0 ∈ M*`** — sem esta leitura a
+dicotomia não fecha. Rótulos (C5): o autor escreve (i)–(iii), o HTML tag (1)–(3) —
+(i)↔(1) preservação literal; (ii)↔(2), (iii)↔(3) — `CARTA` §Q3.)*
+
+**Cadeia de transferência (C2) — os dois elos herdados do artigo.**
+- **T1 — `i_0 ∈ M*`** (o "by (7)" comprimido; `F1_REVISAO` §2): `i_0 ≤ |α|` →
+  `prefix(α,i_0) ∈ M′` → `|prefix| = i_0` (**r1 (C) aberta**) → `i_0 ∈ Log(M′)` (A, autor
+  12/10) → **(7)** → `i_0 ∈ Log(M*)` → `Log(M*) ⊆ M*` (**r3 (C)**) → `i_0 ∈ M*`.
+  **Status: (P) condicionado a r1–r3 (C)** (r2 no `m ≤ |α|`).
+- **T2 — `SAT` `M*→M′`** (o "hence by (8)" silencioso — Ex13): de (8) [em `M*`] para
+  `M′ ⊨ (¬α_{i_0})∈SAT`. **Status: (A✔) que o artigo o executa; justificativa não escrita em
+  lugar nenhum — (C)** até prova nossa; fecha **sem** este elo na leitura "(8) exigido em `M′`"
+  da definição acima.
+- **Leitura (P):** a dicotomia **não exige nada além do que o artigo exige no item (5)** —
+  T1∧T2 são os passos que a própria prova invoca: ou valem (dicotomia fecha) ou falham (a
+  lacuna é exatamente ali — direção da errata).
+
+**DICOTOMIA.** Sob a convenção forte (definição acima; **(1) entregando (8)** — *verbatim* "as
+it preserves the Σ^b₁(PV)-properties from M", v4 L793 **(A✔)**), L.1′ mostra **(1)+(2)+(3)
+mutuamente inconsistentes via (8)** — com **(2)** sendo justamente a existência do falsificador —
+i.e., **o Problema 2.1 é negativo para esta instância** (escopo (C6): instância 2.1-legítima —
+`M ⊨ T_PV` + **Condition 1** [verbatim v4 L555; Condition 1 = "φ não tem prova em `M` em nenhum
+pps", `A_...` L377] + `M ⊨ (S4)` = último axioma de `S` em forma `T_PV`, de onde (8) vem via (1)
+[`A_...` 3(b)1]; **(C)** a verificação de que o `M` da prova satisfaz Condition 1) — e, pelo
+**rodapé 2** do artigo (`¬2.1 ⟹ P≠NP` **(A✔)** v4 L587), isto implicaria `P≠NP`.
+
+**Fork (disjunção de chifres — forma endossada pelo NOTA MAIOR-3, C3).** O artigo não pode ter
+ambas: **ou** a leitura forte é a pretendida — e então 2.1 é negativo para a instância e `P≠NP`
+se seguiria (consequência que o artigo não afirma e que nós, sem uma prova, **não
+reivindicamos**); **ou** ela não é a pretendida — e então a direção da errata é **enfraquecer
+(1)/(3)**, a análise de (1) sobrevive só numa versão **enfraquecida**, e o passo (5) é
+**lacuna real**. **Isto estreita a errata: a lacuna `i_0 ∈ M*` não é só infundada — sob a
+convenção forte, é contraditória com L.1.** *(Escopo (C4): a dicotomia é **condicional a T1∧T2**
+— ver cadeia acima e §6.)*
 
 **Retratação da v1**: a Nota L.1′ v1 ("`M ⊨ ∀rφ(r)` é consistente com todo o artigo")
 era **fraca demais** (MAJOR-1): o resultado correto é o pinçamento acima — L.1 não é
@@ -158,16 +189,18 @@ incondicionalmente** — argumento trivial de tamanhos, com o Lema L.3a e o carr
 corrigido). A não-compactude interna (`{¬φ}` insatisfatível + não-refutável sob
 Condition 1) e a incompletude exemplificada (L.4) completam o quadro.
 
-**Próximos passos:** (1) referee da v3 (foco: Lema L.3a — a absolutidade de `Fals`
-em dados padrão e o encaixe do `σ*` amalgamado pela instância `v := σ*`; a dicotomia
-convenção-forte de §2 — o rodapé 2); (2) **montar a nota editorial a Krajíček**
+**Próximos passos:** (1) ~~referee da v3~~ **FECHADO — rodadas 1–4** (rodada 4 final: dicotomia
+convenção-forte de §2 com C1–C6; ver `L1_referee.md`); (2) **montar a nota editorial a Krajíček**
 com: errata (lacuna verbatim + L.1′-pinçamento + dicotomia), Teorema K (J1, mecanismo
 de BB), K-FP′ (J2), L.1+L.3′+L.4 (frente L); (3) canto adversarial `(C)` — só como
 pergunta interna (não toca mais C.3).
 
-**Lacunas honestas:** o alcance da dicotomia convenção-forte (§2) depende do verbatim
-de (2)+(3) — pendente; a convenção "bits de α = constantes" está (A✔) pelo referee
-rodada 1 (conferido no artigo); L.4 tem escopo condicionado a Condition 1; a
+**Lacunas honestas:** ~~o alcance da dicotomia convenção-forte (§2) depende do verbatim de
+(2)+(3) — pendente~~ **RESOLVIDO na rodada 4**: verbatim de (1)–(3), (8) e rodapé 2
+**verificado (A✔, refs v4 L550–594/L768–815)**; o alcance da dicotomia é agora **condicional
+a T1∧T2** (T1 com ressalvas r1–r3 (C) — **r1 aberta**; T2 (C) — ver §2 e `L1_referee.md` §3);
+a convenção forte está **definida** no §2 (C1); a convenção "bits de α = constantes" está (A✔)
+pelo referee rodada 1 (conferido no artigo); L.4 tem escopo condicionado a Condition 1; a
 classificação "membros padrão = só constantes-1" cobre os ramos `τ_N`/`¬φ` via
 L.3a (o ramo `δ_N` é irrelevante — ver §3).
 
@@ -226,3 +259,26 @@ L.3a (o ramo `δ_N` é irrelevante — ver §3).
   `y < 2^{|α_i|}`, `|α_i|` padrão ⟹ falsificador real; `σ*` padrão, `m` padrão ⟹
   `σ*∈M_0`); carregador corrigido; reescopo de L.3′; dicotomia honesta; CJK limpo
   (só a citação do typo no log).
+
+## §7d. Registro da rodada 4 FINAL (03/12/2026) — dicotomia §2 fechada com C1–C6
+
+> Escopo **estreito**: só a dicotomia convenção-forte da §2 (pendência da carta R2 /
+> `CARTA_RESPOSTA_Q2Q4_RECEBIDA.md` §5). Ver relatório completo: `L1_referee.md`
+> (rodada 4). L.1/L.3′/L.3a/L.3″/L.4 **não foram tocados**.
+
+- **C1 (definição):** "convenção forte" **definida dentro da §2** = condição **(3) lida no
+  sentido em que o item (5) do artigo vale** ("nenhum elemento novo abaixo de `m`" /
+  "(8) exigido em `M′`"), ancorada no verbatim v4 L806–812 (A✔) — exigência do NOTA M4
+  (`F1` §3: (3) sozinha não dá `i_0 ∈ M*`).
+- **C2 (transferência — pendência da carta R2):** cadeia **T1** (`i_0 ∈ M*`, `F1_REVISAO` §2,
+  ressalvas r1–r3 (C)) e **T2** (`SAT M*→M′`, o "hence by (8)" — (A✔) que o artigo o executa,
+  justificativa (C)) **escritas na §2 com status**; leitura (P): a dicotomia não exige nada
+  além do que o artigo exige no item (5).
+- **C3 (fork):** primeiro disjunto reescrito na forma do NOTA MAIOR-3 (disjunção de chifres;
+  "não reivindicamos `P≠NP`" mantido; o "(1)+(2)+(3) valem e 2.1 falha" autocontraditório saiu).
+- **C4 (escopo):** hedge **dentro da §2**: "condicional a T1∧T2".
+- **C5 (rótulos):** mapeamento (i)–(iii) do autor ↔ (1)–(3) do HTML declarado.
+- **C6 (instância):** hipóteses 2.1-legítimas declaradas (`T_PV` + Condition 1 + `(S4)` = 4º
+  axioma de `S`); **(C)** residual: Condition 1 verificada para o `M` da prova?
+- **Veredito: RECOMENDADO (final)** — status promovível: **(P)+(A) CONDICIONAL a T1∧T2**;
+  **r1 = única rota de reabertura substantiva**. Lacuna "verbatim pendente" do §6 **resolvida**.

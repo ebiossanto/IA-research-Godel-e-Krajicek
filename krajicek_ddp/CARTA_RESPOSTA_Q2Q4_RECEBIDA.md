@@ -166,6 +166,16 @@ ao longo de `Log(M*) = Log(M′)` — não é endereçado por ele.** Veredito: a
 pendente**, agora com menos graus de liberdade. Nada promover no `INDICE`
 para "dicotomia fechada".
 
+> **✚ 03/12/2026 — referee final CONCLUÍDO (rodada 4 de `L1_referee.md`).**
+> A transferência foi **decomposta e endereçada**: **T1** (`i_0 ∈ M*` — cadeia
+> `F1_REVISAO` §2, ressalvas r1–r3 (C), r1 aberta) e **T2** (`SAT M*→M′` — o
+> *"hence by (8)"* do artigo v4 L807, (A✔) que ele o executa, justificativa (C))
+> — ambos **herdados do próprio item (5) do artigo**, escritos na §2 com status;
+> convenção forte **definida** (C1); fork na forma do NOTA MAIOR-3 (C3);
+> instância 2.1-legítima declarada (C6). **Status: dicotomia fechada como
+> referee — (P)+(A) CONDICIONAL a T1∧T2**; promovível no `INDICE` **só com a
+> condicional explícita** (não como "dicotomia afirmada/fechada").
+
 **(R3) "Q4: hypothesis about M" confirma o Lema (iv)?** Confirma o **status**
 (hipótese sobre `M`), **não** a consequência meta que deduzimos (instanciação
 da incompletude L21–22) — esta permanece **(P)** nossa. Não escrever "autor
@@ -210,7 +220,7 @@ hip" e "container H3" nunca saíram do repositório** — são questões interna
 | Característica de [7] no item (5) | não-cofinalidade de `n^c` (c padrão) em `Log(M*)` | **(A)** |
 | Condition 1 | hipótese sobre `M` | **(A✔)** — `N3` §4 (calibração Q4), `L1` §2 |
 | F1 item (5) | compatível; r1 abre; r2/r3 apoiados | **(P) mantido** — `F1_REVISAO_2026-11-29.md` |
-| Dicotomia convenção-forte (L.1′ §2) | leituras (A) ganhas; passo de transferência não endereçado | **referee final pendente** |
+| Dicotomia convenção-forte (L.1′ §2) | leituras (A) ganhas; passo de transferência **decomposto em T1/T2 e endereçado** (rodada 4) | **referee final CONCLUÍDO 03/12/2026 (C1–C6; (P)+(A) condicional a T1∧T2)** |
 | `M.2` / `N2` / `C2` | **sem mudança**: dependem de Q1 (`τ_N`) / C2.2 | **abertos como antes** |
 | Epistolário | Q2/Q3/Q4 **fechados**; rascunho de follow-up **obsoleto** em Q2–Q4 | `INDICE` DD8 |
 
