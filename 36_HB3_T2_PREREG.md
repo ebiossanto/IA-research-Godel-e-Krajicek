@@ -134,14 +134,71 @@ com `lb`, `t_testados`, `pares_ultimo`. Análise: máquina T1
 (`analyze`) + bloco **`hb3_confirmatorio`** (rng dedicado
 `SEED_BOOT_T2=20261201`) → `gk_hb3_t2_series.csv` + `gk_hb3_t2.json`.
 
-## 3. Resultados *(pós-execução — run em curso; será preenchido ao concluir)*
+## 3. Resultados *(pós-execução — run concluído 03/12/2026, exit 0)*
 
-_Pendente: coleta da grade 6032..6071 (~15h). Este seção só será
-preenchida APÓS o run, seguida de rodada `36_HB3_T2_PREREG.md` →
-`36_HB3_T2_PREREG_referee.md` (hostile) antes de qualquer promoção no
-`INDICE.md`._
+> **Preenchido APÓS o run** (03/12/2026), antes de qualquer leitura de
+> resultado, seguindo o protocolo §3 original. Referee hostil:
+> `36_HB3_T2_PREREG_referee.md`.
+
+### 3.1 Execução (3 tentativas; checkpoint absorveu tudo)
+
+| Tentativa | Janela | Saída | Nota |
+|---|---|---|---|
+| 1ª (`python -u gk_hb3_t2.py`) | 02/12 00:13 → 03/12 01:07 | **exit 1** | morte silenciosa em σ=6050 (1 linha gravada); sem traceback, sem sleep/reboot/eventos de memória = kill externo transiente |
+| 2ª (`--resume`) | 03/12 01:14 → 12:24 | **exit 1** | idem em σ=6067 (26/28); `2>&1` ativo e mesmo assim sem traceback |
+| 3ª (loop `--resume`, até 6 tentativas, só exit 1) | 03/12 12:30 → ~15:30 | **exit 0** | grade fechada de primeira |
+
+- **0 linhas perdidas** em qualquer morte (checkpoint atômico por
+  `(σ, b_rank)`; σ=6050/6067 completados na retomada);
+- **selftests completos na 3ª:** S1 BCa (diff 0,0133) · S3 tipo-I
+  1/40=0,025 (gate ≤0,15) e poder 10/10 (gate ≥7) · S4 · S6 drat
+  determinístico · S5 · DISJ `[]`;
+- **AMENDMENT 1** (teto 20 h wall → **60 h tempo ativo**, aprovado
+  antes de qualquer resultado): tempo ativo total ≈ **32 h** — dentro
+  do teto; os dois exit-1 **não** foram o teto (sem mensagem, sem
+  enforcement em runtime).
+
+### 3.2 Coleta
+
+**40/40 σ's (6032..6071) · 1.128 linhas · 118 censuras · 0 descartes ·
+ASSERT = 0 violações** (`minref ≥ d(vazia)` em todas) · `mode =
+resume+collect+analyze` · `runtime_s = 11.492,5` (segmento final) ·
+CSV `gk_hb3_t2_series.csv` **sha `978775a90d7d4959…`** pareado no
+`gk_hb3_t2.json` (R6).
+
+### 3.3 Vereditos pré-registrados (máquina T1 + bloco `hb3_confirmatorio`, seed `20261201`)
+
+| Hipótese | Gate pré-registrado | Resultado | Veredito |
+|---|---|---|---|
+| **H_b1T2** (viabilidade) | **≥12/40** utilizáveis | **8/40** (completos 9 → não-degenerados 8; **censurados 31/40**; 6035 = constante + acf_nan) | **REFUTADA** (= gate de viabilidade **não atingido**; rótulo da máquina T1, ver referee A1) |
+| **H_b2R** (replicação, dirn=−1) | mesmo motor da T1, n insuficiente → SEM_DADOS | n=8; **7/8 D's negativos** (−0,735…−0,003) | **SEM_DADOS** (n=8; nada testado, `dado=null`) |
+| **H_b3 — PRIMARIA** (dirn=+1, α=0,05 única) | **≥8 pares** | **pares = 5** (6044, 6053, 6054, 6060, 6065) | **SEM_DADOS** — **sem bootstrap, sem α gasto** (`dado=null`); H_b3 permanece **(C) sem veredito** (não confirmada, não refutada) |
+| ASSERT | por instância | 1.128/1.128 | **OK** |
+
+**Mecanismo dos 5 pares** (caveat 3 do pré-registro, previsto):
+`D_drat` exige série drat **completa** (`len == T`) — 6034/6037/6061
+(3 dos 8 usáveis) ficaram de fora → **5/8 = 62,5% dos utilizáveis**,
+quase exatamente a taxa T1 (62%) que o caveat citava. Censura **31/40
+σ's** (118 instâncias) = o problema de "σ's sujos" (A1 do doc 35)
+reproduzido em força maior nesta grade.
+
+### 3.4 Leitura (sem verbo confirmatório — A7 do doc 35 mantém)
+
+- O **sistema de gates funcionou como projetado**: com 8 < 12
+  utilizáveis e 5 < 8 pares, o teste confirmatório **não rodou** —
+  nenhum poder para detectar qualquer coisa, portanto nenhum veredito
+  sobre H_b3. **Isto não é refutação nem confirmação.**
+- **Descritivo apenas:** nos 5 pares, `Δ = D_drat − D_minref > 0` em
+  **5/5** (+0,942 · +1,441 · +0,974 · +1,054 · +1,588) — direção
+  compatível com dirn=+1, **sem inferência** (n=5 < gate, seleção
+  não-aleatória dos não-censurados).
+- **Lição para uma futura T3** (pré-registro NOVO, nada muda nesta):
+  censura de 78% da grade inviabilizou os dois gates — aumentar cap
+  de `minref`, levezar instâncias ou ampliar S (≥60 σ's) antes de
+  qualquer nova tentativa confirmatória.
 
 ---
+
 
 **Referências:** `35_SERIES_EM_B.md` (§6.1–6.2, §3.3) ·
 `35_SERIES_EM_B_referee.md` (A7: "apenas **candidata (C)** — proibido
