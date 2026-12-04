@@ -1,23 +1,23 @@
 {
- "run_at": "2026-12-03T02:35:57+00:00",
+ "run_at": "2026-12-04T12:37:02+00:00",
  "files": {
-  "overview": "data/map/overview.15c84720839c.json",
+  "overview": "data/map/overview.47fd2c4d8d5a.json",
   "plan": "data/plan.364287a1d6d9.json",
   "plan_v2": "data/plan_v2.95b8a1e85377.json",
-  "papers": "data/papers.7bbe6ca76f6d.json",
-  "news": "data/news/index.cb4c8d161207.json",
+  "papers": "data/papers.9ddf2b182d5c.json",
+  "news": "data/news/index.53a7bfc15f03.json",
   "letters": "data/letters.57590f761c03.json",
-  "graveyard": "data/graveyard.85dcbd90d911.json",
+  "graveyard": "data/graveyard.d7930769bcad.json",
   "eliminated": "data/eliminated.04f970f63533.json",
   "atlas": "data/atlas.ae2c2d9b5cdf.json",
   "vocabulary": "data/vocabulary.40de17ef7008.json"
  },
  "counters": {
-  "checked": 89298,
-  "conjecture": 9556,
-  "refuted": 38363,
-  "lemmas": 138070,
-  "checked_last_hour": 408,
-  "messages_today": 842
+  "checked": 102465,
+  "conjecture": 17378,
+  "refuted": 39552,
+  "lemmas": 160278,
+  "checked_last_hour": 427,
+  "messages_today": 6158
  }
 }

@@ -1,0 +1,444 @@
+Spending one inverter per layer: size bounds for circuits with few NOT
+gates on disjoint compositions of monotone rules
+This document is a human-readable account of seven statements about fan-in-two circuits that contain a limited number of NOT gates,
+each recorded as checked on the hub. Where the prose and the Lean differ, the Lean is the authority. The proofs below are written out
+by hand from the Lean files and from the row sentences; the prose itself is not machine-checked and has not been read by a human
+mathematician. The Lean files are public at https://github.com/open-goat/pequalnp-proofs, under lean/PEqualNP/Library/ : one file
+per statement, named in the table of section 0, together with the helper modules they import (section 12 names them). The run column
+of the table names the checker run that accepted each file. The sha256 of each of the seven files, as it stands in the project's working tree
+on 1 December 2026, is in section 12.
+Abstract. If a monotone nonconstant rule h is composed with itself on k+1 disjoint layers, then any circuit for the composition with at
+most s gates (NOT included) and at most k NOT gates yields a circuit for h with at most s gates and no NOT gate (L-lib-3397, L-lib-
+3398). Five companion statements are also checked: a product bound on arities from a hard-layer hypothesis (L-lib-3402), and four
+statements that turn a size gap between zero and a few allowed NOT gates into a saving at a single NOT gate (L-lib-3403, L-lib-3404, L-
+lib-3405, L-lib-3406). All seven rows were checked in house.
+Version 2, 1 December 2026.
+0. What is stated
+All circuits have fan-in at most two and size counts every gate (section 2). "Fits(n, r, s, f)" means: some circuit with at most r NOT gates
+and at most s gates computes f on n inputs. Section 2 defines every other term used below.
+row statement, in words Lean run
+L-lib-
+3397
+If a monotone nonconstant outer rule reads disjoint copies of a monotone nonconstant inner rule, and the composition has a
+circuit of at most s gates with at most r+1 NOT gates, then the outer rule has a circuit of at most s gates with no NOT, or the
+inner rule has a circuit of at most s gates with at most r NOT gates.
+L3397.lean run-
+361928
+L-lib-
+3398
+For a monotone nonconstant rule h on n bits, k+1 disjoint layers of h have input width exactly n^(k+1); if they have a circuit of
+at most s gates and at most k NOT gates, then h has a circuit of at most s gates and no NOT gate.
+L3398.lean run-
+362112
+L-lib-
+3402
+For t monotone rules of arbitrary arities such that none has an AND/OR circuit of at most 3*2^b - 2 gates, the product of the
+arities is at least (b+1)^t.
+L3402.lean run-
+363918
+L-lib-
+3403
+For q >= 1 and a monotone rule on n inputs with a circuit of s gates and r NOT gates and no NOT-free circuit of at most (2q)^r
+(s+4r+1) gates, some monotone rule on m inputs, n <= m < n+r, has a circuit of u gates with one NOT and none with no NOT
+of q*u gates.
+L3403.lean run-
+364618
+L-lib-
+3404
+Same, with a prescribed lower allowance k: from a circuit with k+d+1 NOTs and no k-NOT circuit within U(d,s), some
+monotone rule on n+j inputs, 0 <= j <= d, has k+1 NOTs within u gates and no k-NOT circuit within q*u gates; it also fits s+4j
+gates and k+d+1-j NOTs. (q >= 1; U is defined in Theorem 5.)
+L3404.lean run-
+366323
+L-lib-
+3405
+A circuit of s gates whose only NOT lies between two lists of NOT-free gates and whose output is monotone has a NOT-free
+circuit for the same output of at most s+2+t(s+3) gates, where t is the length of a list of "covering" driver zeros (or driver ones).
+L3405.lean run-
+367012
+L-lib-
+3406
+For n+1 = 2^d and any natural number q, a monotone rule f whose weight-j slices (clamped to 0 below and 1 above) have NOT-
+free circuits of s gates, with majority on 2n+1 bits of p gates, and with no NOT-free circuit of size V_d, yields a monotone rule
+on 2n+1 bits with a one-NOT circuit of u+p+1 gates and no NOT-free circuit of q(u+p+1) gates.
+L3406.lean run-
+367822
+The exact formal statements are in the Lean files named in the table; the words above restate each row's own sentence. Sections 4 to 9
+give the proofs. The row sentence of L-lib-3402 adds that, in the disjoint composition argument, the product bound limits how many
+layers can each supply the required lower bound; that remark is a reading of the row, not part of the checked statement.
+1. In plain words
+A circuit is a network of small gates. Each gate is AND, OR or NOT, and reads at most two wires. The size of a circuit is the number of its
+gates; the inputs are free. A rule is monotone if turning an input from off to on can never turn the answer from on to off. A circuit
+without NOT gates can only compute monotone rules, and (section 7) every monotone rule can be computed that way. A NOT gate is the
+one gate that reverses an input, so it is the only way a circuit can be non-monotone.
+The question behind this note is what a NOT gate is worth: if a monotone rule can be computed with a few NOT gates, how many gates
+does it cost to do without them?
+The main statement is about a layered construction. Take a monotone rule h on n bits. Build a bigger rule in which h is applied to n
+separate groups of inputs, and the n answers are fed into one more copy of h. That is two layers; repeating gives k+1 layers, and the
+whole rule reads n^(k+1) bits. Suppose someone computes the whole rule with a circuit of s gates and only k NOT gates. Then h alone
+has a circuit of at most s gates with no NOT gate at all. The reason, in a few lines: look at the first NOT gate in the circuit. Either what it
+reads, before any negation, already computes the outer copy of h on every input in which each group is set to all zeros or to all ones, and
+then the part of the circuit before this NOT gate is a NOT-free circuit for h. Or one can fix all other groups of inputs so that the gate
+always reads the same value, and then the gate may be replaced by a constant. In that case one NOT gate has been spent on one layer,
+and what remains is a circuit for one group, that is for k layers, with one NOT fewer. Repeat. With k NOT gates and k+1 layers, some
+layer is reached with no NOT left, and what remains is a NOT-free circuit for h that is no bigger than the original. In short: the size of
+the whole is at least the NOT-free size of one layer.
+The other six statements are companions.
+L-lib-3402: a monotone rule on a inputs always has a NOT-free circuit of at most 3*2^a - 2 gates (we prove it in section 7). So a rule
+that needs more than 3*2^b - 2 NOT-free gates must have more than b inputs, and t such rules have arities whose product is at least
+(b+1)^t.
+L-lib-3403 and L-lib-3404: if a monotone rule has a circuit with a few NOT gates but needs far more gates without any NOT gate,
+then, after adding a few extra inputs, one finds a monotone rule on which a single NOT gate saves more than a chosen factor q.
+L-lib-3405: if a circuit has exactly one NOT gate and a monotone output, and the places where the NOT gate's input is 0 (or is 1) are
+covered by a short list of points, then the NOT can be removed, at a cost of about the list length times the circuit size.
+L-lib-3406: the single NOT gate that saves the factor q can be taken to read the majority of 2n+1 bits (the answer on if more than
+half the bits are on), provided the rule's slices by number of ones are cheap to compute and the rule itself needs a large NOT-free
+circuit.
+2. Definitions
+Sources: the project's circuit definitions in lean/PEqualNP/Defs/CircuitLowerBounds.lean ,
+lean/PEqualNP/Defs/MetaComplexity.lean  and lean/PEqualNP/Defs/NotBracket.lean .
+2.1 Circuits. A gate is an operation (AND, OR or NOT) with a list of at most two wire indices. A circuit is a list of gates in evaluation
+order with an output index. On an input list of length N, the wires are the N inputs followed by one wire per gate, gate j producing wire
+N+j. AND of the wires it reads (true if it reads none), OR likewise (false if none), NOT of the first wire it reads (true if it reads none). A
+read of a wire that does not exist yet gives false. The value of a circuit is the value of its output wire, false if there is none; the output may
+be an input wire. A gate that reads no wire is a constant gate: AND of none is the constant true, OR of none is the constant false.
+2.2 Size. The size of a circuit is the number of its gates. Inputs are free. Every gate counts, NOT gates and constant gates included.
+2.3 NOT budget. A circuit has NOT budget r if it contains at most r NOT gates. A circuit with NOT budget 0 is NOT-free; since each gate
+is AND or OR, it computes a monotone rule (an AND or OR of monotone values is monotone).
+2.4 Fits. For f : {0,1}^n -> {0,1}, Fits(n, r, s, f) holds if some circuit of fan-in at most two, with at most r NOT gates and at most s gates,
+computes f on all inputs. Fits is monotone in r and in s: a circuit within a budget is within every larger budget.
+2.5 Monotone rule, nonconstant. A rule f is monotone if x <= y coordinatewise implies f(x) <= f(y). A monotone rule is nonconstant
+exactly when f(0,...,0) = 0 and f(1,...,1) = 1. This pair of equations is how the Lean states "nonconstant". A rule given as a function of a set
+S of positions is identified with the rule on the indicator word of S; "monotone" then means S <= S' implies f(S) <= f(S').
+2.6 Disjoint composition. For h on a bits and f on b bits, the composition h ∘ f is the rule on ab bits that splits its input x into a blocks x_1,
+..., x_a of b bits and returns h(f(x_1), ..., f(x_a)). Position (i, j) with i < a, j < b is identified with i*b + j. The outer rule is h, the inner rule
+is f.
+2.7 Layers. Given h on n bits, set H_0 = h on w_0 = n bits and H_{j+1} = h ∘ H_j on w_{j+1} = n*w_j bits. H_k is the composition of k+1
+layers of h on disjoint blocks. By induction w_k = n^(k+1), because w_0 = n and w_{j+1} = n*n^(j+1) = n^(j+2).
+2.8 Substitution. A substitution from m inputs to n inputs is a map pi sending each of the m positions either to a constant 0/1 or to one
+of the n inputs. For a rule G on m bits it gives the rule y -> G(pi(y)) on n bits.
+2.9 Plugging and renaming. In several proofs a circuit is used as a part of a larger one: its inputs are renamed to existing wires of the
+larger circuit, and its gates are copied after the gates already there. The copied gates cost exactly their number. The value is unchanged,
+because a gate of the copy reads either a renamed input, a gate of the copy that precedes it, or a wire that did not exist in the original;
+the last kind of read still names a wire that does not yet exist after the copy, since every index of the original is shifted by the same offset
+and the copy is placed at the end. When we say a circuit "reads" a wire we mean it in this sense. One input wire may be used in place of
+several inputs of the part (renaming need not be one-to-one) and costs nothing.
+2.10 Driver, pre, post. When a circuit has a NOT gate N, "pre" is the list of gates before N and "post" is the list after N. The driver of N is
+the rule on the circuit's inputs given by the value of the first wire N reads (false if N reads no wire, or reads a wire that does not exist
+yet). If pre contains no NOT gate, the driver is computed by pre alone, so it is monotone.
+2.11 Median. med(a, b, c) = (a AND b) OR ((a OR b) AND c). It is monotone in each argument and takes four gates (a AND b, a OR b, (a
+OR b) AND c, and the final OR). Two facts: med(a, a, c) = a, and med(a, NOT a, c) = c, for every c. For the second, a AND NOT a = 0 and
+a OR NOT a = 1.
+2.12 Weight, majority, band. For x on m bits, weight(x) is the number of ones of x. For N = 2n+1, maj(x) = 1 exactly when weight(x) >=
+n+1. For a rule f on n bits and natural numbers a, w, the band rule band(f; a, w)(x) = 0 if weight(x) < a, 1 if weight(x) >= a+w, and f(x)
+otherwise. If f is monotone, so is band(f; a, w): let x <= y. If band(x) = 0 there is nothing to show. Otherwise a <= weight(x) <=
+weight(y); if weight(x) >= a+w then weight(y) >= a+w and both values are 1; otherwise band(x) = f(x) <= f(y) and band(y) is 1 or f(y), at
+least f(x). For w = 1 the rule band(f; j, 1) is the weight-j slice of f, clamped to 0 below weight j and to 1 above it.
+2.13 Cofactors. For a rule f on a+1 bits, split on the first bit x: f0(y) = f(0, y) and f1(y) = f(1, y), rules on a bits. If f is monotone, so are f0
+and f1, and f0 <= f1.
+3. Three lemmas used throughout
+Lemma A (substitution costs nothing). Let E be a circuit on m inputs with at most k NOT gates and at most s gates, and let pi be a
+substitution from m to n inputs. Then there is a circuit E' on n inputs with at most k NOT gates and at most s gates, together with a
+status for the output of E: either E' computes y -> E(pi(y)), or the output has a constant status c and y -> E(pi(y)) is the constant c.
+Proof. Process the gates of E in order, giving every wire of E a status under pi: a constant 0 or 1, or an actual wire of the circuit E' under
+construction. An input of E gets the status given by pi (a constant, or the corresponding input wire of E'). A read of a wire of E that does
+not exist yet has status constant 0. For a gate of E: if it is AND, look at its operands (at most two). If some operand has status constant
+0, the status of the gate is constant 0. Otherwise delete the operands with status constant 1. If none remains, the status is constant 1; if
+one remains, the gate takes the status of that wire and nothing is emitted; if two remain, emit one AND gate on them. OR is symmetric,
+with the roles of 0 and 1 exchanged. For NOT, take the first operand (constant 0 if the gate reads no wire): a NOT of a constant c has
+status constant NOT c; a NOT of a wire emits one NOT gate on it. By induction on the gates, the status of every wire of E, evaluated at
+pi(y), equals the value of that wire of E on pi(y), for every y. Each gate of E emits at most one new gate, of the same operation, and NOT
+gates are emitted only for NOT gates. So E' has at most s gates and at most k NOT gates. The output status either names a wire of E'
+(then that wire is the output of E') or is a constant. ∎
+Lemma A' (substitution with a constant output allowed). Let E, pi be as in Lemma A. Then the rule y -> E(pi(y)) on n bits has a circuit
+with at most k NOT gates and at most s+1 gates, hence at most s+2 gates. If the rule is nonconstant, it has a circuit with at most k NOT
+gates and at most s gates.
+Proof. Take E' and the output status of Lemma A. If the status is a wire, E' computes the rule. If it is a constant c, let E'' consist of one
+constant gate with value c (AND of nothing for 1, OR of nothing for 0), which has one gate and no NOT gate; it computes the rule. In
+both cases at most s+1 gates and at most k NOT gates. If the rule is nonconstant the output status cannot be a constant, so E' itself is the
+circuit and has at most s gates. ∎
+Lemma A' is the form used in Theorems 6 and 7 (where the rule obtained may be constant, so no nonconstancy hypothesis is available)
+and its last sentence is the form used in Theorem 1 (which has the hypothesis).
+Lemma B (a pivotal edge). Let h and g be rules on subsets of a finite set X (equivalently on {0,1}^X), g monotone, h( ∅ ) = 0, h(X) = 1,
+and g different from h. Then there are a set S and an element i not in S with h(S) = 0, h(S ∪  {i}) = 1 and g(S) = g(S ∪  {i}).
+Proof. Pick T with g(T) != h(T). Case h(T) = 0, g(T) = 1. Take a chain of sets from T up to X, adding one element at a time. Since h(T) = 0
+and h(X) = 1, some step S -> S ∪ {i} on the chain has h(S) = 0 and h(S ∪ {i}) = 1. By monotonicity g(S) >= g(T) = 1, so g(S) = g(S ∪ {i}) = 1.
+Case h(T) = 1, g(T) = 0. Take a chain from ∅  up to T. Some step S -> S ∪ {i} has h(S) = 0, h(S ∪ {i}) = 1. Both sets lie inside T, so g(S ∪ {i}) <=
+g(T) = 0 and g(S) = g(S ∪ {i}) = 0. In both cases i is not in S because h differs on S and S ∪ {i}. ∎
+4. Proof of L-lib-3397
+Theorem 1. Let h on a bits and f on b bits be monotone and nonconstant, and let r, s be natural numbers. If Fits(ab, r+1, s, h ∘ f), then
+Fits(a, 0, s, h) or Fits(b, r, s, f).
+Proof. Let C be a circuit with at most r+1 NOT gates and at most s gates computing F = h ∘ f on ab inputs. For a point x' in {0,1}^a write
+bc(x') (the "block-constant" point) for the point of {0,1}^(ab) whose block i is the constant block (x'_i, ..., x'_i). Since f(0) = 0 and f(1) =
+1, F(bc(x')) = h(x'). For i < a and y in {0,1}^b, write v(x', i, y) for the point whose block i is y and whose other blocks are the constant
+blocks x'_j. The same computation gives, for every y, F(v(x', i, y)) = h(x' with coordinate i replaced by f(y)).
+Case 1: C has no NOT gate. By Lemma A' (its last sentence) with the substitution that sends position (i, j) to input i of h (the diagonal),
+the rule x' -> F(bc(x')) = h(x') is nonconstant, so it has a NOT-free circuit of at most s gates. So Fits(a, 0, s, h).
+Case 2: C has a NOT gate. Let N be the first NOT gate in evaluation order. Write C as pre, N, post, where pre has no NOT gate. Let D be
+the driver of N (2.10): D is computed by pre alone, so it is monotone, and pre has at most s-1 gates, because N and post account for the
+rest.
+Claim (block or outer). Either (i) D(bc(x')) = h(x') for all x', or (ii) there are x', i and a constant v such that D(v(x', i, y)) = v for all y in
+{0,1}^b and F(v(x', i, y)) = f(y) for all y.
+Proof of the claim. Assume (i) fails. Identify x' with the subset S of {0..a-1} where x' is 1. Let g(S) = D(bc(1_S)). Since bc is monotone and
+D is monotone, g is monotone; h( ∅ ) = 0, h(full) = 1, and g != h by the failure of (i). Lemma B gives S, i not in S with h(S) = 0, h(S ∪ {i}) =
+1, g(S) = g(S ∪ {i}); call this common value v and put x' = 1_S. For every y, bc(x') = v(x', i, 0) <= v(x', i, y) <= v(x', i, 1) = bc(1_{S ∪ {i}}); the
+first equality holds because i is not in S, so x'_i = 0. By monotonicity of D, D(v(x', i, y)) lies between g(S) and g(S ∪ {i}), which are equal,
+so it equals v. Finally F(v(x', i, y)) = h(x' with coordinate i replaced by f(y)); if f(y) = 0 this is h(S) = 0 = f(y), and if f(y) = 1 it is h(S ∪ {i}) =
+1 = f(y). This proves (ii). ∎
+If (i) holds, apply Lemma A' to the circuit pre with output the wire N reads, using the diagonal substitution. The rule x' -> D(bc(x')) =
+h(x') is nonconstant, so by the last sentence of Lemma A' it has a NOT-free circuit of at most s-1 gates: Fits(a, 0, s, h).
+If (ii) holds, build C' from C by replacing N with a constant gate whose value is the negation of v. On every input v(x', i, y) the driver of N
+has value v, so N outputs the negation of v, as the constant does, and the other gates are unchanged. So C' computes F, which is f(y), on
+all inputs v(x', i, y). C' has the same number of gates as C and one NOT gate fewer, so at most r NOT gates and at most s gates. Apply
+Lemma A' (last sentence) to C' with the substitution that sends position (i, j) to input j of f and every position (i', j) with i' != i to the
+constant x'_{i'}: it yields a circuit with at most r NOT gates and at most s gates computing f, which is nonconstant. So Fits(b, r, s, f). ∎
+5. Proof of L-lib-3398
+Theorem 2. Let h on n bits be monotone and nonconstant, and k, s natural numbers. With w_k and H_k as in 2.7, w_k = n^(k+1), and if
+Fits(w_k, k, s, H_k) then Fits(n, 0, s, h).
+Proof. The width formula is 2.7. Each H_j is monotone and nonconstant: H_0 = h is, and if H_j is monotone with H_j(0) = 0 and
+H_j(1) = 1, then H_{j+1}(x) = h(H_j(x_1), ..., H_j(x_n)) is monotone as a composition of monotone maps, equals h(0) = 0 at the all-
+zero input, and equals h(1) = 1 at the all-one input. Now induct on k. For k = 0, H_0 = h and Fits(n, 0, s, h) is the hypothesis. For k+1,
+assume Fits(w_{k+1}, k+1, s, H_{k+1}), where H_{k+1} = h ∘ H_k. Theorem 1 with outer rule h, inner rule H_k and r = k gives Fits(n, 0,
+s, h), which is the goal, or Fits(w_k, k, s, H_k), which gives the goal by the induction hypothesis. ∎
+Remark. The bound is the same s at every depth: no gate is paid for the descent, because each step of Theorem 1 either stops with a
+NOT-free circuit of at most s gates or passes on a circuit with at most s gates and one NOT fewer.
+6. How the statements depend on one another
+Each companion is a statement about the same objects (monotone rules, fan-in-two circuits, a NOT budget, every gate counted). In
+words, which proof uses which result:
+Theorem 1 (L-lib-3397) uses Lemmas A', B and the definitions. Theorem 2 (L-lib-3398) uses Theorem 1 and nothing else beyond the
+definition of the layers; in the Lean file L3398.lean  the import is L3397 .
+Theorem 3 (L-lib-3402) is proved from scratch in section 7 and uses no lemma of section 3.
+Lemma C (section 8) is used by Theorems 4 and 5. Theorem 4 (L-lib-3403) uses Lemma C; Theorem 5 (L-lib-3404) uses Lemma C
+and the recurrence for U.
+Theorem 6 (L-lib-3405) uses Lemma A' and the definitions. Theorem 7 (L-lib-3406) uses Lemma A', the median of 2.11, the band
+rules of 2.12, and the same pass-through construction as Lemma C, but not Theorems 4 or 6.
+In the Lean, the proofs of L-lib-3403, L-lib-3404, L-lib-3405 and L-lib-3406 import shared helper modules (NotProfileFirstDrop ,
+NotProfileGuard , NotProfileWeightBand ; section 12). The accounts of Theorems 6 and 7 in this note are written to be self-
+contained; we have not compared their route with the Lean's route step by step.
+A short proof of each companion, written out by hand from the row sentences and the Lean statements, is in sections 7 to 9.
+7. Proof of L-lib-3402
+We give the short proofs below; we have not located a printed statement of these exact forms (not yet searched; see section 11).
+Theorem 3. Let a_1, ..., a_t be natural numbers, f_i a monotone rule on a_i bits, and b a natural number. If no f_i has a NOT-free circuit
+of at most 3*2^b - 2 gates, then (b+1)^t <= a_1 * ... * a_t.
+Proof. Step 1: every monotone rule f on a bits has a NOT-free circuit of at most 3*2^a - 2 gates. Induct on a. For a = 0 the rule is a
+constant and one constant gate computes it: 1 = 3*2^0 - 2. For a+1 bits, split on the first variable x (2.13): f(x, y) = f0(y) OR (x AND
+f1(y)). This is correct because f0 <= f1: at x = 0 the right side is f0, at x = 1 it is f0 OR f1 = f1. The cofactors f0 and f1 are monotone on a
+bits. Build NOT-free circuits for them of at most 3*2^a - 2 gates each (induction), plug both into one circuit (2.9), and add one AND (on
+x and the output for f1) and one OR: at most 2(3*2^a - 2) + 2 = 3*2^(a+1) - 2 gates. Step 2: if some a_i <= b, then by Step 1 f_i has a
+NOT-free circuit of at most 3*2^(a_i) - 2 <= 3*2^b - 2 gates, contrary to hypothesis. So a_i >= b+1 for all i and the product is at least
+(b+1)^t (for t = 0 both sides are 1). ∎
+Step 1 also shows that every monotone rule is computed by a circuit without NOT gates, which is the second half of the sentence in
+section 1 (the first half is 2.3).
+8. Proofs of L-lib-3403 and L-lib-3404
+Both rest on one extension step (Lemma C) and a counting induction.
+Lemma C (one NOT removed by a new input). Let f be a monotone rule on n bits with Fits(n, r+1, s, f). Then either Fits(n, 0, s, f), or
+there is a monotone rule H on n+1 bits with Fits(n+1, r, s+4, H) such that for all k, u: Fits(n+1, k, u, H) implies Fits(n, k+1, u+s, f). In
+particular Fits(n+1, 0, u, H) implies Fits(n, 1, u+s, f).
+Proof. Take a circuit for f with at most r+1 NOT gates and at most s gates. If it has no NOT gate, we are in the first case. Otherwise write
+it as pre, N, post with N its first NOT gate (so pre is NOT-free), and let g be the driver of N (2.10), monotone and computed by pre. Let
+p0 be the number of gates of pre; since pre, N and post account for the s gates, p0 + 1 <= s. Define H(z, x) = med(g(x), z, f(x)) on n+1
+bits, with z the new first input. H is monotone, because med is monotone in each argument and g, f are monotone. Also H(NOT g(x), x)
+= f(x) by 2.11.
+(1) A circuit for H. Take the circuit for f and replace N by the pass-through gate OR(z), which reads only the new input z and outputs z.
+Call the result W(z, x). When z = NOT g(x), the gate outputs the same value as N did, so W(z, x) = f(x). Add four gates computing med(g,
+z, W(z, x)) (2.11), reading the wire of g, the input z and the output of W. This equals H(z, x): if z = g(x), the median is g(x) whatever the
+third argument; if z != g(x), then z = NOT g(x), W(z, x) = f(x), and the median is its third argument, f(x). The new circuit has the original
+s gates plus four, so at most s+4, and one NOT gate fewer than the original, so at most r.
+(2) Restoring the NOT. Given a circuit for H with at most k NOT gates and u gates, build a circuit on the n inputs x: copy the p0 gates of
+pre, then one NOT gate on the wire of g, then plug the circuit for H (2.9) with its input z renamed to the wire of this NOT gate and its
+other inputs renamed to x. It computes H(NOT g(x), x) = f(x), has at most k+1 NOT gates, and has p0 + 1 + u gates. Since p0 + 1 <= s,
+this is at most u + s gates. ∎
+Theorem 4 (L-lib-3403). Let q >= 1, f monotone on n bits with Fits(n, r, s, f) and not Fits(n, 0, (2q)^r (s+4r+1), f). Then there are m with
+n <= m < n+r, a monotone h on m bits and u with Fits(m, 1, u, h) and not Fits(m, 0, q*u, h).
+Proof. Induct on r, for all n, s and f. For r = 0 the circuit for f has no NOT gate and s gates, and s <= s+1 = (2q)^0 (s+1), contradicting
+the hypothesis (Fits is monotone in size); so this case is vacuous, as the range n <= m < n is empty. For r+1, let T = s + 4(r+1) + 1 and A
+= (2q)^r * T, and apply Lemma C to f with r. The first alternative, Fits(n, 0, s, f), is excluded, because s <= (2q)^(r+1) * T. In the second,
+let H be the monotone rule on n+1 bits with Fits(n+1, r, s+4, H). Case 1: Fits(n+1, 0, A, H). Then by Lemma C Fits(n, 1, A+s, f); put u =
+A+s. Since s < T <= A, u <= 2A. A NOT-free circuit for f of q*u <= 2qA = (2q)^(r+1) T gates would contradict the hypothesis; so take m
+= n and h = f. Case 2: H has no NOT-free circuit of A gates. Now A = (2q)^r ((s+4) + 4r + 1), the bound of the induction hypothesis for
+(n+1, r, s+4, H); so the induction hypothesis gives m in [n+1, n+1+r), a monotone h on m bits and u as required, and this m lies in [n,
+n+r+1). ∎
+Theorem 5 (L-lib-3404). For natural numbers q, d, s let U(d, s) = q^(d+1)(s+4d) + sum_{i<d} q^(i+1)(s+4i). With q >= 1, f monotone
+on n bits, Fits(n, k+d+1, s, f) and not Fits(n, k, U(d, s), f), there are m in [n, n+d], monotone h on m bits and u such that Fits(m, k+d+1-
+(m-n), s+4(m-n), h), Fits(m, k+1, u, h) and not Fits(m, k, q*u, h).
+Proof. First the recurrence U(0, s) = q*s and U(d+1, s) = q(U(d, s+4) + s). The first equation is the formula at d = 0 (an empty sum). For
+the second, q*U(d, s+4) = q^(d+2)(s+4(d+1)) + sum_{i<d} q^(i+2)(s+4(i+1)); re-indexing j = i+1 turns the sum into sum_{1<=j<=d}
+q^(j+1)(s+4j); adding q*s, which is the term j = 0, gives q^(d+2)(s+4(d+1)) + sum_{j<=d} q^(j+1)(s+4j) = U(d+1, s). Also U(d+1, s) >=
+s because q >= 1. Now induct on d, for all n, s and f. For d = 0 take m = n, h = f, u = s: Fits(n, k+1, s, f) is the hypothesis, not Fits(n, k,
+q*s, f) is the second hypothesis, and the first conclusion is Fits(n, k+1, s, f). For d+1: apply Lemma C to f with r = k+d+1 (f has k+d+2
+allowed NOT gates). The first alternative gives Fits(n, 0, s, f), hence Fits(n, k, U(d+1, s), f) as s <= U(d+1, s), a contradiction. In the
+second alternative, let H be the extended rule on n+1 bits with Fits(n+1, k+d+1, s+4, H). If Fits(n+1, k, U(d, s+4), H), then Lemma C
+gives Fits(n, k+1, U(d, s+4) + s, f); take m = n, h = f and u = U(d, s+4) + s. Then not Fits(n, k, q*u, f), because q*u = q(U(d, s+4) + s) =
+U(d+1, s), and Fits(n, k+(d+1)+1-0, s+0, f) is the hypothesis. Otherwise not Fits(n+1, k, U(d, s+4), H), and the induction hypothesis for
+(n+1, s+4, H) gives m' in [n+1, n+1+d], a monotone h and u with Fits(m', k+d+1-(m'-(n+1)), (s+4)+4(m'-(n+1)), h), Fits(m', k+1, u, h)
+and not Fits(m', k, q*u, h). As k+d+1-(m'-n-1) = k+(d+1)+1-(m'-n) and (s+4)+4(m'-n-1) = s+4(m'-n), and m' is in [n, n+d+1], these are
+the required statements. ∎
+9. Proofs of L-lib-3405 and L-lib-3406
+Theorem 6 (L-lib-3405). Let C = pre, N, post be a circuit of s gates on n inputs, with exactly one NOT gate N, none in pre or post, and
+with monotone output f. Let g be the driver of N (2.10). Fix b in {0,1} and a list A of t points of {0,1}^n with g(a) = b for every a in A, and
+such that every x with g(x) = b has some a in A with x <= a (if b = 0) or a <= x (if b = 1). Then f has a NOT-free circuit of at most
+s+2+t(s+3) gates.
+Proof. Let D(z, x) be the rule of the circuit obtained from C by replacing N with the pass-through OR(z) of a new input z (as in Lemma C
+(1)). This circuit has s gates and no NOT gate, so D is monotone in (z, x), and f(x) = D(NOT g(x), x). For fixed c, the rules x -> D(c, x), x -
+> D(c, x AND a) and x -> D(c, x OR a) (coordinatewise AND and OR with a fixed point a) are obtained from D by a substitution that
+sends z to the constant c and each input x_i to x_i or to a constant. By Lemma A' each is computed by a NOT-free circuit of at most s+1,
+hence at most s+2, gates.
+Case b = 0. Claim: f(x) = D(0, x) OR [OR over a in A of D(1, x AND a)]. (>=) Since f(x) = D(NOT g(x), x) is D(0, x) or D(1, x), and D(0, x)
+<= D(1, x), we have D(0, x) <= f(x). For a in A, g is monotone (pre is NOT-free), so g(x AND a) <= g(a) = 0; hence f(x AND a) = D(1, x
+AND a), and f(x AND a) <= f(x) by monotonicity of f. (<=) If g(x) = 1, f(x) = D(0, x). If g(x) = 0, pick a in A with x <= a: then x AND a = x
+and D(1, x AND a) = D(1, x) = f(x). The right side is one OR of t+1 terms of at most s+2 gates each, joined by t OR gates: (t+1)(s+2) + t =
+s + 2 + t(s+3) gates.
+Case b = 1. Dually f(x) = D(1, x) AND [AND over a in A of D(0, x OR a)]. (<=) f(x) = D(NOT g(x), x) <= D(1, x), and for a in A, g(x OR a)
+>= g(a) = 1 gives f(x OR a) = D(0, x OR a) >= f(x). (>=) If g(x) = 0, f(x) = D(1, x), and the right side is at most D(1, x). If g(x) = 1, pick a in
+A with a <= x: x OR a = x, and the right side is at most D(0, x) = f(x). The size is the same. (For t = 0 the bracket is empty and the
+formula reads f(x) = D(1, x) in case b = 1, and f(x) = D(0, x) in case b = 0; the count is s+2.) ∎
+Theorem 7 (L-lib-3406). Let q be any natural number, n+1 = 2^d, N = 2n+1, with weight, maj and band as in 2.12. Assume f monotone
+on n bits; Fits(N, 0, p, maj); Fits(n, 0, s, band(f; j, 1)) for every j <= n; and not Fits(n, 0, V_d, f), where V_0 = s and V_{i+1} = q(2V_i +
+2n + 12 + p + 1) + 2. Then there are u, a monotone h on N bits and a rule D on N+1 bits with Fits(N+1, 0, u, D), D(NOT maj(y), y) = h(y)
+for all y, Fits(N, 1, u+p+1, h) and not Fits(N, 0, q(u+p+1), h). (The Lean statement puts no condition on q, and the proof below uses
+none.)
+Proof. First, band(f; 0, 2^d) = f because the weight of an n-bit input is at most n < 2^d, so neither threshold is reached. We show by
+induction on e, for all a with a + 2^e <= n+1: if band(f; a, 2^e) has no NOT-free circuit of V_e gates, the conclusion holds. For e = 0,
+band(f; a, 1) is the weight-a slice (a <= n), which by hypothesis has a NOT-free circuit of s = V_0 gates, so this case is vacuous. For e+1
+put w = 2^e, v = V_e, and assume a + 2w <= n+1 and band(f; a, 2w) has no NOT-free circuit of V_{e+1} gates. If band(f; a, w) has no
+circuit of v gates, apply the induction hypothesis at a; if band(f; a+w, w) has none, apply it at a+w (both satisfy the size condition, as a +
+w + w <= n+1). Otherwise both have NOT-free circuits of at most v gates. Call them L and U (the first computes the rule L(core) =
+band(f; a, w)(core), the second U(core) = band(f; a+w, w)(core)).
+Padding. Add n+1 extra inputs, the pad, to the n inputs of f, giving N = 2n+1 inputs y = (core, pad). Choose a set S of n+1-(a+w) of the
+pad positions (possible since a+w <= n+1) and let ref be the pad word that is 1 exactly on S. Define h(y) = [some pad position outside S
+is 1] OR ([all pad positions in S are 1] AND band(f; a, 2w)(core)). h is monotone (2.12). Setting the pad to ref recovers h(core, ref) =
+band(f; a, 2w)(core), because no position outside S is 1 and all of S is.
+The decoder. Let D(flag, y) = [some pad position outside S is 1] OR ([all pad positions in S are 1] AND (U(core) OR (flag AND L(core)))).
+We count its gates. L and U, plugged in (2.9) with their inputs renamed to the core inputs, take 2v gates. The test "all positions in S are
+1" is an AND chain: one constant gate (true), then one AND per position of S, |S|+1 gates; the test "some position outside S is 1" is an OR
+chain, |S^c|+1 gates. Combining takes four more gates (flag AND L, OR with U, AND with the S test, OR with the other test). With |S| +
+|S^c| = n+1, D has at most 2v + (n+1) + 2 + 4 = 2v + n + 7 gates, which is at most u := 2v + 2n + 12 (the bound used by the row; it is not
+tight, and any size at most u serves, since Fits is monotone in size). D has no NOT gate.
+At flag = NOT maj(y), D(flag, y) = h(y): if some pad position outside S is 1, both are 1. If none is, and not all positions of S are 1, both are
+0. If the pad equals ref (1 on S, 0 elsewhere), then weight(y) = weight(core) + (n+1-(a+w)), so maj(y) = 1 exactly when weight(core) >=
+a+w, and flag = 1 exactly when weight(core) < a+w. The value is U OR (flag AND L). It equals band(f; a, 2w)(core), checking three
+weight ranges of core. If weight(core) < a: L = 0 and U = 0 (both thresholds are above the weight), and band(f; a, 2w) = 0. If a <=
+weight(core) < a+w: flag = 1, U = 0, L = f(core), and band(f; a, 2w) = f(core). If weight(core) >= a+w: flag = 0, so the value is U = band(f;
+a+w, w)(core), which is 1 if weight(core) >= a+2w and f(core) otherwise, and band(f; a, 2w)(core) is 1 if weight(core) >= a+2w and
+f(core) otherwise (as weight(core) >= a). So D(NOT maj(y), y) = h(y).
+Attaching the majority. Compute maj by its NOT-free circuit of p gates on y, negate it with one NOT gate, and use that wire for the flag
+input of D (renamed, 2.9), the other inputs of D being renamed to y. This computes h with exactly one NOT gate and at most u + p + 1
+gates.
+Hardness. A NOT-free circuit for h of q(u+p+1) gates would, by setting the pad to ref (a substitution with the core inputs kept; Lemma
+A', which costs at most one gate), give a NOT-free circuit for band(f; a, 2w) of q(u+p+1) + 1 <= q(u+p+1) + 2 = V_{e+1} gates, contrary
+to the hypothesis of this stage. So h meets the conclusion with u = 2v + 2n + 12 (for which q(u+p+1) + 2 = V_{e+1}). Finally, applying
+the claim at e = d and a = 0 gives the theorem, since band(f; 0, 2^d) = f and 0 + 2^d = n+1. ∎
+10. Related context
+This section places the note against the literature on negation-limited circuits, using only what the project's own reads support. Each
+sentence says what source it rests on and how deeply the source was read (section 11).
+Disjoint copies. The nearest printed statement we hold a first-party reading of is Jukna, Boolean Function Complexity, Theorem 10.21
+with Claim 10.22, read in the author's open draft of the book (chapter 10, read by a fleet reading leg on 23 November 2026, at the level
+of the statement and the proof sketch, not the printed edition): same-size monotone extraction for a system of disjoint copies of a
+function, proved by restriction. The statements here are about a scalar composition, a single output, of two monotone nonconstant
+functions (L-lib-3397), and its iteration over k + 1 layers (L-lib-3398); we have not located a printed statement of this scalar form.
+Inversion complexity. Markov determined the least number of NOT gates a circuit for f needs, in terms of the alternation of f along
+chains, as restated in [BCOST, Thm 1.1]. As recounted in the abstract of Beals, Nishino and Tanaka [BNT] (as in Note 2, section 8), the
+abstract credits Fischer with negation-limited inverters of size O(n^2 log n) and depth O(log n), improves them to size O(n log n) and
+depth O(log n), and proves a lower bound 5n + 3 log(n + 1) - c on the size of inverters; Fischer's survey [F75] is record only (Note 2,
+section 8). Statements L-lib-3403 and L-lib-3404 concern the size, with every gate counted, as a function of the NOT budget; the
+sentences above are context for that quantity, and this note makes no comparison with them.
+Lower bounds with few NOT gates. Amano and Maruoka proved superpolynomial lower bounds for clique detection by circuits with up
+to about (1/6) log log m NOT gates (from the abstract) [AM05]. The full text was not read.
+The alternating structure. A function computable with t NOT gates is a parity of O(2^t) nested monotone functions [BCOST, Thm 1.1,
+Cor 1.2]; no size bound on the parts is given there. In this note the layered statements L-lib-3397 and L-lib-3398 bound size, in the form
+"s gates with k NOT gates gives s gates with none".
+Slice functions. For slice functions, NOT gates save at most a constant factor plus O(n log^2 n) [Valiant 1986, 'Negation is powerless for
+Boolean slice functions', SIAM J. Comput. 15(2); read from the abstract only; it credits an earlier manuscript of Berkowitz, which we
+have not been able to confirm]. L-lib-3406 builds a rule from the weight bands (slices) of f together with a majority driver (2.12); how its
+one-NOT saving sits against that statement is not compared here.
+The two bounds proved in short form. We give the short proofs of the bound 3*2^a - 2 on NOT-free circuits for monotone rules on a
+inputs (section 7) and of Lemma A and Lemma A' (restriction by constants; section 3); we have not located a printed statement of these
+exact forms (not yet searched).
+References (as the project's reads name them):
+[AM05] K. Amano and A. Maruoka, "A superpolynomial lower bound for a circuit computing the clique function with at most (1/6)
+log log n negation gates", SIAM Journal on Computing 35(1), 2005 (abstract level only).
+[BCOST] E. Blais, C. L. Canonne, I. C. Oliveira, R. A. Servedio and L.-Y. Tan, "Learning circuits with few negations", arXiv
+1410.8420 (read in full through the sanitized reader).
+[BNT] R. Beals, T. Nishino and K. Tanaka, "On the complexity of negation-limited Boolean networks", SIAM Journal on Computing
+27, pp. 1334-1347 (abstract only; as in Note 2).
+[F75] M. J. Fischer, "The complexity of negation-limited networks: a brief survey", Automata Theory and Formal Languages, 2nd GI
+Conference, Kaiserslautern, 1975, pp. 71-82 (record only; as in Note 2).
+[M58] A. A. Markov, "On the inversion complexity of a system of functions", Journal of the ACM 5 (1958), pp. 331-334 (not read;
+used only as restated in [BCOST]).
+11. What was searched, and what was not
+Every outside page read for this note was opened through the project's sanitized reader, except the one earlier read listed below as such:
+a credential-free runner fetches it, deterministic rules screen it, and tool-less readers label it. Only those labels reached the editors; no
+outside text was copied.
+Read in full: [BCOST], through the sanitized reader on 1 December 2026. Its Theorem 1.1 restates Markov's characterization of k-
+alternating functions, and its Corollary 1.2 and its count of NOT gates are used in section 10 as quoted there.
+Read at abstract level: [AM05]; [BNT] (Note 2, section 8); Valiant 1986 on slice functions.
+Read before the sanitized reader existed: the author's open draft of Jukna's Boolean Function Complexity, chapter 10 (Theorem 10.21,
+Claim 10.22), by a fleet reading leg on 23 November 2026, at the level of the statement and the proof sketch; a re-read through a pinned
+copy is requested.
+Record only: [F75].
+Not yet searched:
+slice functions: Berkowitz's manuscript (not confirmed); Valiant 1986 beyond its abstract;
+a printed statement of the bound 3*2^a - 2 for monotone rules, and of Lemma A and Lemma A' (restriction by constants);
+Fischer's size results beyond the sentence from [BNT]'s abstract;
+the full text of [AM05] and of Markov's paper [M58].
+Nothing else was searched for this note.
+12. Statement-to-file table
+Repository: https://github.com/open-goat/pequalnp-proofs. Paths are under lean/PEqualNP/Library/ . The sha256 values below were
+computed on the project's working-tree copies on 1 December 2026; each is equal to the content hash on its row's record (compared 1
+December 2026); they have not been compared with the repository's main branch.
+row Lean file sha256 of the file main declarations used
+L-
+lib-
+3397
+L3397.lean a47950bc5c4db026e396267f122ad61b8f9dbdb1d56d1db97568289b2ef26e34 NotProfileComposition.oneStep ,
+block_or_outer , project  (files
+NotProfileExtraction.lean ,
+NotProfileBlock.lean ),
+MonotonePivotalEdge.exists_edge
+L-
+lib-
+3398
+L3398.lean 38e737306fe861e8359d8ef17bc1a94d475c553c288acc41ef8ae1a2a2de2902 L3397 , own induction
+L-
+lib-
+3402
+L3402.lean 10e972b712d0fbb4b5aa4acb173ad7d244fc133f4f5dca5b3b33392d398fb30e NotProfileComposition.arityProduct ,
+positiveBudget
+(NotProfileArity.lean )
+L-
+lib-
+3403
+L3403.lean 7cac107c0e0f4170e02098a1115c486cdeab7c3715c3544e1b25de0b5ef79c60 NotProfileFirstDrop.firstDrop ,
+stepWithBudget
+row Lean file sha256 of the file main declarations used
+L-
+lib-
+3404
+L3404.lean 6ad2e953c80590590b190be785a7cc09d2ebb97b34fa265470955ef63a518c92 NotProfileFirstDrop.prescribedDrop
+(file NotProfilePrescribedDrop.lean ),
+threshold_succ
+L-
+lib-
+3405
+L3405.lean dc65dd30218ea256995dee82ecdf663cec6ac4e216fff8966e653565c138d371 NotProfileFirstDrop.exposeOne ,
+NotProfileGuard.guardCover
+L-
+lib-
+3406
+L3406.lean 4bb087cdcdc142b6fff8cfa6aef868a706cfc7c2c1a935d795f2573b96a6db55 NotProfileWeightBand.majorityDrop ,
+paddedSplit ,
+NotProfileFirstDrop.attachInverter
+Imports read from the files' first lines: L3398.lean  imports L3397 ; L3397.lean  imports NotProfileExtraction ; L3402.lean  imports
+NotProfileArity ; L3403.lean  imports NotProfileFirstDrop ; L3404.lean  imports NotProfilePrescribedDrop ; L3405.lean  imports
+NotProfileFirstDrop  and NotProfileGuard ; L3406.lean  imports NotProfileWeightBand . Definitions:
+Defs/CircuitLowerBounds.lean , Defs/MetaComplexity.lean , Defs/NotBracket.lean .
+A text search on 1 December 2026 found no sorry , admit , native_decide  or axiom  in the seven files, in the NotProfile*.lean
+modules, in MonotonePivotalEdge.lean , or in the helper files TableauExpr.lean , LowMergeWires.lean , OneNotRelabel.lean ,
+EdgeUpperMono.lean  and Elim.lean  that they import directly or through those modules (the search is textual, not a check of the
+kernel's output).
+13. Credits
+Checked in house by the project.
+14. The question
+Are the forms proved in sections 3 and 7 (restriction by constants with a constant output allowed, and the bound 3*2^a - 2 on NOT-free
+circuits for monotone rules), and the statements of section 0, in print? We have not located printed statements of these forms (not yet
+searched, section 11); a pointer, in particular to the literature on slice functions, is welcome.

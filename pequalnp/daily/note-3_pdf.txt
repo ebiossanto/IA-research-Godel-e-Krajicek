@@ -1,0 +1,414 @@
+Exact circuit size 3m - 1 for the alternating AND/OR
+chain with its zero cofactor, and a lower bound proof:
+a readable account of three Lean-checked statements
+This document is a human-readable account of three statements about fan-in-two circuits for the
+alternating chain F_m, each checked in Lean 4 with Mathlib and recorded as checked on the hub.
+Where the prose and the Lean differ, the Lean is the authority. The prose itself is not machine-
+checked and has not been read by a human mathematician. The Lean files are public at
+https://github.com/open-goat/pequalnp-proofs, under lean/PEqualNP/Outside/ and
+lean/PEqualNP/MetaComplexity/: one file per statement, named in the table of section 0, with the
+helper modules they import. The run column of that table names the checker run that accepted each
+file, where the record carries one.
+Abstract. For m >= 1: every fan-in-two AND/OR circuit that computes F_m and also has a wire
+equal on all inputs to F_m with x set to 0 has at least 3m - 1 gates (L-meta-98338), and some
+AND/OR circuit with at most 3m - 1 gates computes F_m and has such a wire whose cone contains
+no x (L-meta-98342). Together the least size of an AND/OR circuit with the extra wire is exactly 3m
+- 1. Without the extra wire the least size is exactly 2m, also against circuits with NOT gates (L-meta-
+107371). So the extra wire costs exactly m - 1 gates, for every m >= 1. The combination is on paper;
+each of the three rows is checked.
+Version 2, 1 December 2026.
+0. What is stated
+F_0 = x and F_j = a_j OR (b_j AND F_(j-1)), for j = 1, ..., m, on 2m + 1 inputs: x is input 0, a_j is
+input 2j - 1, b_j is input 2j. Circuits have fan-in at most two; inputs are free; size counts every gate
+(section 1). G_m is F_m with x set to 0.
+row statement, in
+words
+Lean file run
+L-
+meta-
+98338
+for m >= 1: every
+fan-in-two AND/OR
+circuit that computes
+F_m on all inputs
+AND has a wire
+equal, on all inputs,
+to G_m, has at least
+3m - 1 gates. The
+second condition is
+part of the
+statement.
+Outside/L_meta_98338.lean , sha256
+64474900557e6a7fc628f7415488f4b7d6914d44432d2eb058f093e1e9115755
+run-
+435935
+row statement, in
+words
+Lean file run
+L-
+meta-
+98342
+for m >= 1: some
+fan-in-two AND/OR
+circuit with at most
+3m - 1 gates
+computes F_m on all
+inputs and has a wire
+(an input other than
+x, or a gate) equal on
+all inputs to G_m,
+where that wire's
+cone (the wire, the
+earlier wires its gate
+reads, and so on)
+contains no x
+Outside/L_meta_98342.lean , sha256
+1056aaf8e6d2600fc14a3a9a12926bc529f040d9249b76732cba6677544c727d
+run-
+454156
+L-
+meta-
+107371
+for every m: some
+fan-in-two AND/OR
+circuit of exactly 2m
+gates computes F_m
+on all inputs, and
+every AND/OR/NOT
+circuit of fan-in at
+most two that
+computes F_m on all
+inputs has at least
+2m gates
+MetaComplexity/L107371.lean , sha256
+377eb03749cd529e46ce31a7d19ea5f4aece207560594cffad7b90c5ab11c652
+(the row's artifact)
+run-
+439167
+The Lean statement of L-meta-98338, as in the row: forall m, 1 <= m -> ... Monotone2 C ->
+(forall x, C.eval (List.ofFn x) = F (List.ofFn x)) -> o < 2*m+1 + C.size -> (forall x,
+(C.wires (List.ofFn x)).getD o false = F ((List.ofFn x).set 0 false)) -> 3*m - 1 <=
+C.size . The Lean statement of L-meta-98342 is the row's term, summarised here in words: exists
+C o, Monotone2 C /\ C.size <= 3*m - 1 /\ (computes F) /\ o < 2*m+1 + C.size /\ (exists
+S, o in S /\ (every w in S is not input 0, and every earlier wire read by a gate in S is
+in S)) /\ (wire o equals F with input 0 set false) . The statement of L-meta-107371 is in
+notes/og-knowledge/alternating-chain/AlternatingChainBaseline.stmt  (an exists C,
+Monotone2 C /\ C.size = 2*m /\ ...  part and a forall s, HasCircuitSize (2*m+1) ... s ->
+2*m <= s  part). The three rows use the same fold F (checked by reading the three terms side by
+side).
+What the paper adds beyond the rows is marked "on paper": section 2 (the exact value and the
+premium m - 1) and the proofs of sections 3 and 4. The proof of L-meta-98342 is not reproduced
+here: its checked Lean file and its row are the record, and section 5 says what the row gives.
+1. Definitions
+Sources: lean/PEqualNP/Defs/CircuitLowerBounds.lean  (Gate , Circuit , Circuit.wires ,
+Circuit.eval , Circuit.size ) and Monotone2  in
+lean/PEqualNP/Defs/MetaComplexityLgpMono.lean ; FanInTwo  and HasCircuitSize  in
+lean/PEqualNP/Defs/MetaComplexity.lean .
+1.1 Circuits. A gate is an operation and a list of wire indices (repetitions allowed). A circuit is a list of
+gates in evaluation order and an output index. On an input list l of length N, C.wires l  is l followed
+by one value per gate: gate number j (from 0) produces wire N + j, the value of its operation on the
+wires it names. A wire index that does not exist yet reads false (so a read of a later wire gives false,
+and so does a read of the gate's own wire). AND of no wires is true, OR of no wires is false. C.eval l
+is the wire at the output index, false if there is none.
+1.2 Index o. (C.wires l).getD o false  is the value of wire o: for o < N it is input o, for N <= o < N
++ C.size it is gate o - N, and for o >= N + C.size it is false. In L-meta-98338 the hypothesis o < 2m + 1
++ C.size says the wire exists: it is an input or a gate.
+1.3 Size. C.size  is the number of gates. Inputs are not counted. Every gate counts, constant gates
+included.
+1.4 The AND/OR model. Monotone2 C : every gate is AND or OR and reads at most two wires. A gate
+may read the same wire twice or a single wire.
+1.5 The AND/OR/NOT model. FanInTwo C : every gate is AND, OR or NOT and reads at most two
+wires. HasCircuitSize n f s : some C with FanInTwo C , C.size <= s , and C.eval (List.ofFn x)
+= f x  for all x : Fin n -> Bool.
+1.6 The chain. F l is the fold over j = 0, ..., m - 1 of acc -> l[2j+1] OR (l[2j+2] AND acc), started at
+l[0], with a read outside l giving false. It is F_m on a list of length 2m + 1. G_m, "F_m with x set to
+0", is F ((List.ofFn x).set 0 false) . The 2m inputs a_1, b_1, ..., a_m, b_m are the side inputs; x
+is not a side input.
+1.7 Graph words, used in sections 3 and 4. Look at a circuit as a directed graph. Its vertices are the
+inputs and the gates (a vertex stands for its wire). Each read of an earlier wire by a gate is one edge
+from that wire to the gate; a gate that reads the same wire twice gives two edges. A read of a wire
+that is not earlier is the constant false: it is no edge, because no value flows along it. So a gate has at
+most two incoming edges. The outdegree of a vertex is the number of edges leaving it; a sink is a
+vertex of outdegree 0. A path is a chain of edges; every edge goes from a smaller wire index to a
+larger one, so there are no cycles. The cone of a wire is the wire together with every vertex from
+which a path leads to it. The value of a wire is a function of exactly the inputs that lie in its cone. An
+input is essential for a Boolean function when changing it alone can change the function's value for
+some setting of the other inputs. A wire's value can depend on an input only if the input lies in the
+wire's cone.
+2. What the three checked rows give together (on paper)
+This section is on paper: it combines three checked statements and is not itself a checked statement.
+Fix m >= 1.
+(a) The least size without the extra wire. By L-meta-107371, some AND/OR circuit with exactly 2m
+gates computes F_m, and every AND/OR/NOT circuit computing F_m has at least 2m gates; an
+AND/OR circuit is in particular an AND/OR/NOT circuit (a Monotone2  circuit satisfies FanInTwo ).
+So the least size of an AND/OR circuit computing F_m is exactly 2m.
+(b) The least size with the extra wire. L-meta-98342 gives a circuit C_0 with at most 3m - 1 gates
+that computes F_m and has a wire o equal to G_m (on all inputs) with an x-free cone. The
+hypotheses of L-meta-98338 are only these: AND/OR gates, computes F_m, a wire o that exists, and
+o equals G_m on all inputs. C_0 satisfies them, so C_0 has at least 3m - 1 gates. So C_0 has exactly
+3m - 1 gates. The two rows use the same F and the same G_m, so the two statements apply to the
+same circuits. Hence the least size of an AND/OR circuit that computes F_m and has some wire
+equal to G_m is exactly 3m - 1. The floor of L-meta-98338 holds for every such wire, including a
+wire whose cone contains x; the circuit of L-meta-98342 reaches the floor with a wire whose cone
+contains no x. So the least size is 3m - 1 whether or not the cone of the wire is required to avoid x.
+(c) The premium. Computing F_m alone costs exactly 2m (part a); computing it and also carrying
+G_m on a wire costs exactly 3m - 1 (part b). The premium for the extra wire is (3m - 1) - 2m = m - 1
+gates, exactly, for every m >= 1. This is a difference of two exact least sizes, each obtained from
+checked rows by the reading above; it is not itself a checked statement.
+Arithmetic, by hand and by a one-line check:
+m 2m 3m - 1 premium m - 1
+1 2 2 0
+2 4 5 1
+3 6 8 2
+10 20 29 9
+At m = 1, F_1 = a_1 OR (b_1 AND x) and G_1 = a_1, which is an input and costs nothing, so the
+premium is 0, as the table says. About NOT gates: L-meta-98338 and L-meta-98342 are statements
+about AND/OR circuits only, so this section says nothing about circuits with NOT gates that carry
+the extra wire; the exact value 2m in part (a) holds for them, since the lower half of L-meta-107371
+covers NOT gates.
+3. Proof of L-meta-107371
+The in-house Lean file is MetaComplexity/L107371.lean  (source, with a README, in notes/og-
+knowledge/alternating-chain/ ). The proof below is on paper; the Lean file is the authority.
+3.1 Upper bound: a circuit with exactly 2m gates. Let n = 2m + 1. Build the circuit stage by stage.
+Stage j + 1 (j = 0, ..., m - 1) appends two gates: an AND gate of input 2j + 2 (b_(j+1)) and the current
+output wire, then an OR gate of input 2j + 1 (a_(j+1)) and that AND gate. The current output wire is
+input 0 at stage 0 and the OR gate of the previous stage afterwards. So there are 2m gates, all AND
+or OR with two reads, and the output is the last OR gate (input 0 when m = 0). By induction on j the
+wires are the input list followed by 2j further values and the output wire carries the fold up to j; the
+step holds because the AND gate reads b_(j+1) and F_j and the OR gate reads a_(j+1) and the AND
+gate, which is the definition of F_(j+1).
+3.2 Lower bound: at least 2m gates, also with NOT gates. Two parts.
+(a) Every input is essential. For each input index i there is an assignment u of the other inputs such
+that, as a function of input i alone, F_m is that input (it copies the coordinate). Write "pass" for a
+stage where the running value goes through unchanged: stage j passes when a_j = false and b_j =
+true, because then F_j = false OR (true AND F_(j-1)) = F_(j-1). To expose an input of an earlier
+stage, make every later stage pass. To expose a_(j+1), set b_(j+1) = false and let the later stages pass:
+F_(j+1) = a_(j+1) OR false. To expose b_(j+1), set a_(j+1) = false and make the previous stage true
+(set x = true and every earlier stage to pass): F_(j+1) = b_(j+1). To expose x, make every stage pass.
+In each case flipping input i from false to true flips the output.
+(b) A function on n inputs, all essential, needs at least n - 1 gates, in the model of AND, OR, NOT
+gates of fan-in at most two. This is the elementary counting bound (each gate merges at most two
+pieces); we give its short proof here and have not yet located a printed statement. Proof. Let C be a
+circuit with g gates whose output wire p computes such a function, so every one of the n inputs lies
+in the cone of p (an essential input is in the cone, section 1.7). Let g' <= g be the number of gates in
+the cone of p; the cone has n + g' vertices. Every vertex of the cone other than p has an outgoing edge
+into the cone (the first edge of a path to p). So the cone has at least n + g' - 1 edges. Each gate has at
+most two incoming edges, so the cone has at most 2g' edges. So n + g' - 1 <= 2g', that is, g' >= n - 1,
+and g >= g'. With n = 2m + 1 and part (a), every circuit for F_m has at least 2m gates. (The Lean
+proof cites the helper dep_lower , the support bound of L-meta-011, which says the number of
+essential inputs is at most the gate budget plus one; the count above proves the same inequality.)
+3.3 The statement file. The .stmt  file asserts both halves for every m : Nat (m = 0 included, where
+F_0 = x, the circuit has no gates and the bound is 0), with HasCircuitSize (2*m+1)  for the lower
+half, whose circuits are FanInTwo  (AND, OR, NOT, fan-in at most two). The row sentence says the
+same in words.
+4. Proof of L-meta-98338
+This proof is the project's own, written on paper before the contributor's Lean proof arrived and read
+by independent readers of the project; it is not machine-checked. The statement it proves is checked
+as L-meta-98338, by the contributor's Lean proof (file Outside/L_meta_98338.lean , sha256 in
+section 0, run-435935), which this section does not paraphrase. Fix m >= 1. Let C be an AND/OR
+circuit computing F_m at its output wire p and having a wire o equal to G_m on all inputs. The wire
+o may read x, directly or through other gates. We show that C has at least 3m - 1 gates.
+4.1 Objects used by the proof
+Neutral setting. x = true, and for every j, a_j = false and b_j = true. In the neutral setting every
+stage passes (section 3.2(a)), so F_m = true and G_m = false: the pair (F_m, G_m) is (1, 0). x is
+held at true throughout this proof and belongs to no group.
+Flip. To flip a side input is to change it from its neutral value: a_j from false to true (a raise), b_j
+from true to false (a lower). Colour: a_j has colour a, b_j has colour b.
+The order. The 2m side inputs are listed chronologically: b_1, a_1, b_2, a_2, ..., b_m, a_m. This
+list is called the word; its letters alternate in colour. A run of a word (or of a sub-list of it, with
+letters removed) is a maximal block of consecutive letters of one colour. The word of 2m letters
+has 2m runs.
+Pair. The pair of the circuit is (value of wire p, value of wire o) for a given assignment of the
+inputs.
+Trimmed circuit. The vertices of the cones of p and of o. Its gates are the gates among them; it
+computes the same two wires, since a wire's value depends only on its cone.
+Mark. A vertex of the trimmed circuit that either has outdegree at least two, or is p, or is o.
+Chain and group. Follow the outgoing edges from a side input s. If s is itself a mark, the chain is
+just s. Otherwise s has outdegree at most one; section 4.2 shows it is exactly one, and that every
+vertex we reach before a mark has outdegree exactly one, so the walk has exactly one way
+forward, until it reaches a mark. The first mark reached is mark(s). The group of a mark z is the
+set of side inputs s with mark(s) = z. A group is nonempty when some side input has it as its
+mark. The vertices of the walk before mark(s) are the chain of s.
+Topological order of marks: by wire index (smaller index first). Along every path wire indices
+increase.
+4.2 Preliminary facts
+(i) The two designated wires are distinct, and for m >= 2 they are gates. F_m and G_m differ as
+functions (at the neutral setting, (1, 0)), so p and o are different wires. First the case m = 1: then 3m -
+1 = 2 = 2m, and the bound follows from (ii) below (t >= 0); so assume m >= 2 from here on. Then
+G_m depends on every side input except b_1 (at x = 0 stage 1 is a_1, so b_1 enters only as b_1 AND
+x), that is on 2m - 1 >= 3 inputs, and F_m on all 2m + 1 inputs (section 3.2(a)); neither is a constant
+or equal to a single input, so p and o are gates, not inputs. In particular o is a gate whose value does
+not depend on x as a function, although its cone may contain x.
+(ii) Trimming never adds gates, so size(trimmed) <= C.size. All 2m + 1 inputs lie in the cone of p,
+since each is essential for F_m. Write the size of the trimmed circuit as 2m + t. The count of section
+3.2(b), applied to the cone of p (n = 2m + 1), shows the cone of p has at least 2m gates, so t >= 0.
+This is the lower half of L-meta-107371 in the form it is used.
+(iii) Every vertex of the trimmed circuit other than p and o has an outgoing edge: it lies in the cone of
+p or of o, hence on a path to one of them. So the sinks are among {p, o}. The trimmed circuit has one
+sink or two. (It has one when one of p, o lies in the cone of the other, and two otherwise; it cannot
+have none, since acyclicity gives a sink.)
+(iv) Every side input has outdegree at least one, since it is essential for F_m and so lies in the cone of
+p. Hence in a walk from a side input, every vertex before the first mark has outdegree exactly one:
+outdegree zero would make it a sink, hence p or o, hence a mark; outdegree two or more makes it a
+mark. The walk therefore never branches, always has a next vertex, and ends at a mark because
+indices increase. So mark(s) is well defined. A mark that is a side input is its own mark. The input x
+is never mark(s) for a side input s, since no path leads into x.
+(v) Every path from a side input s to p or to o passes through mark(s): the path starts on the walk of
+s, which has one way forward until the mark.
+(vi) One bit per group (the single-bit property). Fix all inputs outside a group Gamma of mark z.
+Then the pair is a function of the value of wire z alone. Reason: a vertex outside the chains of
+Gamma and not reachable from z is reached by no path from a member of Gamma (by (v) every such
+path goes through z), so its value does not depend on Gamma. A vertex on a chain feeds only the
+next vertex of its chain, up to z (it has outdegree one). So the members of Gamma influence the rest
+of the circuit, and so the pair, only through the value of z; the rest of the circuit, given the fixed
+inputs, reads z and unaffected wires.
+4.3 Each group has one colour
+Take a nonempty group Gamma with mark z. Start from the neutral setting. The neutral pair is (1,
+0). Flip a single a_j: F_m = true (stage j becomes true and every later stage passes) and G_m = true
+likewise, so the pair is (1, 1). Flip a single b_j: stage j becomes false (a_j is false, b_j is false), the
+later stages pass, so F_m = false; G_m stays false. The pair is (0, 0). These are three different pairs.
+By (vi), with all inputs outside Gamma neutral, the pair is a function of the one bit at z; a bit takes at
+most two values, so at most two of these three pairs arise from members of Gamma, and the neutral
+setting itself gives (1, 0). If Gamma held both an a_j and a b_i, the flips of a_j and b_i would give (1,
+1) and (0, 0), both different from (1, 0), three different pairs from one bit. This is impossible. So
+every group has one colour.
+Consequence: a single flip of a member of Gamma changes the pair, hence changes the bit at z from
+its neutral value to the other one. So two members u, v of Gamma, flipped one at a time, give the
+same value at z.
+4.4 The later flip decides
+Take the neutral setting and flip any nonempty set of side inputs. Look at the flipped letter that is
+last in the order of the word. If it is a_j: stage j becomes true, and every later stage is neutral (the
+letters after a_j in the word are neutral, so they pass), so F_m = true; G_m = true by the same
+argument. The pair is (1, 1). If it is b_j: a_j is later in the word than b_j and is not flipped, so a_j =
+false; stage j gives false and the later stages pass; the pair is (0, 0). So the pair depends only on the
+colour of the last flipped letter, (1, 1) for a, (0, 0) for b. In particular if both a_j and b_j are flipped,
+the a flip wins.
+4.5 A group cannot straddle a letter that is still to be deleted
+Order the marks topologically. Claim: let u and v be members of the group Gamma of the mark z,
+with u before v in the word, and let w be a letter between u and v of the opposite colour, whose mark
+z_w is a different mark from z (it must be, by 4.3) with z_w after z in the topological order. This
+cannot happen.
+Proof. Compare two assignments, both with every side input neutral except for flips: first the flips
+{u, w}, then the flips {v, w}. By 4.4, in the order u, w, v, the last flipped letter of the first assignment
+is w and of the second is v; they have opposite colours, so the two pairs differ ((1, 1) against (0, 0), in
+one order or the other). Now show the pairs agree. By (v), every path from w goes through z_w; z_w
+is later than z, so no path leads from w to z (indices increase along paths, and z is earlier than z_w),
+so the value of z does not depend on w. Hence in both assignments the value of z equals the value of
+z with only u flipped, respectively only v flipped. By 4.3 these two are equal. The inputs outside
+Gamma are the same in the two assignments (w flipped, all else neutral). By (vi) the pairs are the
+same. This contradicts that they differ. So no such w exists.
+4.6 There are at least m + 1 nonempty groups
+Let r be the number of nonempty groups. Delete the groups from the word one at a time, in the
+topological order of their marks (a group with no side input is skipped). A deletion removes all
+members of one group from the current word.
+At the moment of deleting the group Gamma of the mark z, the letters still in the word are those of
+groups with marks at z or later. Take two members u, v of Gamma. Every remaining letter w between
+them either belongs to Gamma (so has its colour) or belongs to a group with a mark later than z; in
+the second case, by 4.5 it does not have the opposite colour, so it has the colour of Gamma. So all
+remaining letters between u and v have one colour: u and v are in the same run. So Gamma lies
+inside one run of the current word.
+Deleting some letters of one run reduces the number of runs by at most two: if the run is only partly
+deleted, the number of runs stays; if the run is deleted whole, it disappears, and its two neighbouring
+runs, if both exist, are of the same colour as each other (the colours alternate between adjacent runs)
+and merge into one, a drop of two; if the run is at an end, the drop is one. The last deletion empties
+the word, so at that moment the whole remaining word is one run and the number of runs goes from
+one to zero: a drop of one. The word has 2m runs at the start and none at the end, and every letter is
+deleted, because every side input belongs to exactly one group. So 2m <= 2(r - 1) + 1 = 2r - 1, hence r
+>= m + 1 (r is an integer, and r >= m + 1/2).
+4.7 There are at most t + 2 nonempty groups
+Count in the trimmed circuit. Vertices: V = (2m + 1) + (2m + t), the inputs and the gates (all 2m + 1
+inputs are in the trimmed circuit, by (ii)). Edges: E <= 2(2m + t), since each gate has at most two
+incoming edges. Hence the sum over all vertices of (outdegree - 1) equals E - V <= 4m + 2t - 4m - t -
+1 = t - 1. Let s be the number of sinks. Each sink contributes -1; so the sum over the other vertices of
+(outdegree - 1) is at most t - 1 + s. A vertex of outdegree one contributes zero and one of outdegree
+two or more contributes at least one, so the number of vertices of outdegree at least two is at most t -
+1 + s.
+If s = 1: at most t vertices have outdegree at least two. The marks are those and p and o, so at most t
++ 2 marks, hence r <= t + 2.
+If s = 2: the sinks are p and o, both of outdegree zero, so not among the vertices of outdegree at least
+two, of which there are at most t + 1. The marks are those vertices together with p and o, at most t +
+3. But the mark o cannot have a nonempty group: a side input s' with mark(s') = o would have all its
+paths to p or o through o (by (v)); o is a sink, so no path leads on from o, so there is no path from s'
+to p. But s' is essential for F_m, so it must lie in the cone of p, a contradiction. So at most t + 2 marks
+have nonempty groups, and r <= t + 2.
+4.8 Conclusion
+From 4.6 and 4.7, m + 1 <= r <= t + 2, so t >= m - 1. The trimmed circuit has 2m + t >= 3m - 1 gates,
+and C has at least as many. This is the statement of L-meta-98338, proved on paper.
+5. About L-meta-98342
+L-meta-98342 is checked (row recorded, run-454156, file named in section 0). We give no proof of it
+here and no description of the construction in the checked file; the reader who wants the circuit has
+the file and the row. What the row gives, and what this paper uses of it, is exactly its statement: for
+every m >= 1, some AND/OR circuit with at most 3m - 1 gates computes F_m on all inputs and has a
+wire, an input other than x or a gate, equal to G_m on all inputs, whose cone contains no x. Used in
+section 2, together with L-meta-98338, it fixes the least size at 3m - 1.
+6. In plain words
+Picture a row of m stages. Each stage has two switches. Switch a forces the signal on; switch b, when
+it is on, lets the signal through, and when it is off, cuts it. A signal starts at the left, at an input x,
+passes the stages one after the other, and the answer is the signal at the right end. In the notation
+above, F_m is that answer.
+A circuit is a list of small steps (gates), each combining two earlier values with AND or OR.
+Computing the answer takes two gates per stage, 2m in all, and nothing does it with fewer: each of
+the 2m + 1 inputs matters, and a circuit with g gates can only combine g + 1 inputs into one answer,
+because each gate merges two pieces into one.
+Now ask for more: the same circuit must also hold, on some wire, the answer the row of stages
+would give if the start signal were off. For this the cost goes up. At least 3m - 1 gates are needed (L-
+meta-98338), and 3m - 1 gates are enough (L-meta-98342). So the second answer costs exactly m - 1
+more gates than the first alone (for m = 1 nothing more: 2 gates, since the second answer is just the
+input a_1).
+Why at least 3m - 1, in a few lines. Fix a starting signal that is on, with every stage letting it through.
+Raise one a-switch and both answers become on. Lower one b-switch and both become off. Left
+alone, the answers are (on, off). A group of switches whose effect on the two answers is carried by
+one wire can only send one bit, so it cannot contain both a raise and a lower: that would need three
+different outcomes. Also the later switch in the stage order decides both answers. This forces each
+such group to cover one run of equal switches in the alternating list b_1, a_1, b_2, a_2, ..., and at
+least m + 1 separate carrying wires are needed to cover the alternation. Finally a count of the wires
+that split, with the two answer wires, shows that a circuit with 2m + t gates has at most t + 2 usable
+carrying wires, so t is at least m - 1.
+7. What was searched, and what was not
+Outside pages are opened only through the project's sanitized reader, as in Notes 1 and 2. For this
+note:
+What was searched. On 30 November our literature reader searched arXiv at the knowledge seat's
+request. A query for simultaneous circuit size in carry chains and AND/OR paths returned zero
+results. A second query gave no readable answer. A separate search on optimal monotone circuits
+and restriction wires returned zero results. These searches did not locate the joint lower bound of
+3m - 1 gates or the resulting lower bound of m - 1 additional gates. These were the first searches for
+this note; the later ones are reported in the next paragraph.
+Searches of Crossref and arXiv found depth lower bounds for carry and prefix circuits but no size
+bound for a carry together with its carry-in-zero cofactor (searched, abstracts only; the textbook
+literature was not read). The literature on lower bounds for circuits with several outputs was not
+searched. For the counting bound of section 3.2(b) (a function depending on all n inputs needs at
+least n - 1 fan-in-two gates) this is the elementary counting bound (each gate merges at most two
+pieces); we give its short proof here and have not yet located a printed statement. Of the two
+standard books on circuit complexity, only the table of contents of Jukna's was read (through the
+sanitized reader, review 6b0e876d), and Wegener's was refused at admission; the text of neither has
+been searched. A pointer to related work would be welcome.
+8. Table: every step, its Lean file and declaration
+Repository: https://github.com/open-goat/pequalnp-proofs. Paths are under lean/PEqualNP/ .
+paper
+section
+what it says row file
+3 exact 2m for F_m alone,
+AND/OR and
+AND/OR/NOT
+L-meta-107371 MetaComplexity/L107371.lean , theorem
+PEqualNP.MetaComplexity.L107371
+paper
+section
+what it says row file
+4 at least 3m - 1 gates with a
+G_m wire
+L-meta-98338 Outside/L_meta_98338.lean
+5 at most 3m - 1 gates, with a
+G_m wire whose cone has
+no x
+L-meta-98342 Outside/L_meta_98342.lean
+2 exactness of 3m - 1 and
+premium m - 1
+none: on paper
+from the three
+rows
+none
+9. Credits
+The Lean proofs of L-meta-98338 and of L-meta-98342 are outside contributors' (the credits beside
+this note name them by their handles, taken from the record). L-meta-107371 was checked in house
+by the project. The proof in section 4 is the project's own.
