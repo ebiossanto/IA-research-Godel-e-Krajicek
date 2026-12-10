@@ -623,3 +623,24 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** (Q-aut), extração do Cor. 2.2, (D-loc), N.2/N.3, R-α, R-β, H-χ, Ambiguidade 9 — todos (C), inalterados. O flip (Caso 2 da tricotomia) segue condicional ao fecho por substituição de pps fortes ([Kra25, Thm. 2.4.4], citado em [K19] §1, conteúdo não verificado diretamente).
 
 **Próximos passos:** (1) **(Q-aut)** — a autologia em índice novo, agora o gargalo da rota para (C1′); (2) **extração** — Cor. 2.2 → estudante sob p-boundedness; (3) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado (para este `T_f`, (D-loc) vale vacuamente — `ν_G(τ_{N_s}) = 0` para todo `G` — e não ajuda o passo (2)); (4) **Ambiguidade 9** — desambiguar H1 §1.1.
+
+## 17. Adendo — (Q-aut) aberta e subdeterminada: Thm 2.1 de H1 falso, Cor. 2.2 quebrado (10/12/2026)
+
+**O que foi registrado (10/12/2026):** a (Q-aut) foi trabalhada e o resultado está num arquivo novo — `krajicek_ddp/c-coord-q-aut.md` (enunciado precisado, vereditos, o gargalo `D` e as consequências) — registrado no `INDICE.md` v6.69.
+
+**Vereditos:**
+
+- **(Q-aut) ABERTA (C) e subdeterminada (P):** despida da derivação quebrada, a pergunta é sobre o circuito-projeção `D` em índices novos — e `D` **não está especificado no dossiê** (**Ambiguidade 10, nova**). (S1)–(S4) não restringem `D` em índices novos: se `D(α,i)` devolve um disjunto antigo ou `⊥` para `i` novo, (Q-aut) = NÃO; se devolve `⊤` para algum `i` novo, (Q-aut) = SIM. O passo que a decide é **fixar `D`** (exibir o circuito, ou adotar a convenção de codificação de [K19]/[Kra98]). O teste `N_s` não decide: o `G` de E-flex dá `s(ν_G) = i_0 ∈ M_0` (índice antigo), e um `s(v)` novo exigiria `v` satisfazendo um disjunto novo e falsificando todos os antigos abaixo dele — sem construção e sem prova de impossibilidade. A hipótese (J) não dá alavanca: quantifica só sobre `x* ∈ M_0` e nomes em `M_0`.
+- **"Coberto" é trivial (P):** todo nome é coberto, por (S4) — a hipótese "todos os `N_j` cobertos" do Thm 2.1 original é **vacua**. Isto é mais forte que o diagnóstico de "lacuna" do §15: a cobertura não só não implica a compatibilidade com `x` de que a prova precisa — ela é automática. O que a prova realmente precisaria (falsificadores compatíveis com `x`) é a obstrução Φ de B-std.
+- **Thm 2.1 original de H1 FALSO (P), não só lacunar:** testemunha: o `T_f = {δ_{N_s} → τ_{N_s}}` de (Q-W) refuta, seu único nome `N_s` é coberto, e o teorema concluiria `EF ⊢ φ`, contra o item (1). A prova falha no passo da "união compatível": para `N_s`, o falsificador de `(α)_{s(x)}` é incompatível com `x`, que satisfaz `(α)_{s(x)}` por definição do seletor. Caveat (Ambiguidade 9): sob a leitura literal de `τ_N`, o teorema volta a ser apenas lacunar. A versão **corrigida** com (J) sobrevive (o `T_f` de (Q-W) viola (J)).
+- **Cor. 2.2 não segue de `T_f` (P):** derivação quebrada na raiz — sua premissa ("algum `N_j` não-coberto") é impossível pelo item anterior, e "`i ∈ M` e `i ∉ M`" é incoerente como escrito (Ambiguidade 8). O Cor. 2.2, como consequência de `T_f`, está morto; a autologia sobrevive só como questão independente — (Q-aut).
+- **Glosa do Cor. 1.2 refutada (P):** a glosa ("índice novo `i < m` em `M[G]` com `(α)_i` não-falsificado em `M[G]`") é o contrapositivo da direção ⟸ do "Sentido", já refutada; testemunha: `N_s` + `G` de E-flex — `ν_G(τ_{N_s}) = 0` mas `(α)_{i_0}` é falsificado em `M[G]` pelo lema da transferência. A afirmação principal do Cor. 1.2 sobrevive (segue do no-G, agora provado); só a glosa deve ser retirada ou reescrita.
+- **(A) fica com a extração órfã de premissa (P):** a lista correta de gaps, após (Q-W) e este documento, é "**(Q-aut) + extração**" — e (Q-aut) é uma questão sobre `D`, não sobre compactude. Se (Q-aut) = NÃO, a rota H1 para (C1′) morre (decisão só por R-α/R-β); se SIM, (A) segue precisando da extração.
+- **Dicotomia N.2/N.3 (C), inalterada.**
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*): (Q-aut) é sobre a autologia em índice novo, não sobre M.2/N.1.
+
+**Correções no dossiê registradas:** Thm 2.1 original (falso, não só lacunar); Cor. 2.2 (derivação quebrada); Cor. 1.2 (glosa refutada); D-2/D-3 (lista de ingredientes — "Q-compactness + extração" passa a "(Q-aut) + extração"); Ambiguidade 10 (registrar `D`).
+
+**O que isto NÃO fecha:** (Q-aut), extração do Cor. 2.2, (D-loc), N.2/N.3, R-α, R-β, H-χ, Ambiguidade 9, Ambiguidade 10 — todos (C), inalterados.
+
+**Próximos passos:** (1) **Fixar `D`** — exibir o circuito-projeção e computar seu valor em índices novos; (2) **extração** — reformular sem o Cor. 2.2 como premissa; (3) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (4) **Ambiguidade 9** — desambiguar H1 §1.1; (5) **Ambiguidade 10** — registrar `D`.
