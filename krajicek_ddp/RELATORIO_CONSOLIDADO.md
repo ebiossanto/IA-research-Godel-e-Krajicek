@@ -563,3 +563,21 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** N.2/N.3, R-α, R-β, H-χ, Q-compactness — todos (C), inalterados. O flip (Caso 2 da tricotomia) segue condicional ao fecho por substituição de pps fortes ([Kra25, Thm. 2.4.4], citado em [K19] §1, conteúdo não verificado diretamente).
 
 **Próximos passos:** (1) registrar a restrição de escopo do "Sentido" em H1 §1.1 (refutado nas duas direções no não-padrão e, agora, também no padrão sob a alternativa-total); (2) auditar o gap de N3 §2.4 contra o framework `B(p)`/padrão-finito (R-α/H-χ), com a lição metodológica de `c-coord-q-alfa-k.md` §8 (enfraquecimento vs. omissão) como guia; (3) modelo Lean toy (`lean4/CcoordToy.lean`, proposto, não tentado) — agora com a cirurgia e o Lema G-alt como teoremas a mais para modelar.
+
+## 14. Adendo — Dicotomia N.2/N.3 via rota D: (C1′) não se decide nem condicionalmente (10/12/2026)
+
+**O que foi registrado (10/12/2026):** a dicotomia N.2/N.3 foi trabalhada assumindo (C-coord) como hipótese explícita (rota D, reabilitada como reparo), e o resultado está num arquivo novo — `krajicek_ddp/c-coord-dicotomia-rota-d.md` (no-G reparado condicionalmente; (C1′) não decidida; forma local (D-loc)) — registrado no `INDICE.md` v6.66.
+
+**Vereditos:**
+
+- **Teorema D-1 (P, condicional a (C-coord)):** sob (C-coord) como hipótese explícita, o passo (2) do no-G fecha e o **Thm 1.1 vale** — nenhuma `G` universal realiza `𝒯`.
+- **Teorema D-2 (P):** mesmo sob (C-coord), **(C1′) não é decidida** — nem condicionalmente: os dois chifres de N.2 permanecem compatíveis com o no-G reparado. O no-G é sobre extensões genéricas, não sobre derivações internas; (C1′) é uma pergunta de provabilidade interna de `Taut(α)` por EF em `M_0`.
+- **Teorema D-3 (P):** sob (C-coord), a decisão de (C1′) continua dependendo de **dois ingredientes independentes**, ambos abertos: (i) **Q-compactness afirmativa** — existe `T_f ⊆ 𝒯` finito com refutação EF interna em `M`; (ii) **extração** — da autologia em índice novo do Cor. 2.2, uma contradição sob p-boundedness/completude (H1 §3.3, ramo (A)). Nenhum dos dois segue de (C-coord).
+- **Antecedente falso em geral (P):** (C-coord) global é falsa — falha nos quatro quadrantes (E1, B-std, E1-alt, B-std-alt). O Teorema D-1 tem antecedente falso em sua forma global; como implicação continua válido, mas não dá informação incondicional.
+- **Forma local (D-loc) (C, nova):** vale (C-coord) restrita aos nomes `N_j` que ocorrem num `T_f` dado? Uma (C-coord) local, para finitos nomes fixos, é compatível com todas as refutações conhecidas (que usam nomes construídos para evadir, `N_{i₀}` e `N = ⟨a_c⟩`). Nenhuma evidência atual a decide num sentido ou noutro.
+- **N.2/N.3, R-α e R-β — (C), inalterados:** a rota D não constrói o modelo de R-α (o no-G reparado é sobre extensões genéricas de um `M_0` dado) e não tem bearing sobre R-β (por inspeção: `π`, EF e `Taut(α)` — nenhum `ν_G`, nenhum `τ_N`).
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*): a rota D é sobre coordenação (passo (2) do no-G), não sobre M.2/N.1.
+
+**O que isto NÃO fecha:** Q-compactness, extração do Cor. 2.2, (D-loc), N.2/N.3, R-α, R-β, H-χ — todos (C), inalterados. O flip (Caso 2 da tricotomia) segue condicional ao fecho por substituição de pps fortes ([Kra25, Thm. 2.4.4], citado em [K19] §1, conteúdo não verificado diretamente).
+
+**Próximos passos:** (1) Q-compactness — decidir num caso concreto (H1 §4: modelos contáveis não-padrões de `PV`, ultrapoderes?); (2) (D-loc) para os nomes de um `T_f` dado, uma vez exibido (ou assumido) `T_f`; (3) registrar a restrição de escopo do "Sentido" em H1 §1.1 (refutado nas duas direções no não-padrão e, agora, também no padrão sob a alternativa-total).
