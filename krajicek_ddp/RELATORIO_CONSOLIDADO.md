@@ -602,3 +602,24 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** Q-compactness, (Q-aut), extração do Cor. 2.2, (D-loc), N.2/N.3, R-α, R-β, H-χ — todos (C), inalterados. O flip (Caso 2 da tricotomia) segue condicional ao fecho por substituição de pps fortes ([Kra25, Thm. 2.4.4], citado em [K19] §1, conteúdo não verificado diretamente).
 
 **Próximos passos:** (1) **(Q-W)** — nome não-padrão com `W = ∅` e `[δ_N] = 1` (obstáculo: colagem M-finita); (2) **(Q-aut)** — a autologia em índice novo; (3) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (4) **correções no dossiê** — D-3 (Q-compactness segue de (C-coord)); H1 §2.1–2.2 (ambiguidade 8; Thm 2.1 com (J)).
+
+## 16. Adendo — (Q-W) respondida: Q-compactness provada, no-G provado, (B) refutada (10/12/2026)
+
+**O que foi registrado (10/12/2026):** a (Q-W) foi trabalhada e o resultado está num arquivo novo — `krajicek_ddp/c-coord-q-w.md` (enunciado precisado, testemunha, vereditos e consequências) — registrado no `INDICE.md` v6.68.
+
+**Vereditos:**
+
+- **(Q-W) respondida SIM (P):** existe nome não-padrão `N` com `W_N = ∅` e `[δ_N] = 1`; testemunha: o seletor `N_s` (M.2). `W_{N_s} = ∅` por autoderrota do seletor — `code(N_s, q) = s(q)` é mau para o próprio `q` (laço ou default `0`). `[δ_{N_s}] = 1` em `B(p)` por invariante de laço direto — prova de tamanho `O(|α|)` (polinomial), em `M_0`, sem colidir com L.3′ (que exclui provas **padrão**). A construção de evitação `N_{i₀}` era a ferramenta errada para (Q-W): `W_{N_{i₀}} = {i*} ≠ ∅` por construção.
+- **Q-compactness PROVADA (P):** `T_f = {δ_{N_s} → τ_{N_s}}` é unitário (logo padrão-finito), está em `𝒯`, e `[⋀T_f] = [¬δ ∨ τ] = 0` (pois `[δ] = 1` e `[τ] = 0`, este via `[τ_N] = 1 ⟺ W_N ≠ ∅`) — refutação EF interna em `M_0`. O obstáculo da colagem M-finita foi **contornado, não superado**: `W = ∅` vem da autoderrota do seletor e `[δ] = 1` do invariante de laço; a colagem seria necessária para provar `W_N ≠ ∅` em geral — o oposto do que (Q-W) pede.
+- **Teorema 1.1 (no-G) PROVADO (P), via Q-equiv:** nenhuma `G` universal realiza `𝒯`. Isto **não** preenche a lacuna do passo (2) de H1 — a prova de H1 continua lacunar; o teorema é provado por outra rota (via o `T_f` exibido), sem passar por (C-coord).
+- **Alternativa (B) de H1 §3.3 REFUTADA (P):** (B) ⟺ ¬Q-compactness. A alternativa (A) fica viva, mas agora com **dois** gaps, não três: (Q-aut) + extração.
+- **Dicotomia N.2/N.3 (C), inalterada:** (C1′) segue aberta — o `T_f` exibido viola (J), logo não alimenta o Teorema 2.1-corrigido e o Cor. 2.2 não segue daqui.
+- **M.4 refutada (P):** a conjectura (C) de `M_canto_adversarial.md` §3 — refutação interna de `{C_{N_s}}` "plausivelmente não-provável" — está provada. O que permanece de M.4: "sem refutação **genuína**" (L.3′ — nenhuma prova padrão) e a insatisfatibilidade semântica.
+- **D-3, segunda correção (P):** Q-compactness vale **incondicionalmente**, não só sob (C-coord). O registro de D-3 nos §§14–15 deve ser lido com esta correção.
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*): (Q-W) é sobre refutações finitas internas de `𝒯`, não sobre M.2/N.1.
+
+**Caveat honesto — Ambiguidade 9 (nova):** o veredito usa a convenção operativa pós-Q1 (`[τ_N]` via representante constante). Sob a leitura **literal** de H1 §1.1 (`τ_N` como a disjunção sobre todos os `q`), a refutação interna exigiria prova de `¬(big-OR)` de tamanho `~2^t`, cuja existência em `M_0` é aberta — M.4 tem razão sob essa leitura. A desambiguação de H1 §1.1 fica como item de fundação, antes de qualquer uso da refutação fora de `B(p)`.
+
+**O que isto NÃO fecha:** (Q-aut), extração do Cor. 2.2, (D-loc), N.2/N.3, R-α, R-β, H-χ, Ambiguidade 9 — todos (C), inalterados. O flip (Caso 2 da tricotomia) segue condicional ao fecho por substituição de pps fortes ([Kra25, Thm. 2.4.4], citado em [K19] §1, conteúdo não verificado diretamente).
+
+**Próximos passos:** (1) **(Q-aut)** — a autologia em índice novo, agora o gargalo da rota para (C1′); (2) **extração** — Cor. 2.2 → estudante sob p-boundedness; (3) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado (para este `T_f`, (D-loc) vale vacuamente — `ν_G(τ_{N_s}) = 0` para todo `G` — e não ajuda o passo (2)); (4) **Ambiguidade 9** — desambiguar H1 §1.1.
