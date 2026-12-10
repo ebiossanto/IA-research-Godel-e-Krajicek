@@ -530,3 +530,21 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** B-std, (E-v) alt-total, N.2/N.3, R-α, R-β, H-χ, Q-compactness — todos (C), inalterados. A rota H1/passo (2) para decidir (C1′) fica bloqueada: só sobrevive condicional a (C-coord) como hipótese explícita (rota D reabilitada como reparo).
 
 **Próximos passos:** (1) B-std — testar `Φ_{N,i}` num nome padrão concreto; (2) (E-v) alt-total — fixar a condição de disparo (G vs. L); (3) auditar o gap de N3 §2.4 contra o framework `B(p)`/padrão-finito (R-α/H-χ); (4) registrar a restrição de escopo do "Sentido" em H1 §1.1.
+
+## 12. Adendo — DD16 atualizada: (Q-α_k) respondida, E1 estendido ao padrão, B-std refutado (10/12/2026)
+
+**O que foi registrado (10/12/2026):** os três itens que o §11 deixou em aberto foram trabalhados — (E-v) alt-total, o teste de `Φ` num nome padrão concreto e a estrutura de α — e o resultado está em três arquivos novos — `krajicek_ddp/c-coord-disparo-phi.md` (condição de disparo fixada; teste de `Φ`), `krajicek_ddp/c-coord-alfa-concreto.md` (α genérico em [K19]; caracterização de `Φ_{N,k}`; (Q-α_k) formulada) e `krajicek_ddp/c-coord-q-alfa-k.md` ((Q-α_k) respondida; E1 estendido ao padrão) — e registrado no `INDICE.md` v6.64 (DD16 atualizada).
+
+**Vereditos:**
+
+- **Condição de disparo fixada na leitura local (L) (P):** o disjuncto de `q` dispara sob `v` quando `q` falsifica (α) no índice `code(N,q)` e concorda com `v` nos espelhos dos átomos dessa fórmula. Evidência decisiva: J2 §2 Nota (compatibilidade de `g_{i*}` com a parte-a de `v`); a leitura global (G) é rejeitada (P) — J1_referee (MINOR 2) a chama de "outra fórmula" — e com ela cai o teorema do ramo-G. Uma lacuna na prova do ramo-L foi reparada pelo Lema E-flex⁺⁺ (P).
+- **(E-v) sob a alternativa-total — provada (P)** para `N_{i₀}` (Teorema E1-alt): ¬(C-coord)^tot vale também sob a alternativa-total.
+- **α genérico em [K19] (P):** o Problema 2.1 nem menciona α; em §1, α é parâmetro de entrada arbitrário; no Teorema 3/4, α é constante da teoria S com axiomas exatamente (S1)–(S4) do dossiê. **Não existe α padrão (P)** — disjunção disjunta finita de fórmulas falsificáveis não pode ser tautologia. `Φ_{N,k}` é insatisfazível ⟺ α_k é tautologia sob `a_1 = bit`.
+- **(Q-α_k) respondida SIM (P):** a teoria S + "todo falsificador de α_k tem `a_1 = ¬bit`" é consistente — provado por cirurgia (lema do átomo fresco + lema da modificação), sem deduzir a prescrição de um α dado.
+- **B-std refutado (P):** a cobertura falha para o nome padrão `N = ⟨a_c⟩` (`W_N = {1} ⊉ {0,1} = S_N^univ`) — o teste de `Φ` em `N = ⟨a_1⟩` já dava B-std para esse nome, mas a cirurgia decide o caso duro (sobreposição `i = k`).
+- **E1 estende-se ao padrão (P)** — ¬(C-coord)^tot vale com nome padrão, sob R1, sem nenhum E-flex novo.
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*): E1 é sobre coordenação (passo (2) do no-G), não sobre M.2/N.1.
+
+**O que isto NÃO fecha:** B-std-alt (análogo de B-std sob a alternativa-total), (Q-α_k) sob a alternativa-total, N.2/N.3, R-α, R-β, H-χ, Q-compactness — todos (C), inalterados. O flip (Caso 2 da tricotomia) segue condicional ao fecho por substituição de pps fortes ([Kra25, Thm. 2.4.4], citado em [K19] §1, conteúdo não verificado diretamente).
+
+**Próximos passos:** (1) registrar a restrição de escopo do "Sentido" em H1 §1.1 (refutado nas duas direções no não-padrão; agora também no padrão, via E1 estendido); (2) auditar o gap de N3 §2.4 contra o framework `B(p)`/padrão-finito (R-α/H-χ), com a lição metodológica de `c-coord-q-alfa-k.md` §8 (enfraquecimento vs. omissão) como guia; (3) modelo Lean toy (`lean4/CcoordToy.lean`, proposto, não tentado) — agora com a cirurgia como teorema a mais para modelar.
