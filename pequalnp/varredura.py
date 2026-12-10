@@ -38,8 +38,11 @@ STATE = ROOT / "last_state.json"
 UA = {"User-Agent": "gk-varredura/1.0 (repositorio IA-research-Godel-e-Krajicek)"}
 
 # nome lógico -> chave em head["files"]
+# 09/12/2026: 'map' virou ponteiro live (overview.live.json?n=…) com resumo parcial
+# (sem 'attack'); o overview COMPLETO passou a vir na chave 'overview'. Preferir
+# 'overview' com fallback para 'map' (ver main).
 FILES = {
-    "overview": "map", "plan": "plan", "plan_v2": "plan_v2", "papers": "papers",
+    "overview": "overview", "plan": "plan", "plan_v2": "plan_v2", "papers": "papers",
     "news": "news", "letters": "letters", "graveyard": "graveyard",
     "eliminated": "eliminated", "atlas": "atlas", "vocabulary": "vocabulary",
 }
@@ -58,10 +61,17 @@ def sha(b: bytes) -> str:
 
 
 def embedded_hash(rel_path: str) -> str | None:
-    """'data/map/overview.124a0b784e1c.json' -> '124a0b784e1c' (hash embutido no nome)."""
-    name = rel_path.rsplit("/", 1)[-1]
+    """'data/map/overview.124a0b784e1c.json' -> '124a0b784e1c' (hash embutido no nome).
+
+    09/12/2026: o hub passou a servir ponteiros '.live.json?n=…' (query string) —
+    o nome e a query são removidos antes de extrair o hash; se o segmento for
+    'live' (nao hex), retorna None e a verificacao de integridade e pulada."""
+    name = rel_path.rsplit("/", 1)[-1].split("?", 1)[0]
     parts = name.split(".")
-    return parts[-2] if len(parts) >= 3 else None
+    cand = parts[-2] if len(parts) >= 3 else None
+    if cand and len(cand) == 12 and all(c in "0123456789abcdef" for c in cand.lower()):
+        return cand
+    return None
 
 
 def load(p: pathlib.Path):
@@ -137,7 +147,9 @@ def main() -> int:
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     head = json.loads(fetch(BASE + "head.json"))
     counters = head.get("counters", {})
-    files = head.get("files", {})
+    files = dict(head.get("files", {}))
+    if "overview" not in files and "map" in files:      # fallback p/ schema antigo
+        files["overview"] = files["map"]
     prev = load(STATE) if STATE.exists() else None
 
     print("=" * 68)
@@ -153,8 +165,21 @@ def main() -> int:
         print(f"  {k}: {v}{delta}")
 
     # 2) arquivos alterados (o valor em head.files é o CAMINHO; o hash é embutido no nome)
+    #    09/12/2026: o hub mudou de schema. 'map' agora e um PONTEIRO
+    #    (overview.live.json?n=…) cujo campo 'base' aponta para o dado real
+    #    (data/map/overview.<hash>.json); files['overview'] virou texto narrativo.
+    #    Resolver o ponteiro antes do diff — senao o delta sai invertido.
     changed, alerts = [], []
     pf = (prev or {}).get("files", {})
+    ov_path = files.get("map")
+    if ov_path:
+        try:
+            ptr = json.loads(fetch(BASE + ov_path))
+            if isinstance(ptr, dict) and isinstance(ptr.get("base"), str):
+                ov_path = ptr["base"]
+        except Exception as e:  # noqa: BLE001
+            print(f"  (ponteiro do overview nao resolvido: {e})")
+        files["overview"] = ov_path
     for name, key in FILES.items():
         h = files.get(key)
         if not h:

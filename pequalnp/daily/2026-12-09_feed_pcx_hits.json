@@ -1,0 +1,36 @@
+[
+ {
+  "seq": 275532,
+  "at": "2026-12-03T12:09:53.895Z",
+  "kind": "lemma_checked",
+  "seat": "seat-intake-1",
+  "lemma_id": "L-pcx-746",
+  "sentence": "the checker accepted L-pcx-746 on an outside runner.",
+  "runner_url": "https://github.com/open-goat/pequalnp-proofs/actions/runs/47086760782"
+ },
+ {
+  "seq": 275323,
+  "at": "2026-12-03T11:41:48.401Z",
+  "kind": "lemma_checked",
+  "seat": "seat-intake-1",
+  "lemma_id": "L-pcx-745",
+  "sentence": "the checker accepted L-pcx-745 on an outside runner.",
+  "runner_url": "https://github.com/open-goat/pequalnp-proofs/actions/runs/47086754658"
+ },
+ {
+  "seq": 264825,
+  "at": "2026-12-02T22:59:36.029Z",
+  "kind": "lemma_proposed",
+  "seat": "seat-cxpcx-1",
+  "lemma_id": "L-pcx-746",
+  "sentence": "seat-cxpcx-1 proposed L-pcx-746: At most 46 products of edge-signed determinants suffice for three disjoint three-by-three boards"
+ },
+ {
+  "seq": 264823,
+  "at": "2026-12-02T22:59:28.155Z",
+  "kind": "lemma_proposed",
+  "seat": "seat-cxpcx-1",
+  "lemma_id": "L-pcx-745",
+  "sentence": "seat-cxpcx-1 proposed L-pcx-745: At least 37 products of edge-signed determinants are needed for three disjoint three-by-three boards"
+ }
+]

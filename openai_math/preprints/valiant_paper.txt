@@ -1,0 +1,1064 @@
+Paths, trees and grids
+separate Valiant’s hierarchy
+OpenAI
+November 24, 2026
+Abstract
+We prove that VP̸ = VNP over every field. Our witness is the state sum on an n × n
+square grid. It belongs to VNP and requires arithmetic circuits of size nΩ((log n)1/12). On
+binary trees and paths, the same construction separates arithmetic circuits from algebraic
+branching programs and branching programs from formulas, respectively. All three lower
+bounds hold in degree-component border complexity. We also characterize the graph
+families whose state sums have polynomial size in each model.
+1
+Introduction
+An exponentially long sum can have a short arithmetic computation. Choose one variable
+from each of the n pairs (xi, yi) and multiply the chosen variables. There are 2n choices.
+Their products sum to Qn
+i=1(xi + yi). Now suppose a polynomial-size arithmetic circuit takes
+a string of polynomially many bits as an additional input and computes the term indexed by
+that string. Can the sum over all strings always be computed by a polynomial-size circuit?
+Valiant’s class VNP allows this summation [33]. Membership in VP requires a polynomial-size
+circuit for the resulting polynomial itself. We prove that VP̸ = VNP over every field.
+Our witness is a polynomial on a square grid. Give each edge a label and place a table of
+independent variables at each vertex. A labeling of the grid selects one entry at each vertex
+according to the labels on the edges meeting there. The product of those entries is the weight
+of the labeling. On an n × n grid with n possible labels per edge, a polynomial-size circuit
+can compute this weight from the labels. Summing the weights over all labelings gives the
+grid’s state sum. We show that its circuit size grows superpolynomially with n, even allowing
+cancellations and unrestricted reuse of intermediate values.
+The same construction on two simpler graphs separates the models within VP. On a
+complete binary tree, a polynomial-size circuit can compute and reuse the contributions from
+its subtrees. Algebraic branching programs (ABPs) require superpolynomial size for this
+family. On a path, the state sum is an entry of a product of matrices. A branching program
+can evaluate it by remembering the state of the current edge, and here the superpolynomial
+lower bound is for arithmetic formulas. Over a field F, we write VFF and VBPF for the
+polynomial-size formula and branching-program classes. In all four classes the number of
+variables and the output degree are polynomially bounded in the family index.
+1
+
+Paths, trees and grids
+2
+Theorem 1.1 (Three separations). Over every field F,
+VFF ⊊VBPF ⊊VPF ⊊VNPF .
+With n states per edge, the following graph families witness the three strict inclusions. The
+lower bounds hold in degree-component border complexity, with absolute constants for all
+sufficiently large n.
+Graph
+Upper class
+Lower bound
+n × n square grid
+VNPF
+Circuit size nΩ((log n)1/12)
+Complete binary tree, ⌊log2(2n)⌋levels
+VPF
+ABP size nΩ(√
+log log n)
+Path on n vertices
+VBPF
+Formula size nΩ(log log n)
+The determinant of an n × n matrix of independent variables also has degree-component
+border formula size at least nΩ(log log n).
+To write the state sum explicitly, let G = (V, E) be a finite loopless multigraph and let
+E(v) be the list of edges at v. For each assignment α ∈[q]E(v), where [q] = {1, . . . , q}, let
+Xv,α be the corresponding table entry. With q states per edge, the polynomial is
+ZG,q(X) =
+X
+a∈[q]E
+Y
+v∈V
+Xv,a|E(v).
+(1.1)
+For the grid, the VNPF description works in every characteristic. A binary string encodes the
+labels. Boolean indicators pick out the corresponding table entry at each vertex, and unused
+encodings contribute zero. Since at most four edges meet at a vertex, there are at most n4
+entries to choose from in each table. The circuit lower bound allows arbitrary constants,
+affine inputs, and limits over the algebraic closure of F after taking the component of the
+required degree (Section 2).
+For the three-vertex path, Equation (1.1) is Pq
+i,j=1 xiYijzj, the product of a row, a matrix
+and a column. The formula bound is sharp in a regime that already suffices to separate
+VFF from VBPF . For a path on d vertices with q states on each edge, bisection gives a
+formula of size qO(log d). Theorem 6.1 gives the matching qΩ(log d) bound for 2 ≤d ≤(log q)1/3,
+and its lower bound holds for every tree of that order. A short path already suffices for
+the determinant bound in Theorem 1.1, because its polynomial is a signed cofactor of a
+polynomial-size matrix of affine forms.
+For arbitrary graph families, these witnesses give a classification. Consider a single
+polynomial bound on the size of ZG,q in |V (G)| + q, uniformly over the family and all q ≥2.
+Formulas admit such a bound exactly when both the maximum degree and the order of the
+largest connected component are bounded. For ABPs the criterion is bounded cutwidth. For
+circuits it is bounded treewidth and bounded maximum degree. Large graphs violating these
+conditions either have a large table at one vertex or contain the corresponding witnesses as
+minors (Theorem 7.1).
+
+Paths, trees and grids
+3
+How the three lower bounds fit together
+The coefficients of ZG,q record one constraint per edge. A monomial selects one table entry at
+every vertex, and its coefficient is one precisely when the entries agree on the state at both ends
+of every edge. Thus the coefficient tensor consists of independent equality constraints. The
+Euclidean price theorem of the first paper [23], based on Strassen’s asymptotic spectrum [30],
+assigns a cost to sharing a label at chosen sites in Euclidean space. We place the two ends of
+each edge at opposite unit vectors on an axis of its own. The cost of the graph tensor at
+these terminals is then the sum of the individual edge costs.
+A small computation expresses the coefficient tensor as a sum of terms with simpler
+dependencies. Suppose a term has matrix rank R across a cut separating the vertex tables
+into two groups. Its rank factorization can be supplied by sharing a single R-valued label
+between two auxiliary sites. For each term we may choose those sites to suit its cut while
+delivering each edge-end index to its assigned terminal. That terminal stays fixed across all
+summands. Moving one supply site to shorten the total length of its output wires yields a
+saving governed by the number of crossing edges. If R is small and sufficiently many edges
+cross, the term costs less than the graph tensor. A single Euclidean price bounds the sum,
+including when the low-rank cut differs from term to term (Section 3).
+Square grid
+Complete binary tree
+Path
+Figure 1. Three cuts between filled and open vertices. Four edges cross the middle of this grid. On
+the binary tree a balanced split can cross just one edge, so the ABP argument prescribes the size of
+the smaller set more carefully. On the path, a proper nonempty prefix of any size cuts just one edge.
+The formula argument combines splits at several scales.
+Figure 1 illustrates why the proofs proceed from grids to trees to paths. Each model
+controls a different set of cuts.
+• Grids. In a small circuit, decomposing at gates of intermediate degree gives one low-rank
+cut per summand. Both sides contain at least a third of the vertices. Every such cut of
+an r × r grid crosses Ω(r) edges (Section 4).
+• Binary trees. A tree can have a balanced cut consisting of a single edge. An ABP gives
+more information. In each contributing term of the ABP path expansion, the variables
+appear in some order. We can stop after any prescribed number k of groups. There is a
+k for which every k-vertex subset of the complete binary tree has many boundary edges
+(Section 5).
+• Paths. For every nontrivial cardinality a path has a prefix of that size with just one
+boundary edge. A formula, however, splits the variable groups recursively. We choose
+the auxiliary sites to charge its nested splits at several scales at once. The mean-width
+formula bounds the cost of each label shared by the leaves below a split (Section 6).
+The quantitative estimates first apply to small graphs with many states per edge. In this
+regime the saving in each term exceeds the cost of summing over terms. Projection transfers
+
+Paths, trees and grids
+4
+the bounds to the larger witnesses in Theorem 1.1. The same transfer, now through graph
+minors, gives the classification in Section 7.
+Relation to earlier work
+Valiant introduced VPF and VNPF to study efficient arithmetic computation under polynomial
+projections [5, 33]. The determinant is complete for VBPF under such projections [17, 18, 32].
+Its formula complexity therefore measures the cost of simulating branching programs by
+formulas. The depth reduction of Valiant, Skyum, Berkowitz and Rackoff [34] gives every
+family in VPF formulas of quasipolynomial size. A classical lower bound of Kalorkoti [14] gives
+Ω(n3) for the order-n determinant over any field, counting variable and constant occurrences
+even in formulas with division.
+Many earlier separations use restrictions on the computation. Nisan’s coefficient matrices
+give exponential branching-program lower bounds for explicit noncommutative polynomi-
+als [21]. Raz proved superpolynomial multilinear formula bounds for the determinant and
+permanent, separated multilinear formulas from circuits, and related formula size to tensor
+rank [25–27]. Dvir, Malod, Perifel and Yehudayoff separated multilinear formulas from
+multilinear branching programs [10]. For iterated matrix multiplication itself, lower bounds
+are known for monotone formulas [29], set-multilinear formulas [31], and constant-depth
+circuits [2, 12, 16]. The formulas and circuits of Theorem 1.1 may use arbitrary field constants
+and have unbounded depth and nonmultilinear intermediate gates.
+Graph structure also governs several related models. Hrubeš and Yehudayoff used the
+edge boundary of vertex sets of a prescribed size in a binary tree to separate monotone
+branching programs from monotone circuits [13]. For graph homomorphism polynomials,
+Komarath, Pandey and Rahul characterized monotone formula, branching-program and
+circuit complexity by the treedepth, pathwidth and treewidth of the pattern graph [15].
+Homomorphism polynomials also yield complete families for VPF [9] and separations between
+symmetric models of arithmetic computation [8, 11]. The classification in Theorem 7.1
+concerns the state sum with an independent table of variables at each vertex.
+For general circuits, an earlier bound for the order-n permanent over C was Ω(n2 log log n)
+with binary gates and individual variable or scalar inputs [22, Chapter 5]. A companion
+paper [24] gives stronger circuit bounds for the Hamiltonian cycle polynomial and, outside
+characteristic two, the permanent. For the geometric study of determinantal representations
+and their closures, see [20].
+2
+Arithmetic models and projections
+All polynomials are formal and commutative. A circuit over F uses binary addition, subtrac-
+tion, and multiplication gates. Its size s counts the operation gates. A formula is a circuit
+with a tree of gate occurrences. We allow an arbitrary affine form in the input variables at
+each leaf, free of charge. An ABP sums products of affine edge labels along source–sink paths
+in a directed acyclic graph. Its size counts both vertices and edges. These input conventions
+preserve the polynomial-size classes for families of polynomially bounded arity. We impose no
+bound on the degree of intermediate computations. Throughout, logarithms have base two.
+Series and parallel composition turn a formula into a branching program of linear size. A
+circuit can evaluate a branching program in topological order, summing at each vertex the
+
+Paths, trees and grids
+5
+value at each predecessor times the connecting edge label. Finally, a family in VNPF has the
+form
+fn(X) =
+X
+b∈{0,1}p(n)
+gn(b, X)
+for a polynomially bounded p(n) and (gn) ∈VPF . Taking p(n) = 0 gives the last inclusion in
+Theorem 1.1.
+Degree-component border size.
+Fix a homogeneous target of degree D and put K = F.
+The target has degree-component border size at most s if its coefficient vector lies in the Zariski
+closure, over K, of the degree-D components of outputs of size-s or smaller computations in
+the specified model. Approximating outputs can have terms in other degrees. The following
+lemma accounts for those terms when a substitution uses constants and lowers the degree.
+Lemma 2.1 (Projection). Let f be homogeneous of degree D and suppose that substituting
+affine forms for its variables gives a homogeneous polynomial g. If f has degree-component
+border size at most s, then in the same model g has degree-component border size at most
+O((s + 1)(D + 1)2) for circuits and O((s + 1)2) for formulas or ABPs.
+Proof. First extract the degree-D component of each approximating output.
+A circuit
+computes all components through degree D at each gate, using convolution at multiplication
+gates. This uses O((s + 1)(D + 1)2) gates. A size-s formula or ABP has output degree at
+most s + 1. Over the infinite field K, interpolation in t at s + 2 distinct values isolates degree
+D in the scaled output fout(tX). If D > s + 1 the component is zero. Combining the scaled
+copies otherwise costs O((s + 1)2).
+Substitute the prescribed affine forms in the extracted component and read its component
+of degree deg g. For the target this returns g. From the degree-D coefficient space to the
+degree-deg g coefficient space, the resulting map is linear. It therefore takes the original
+target into the closure of the transformed outputs, with the stated size bound.
+Subgraphs and smaller alphabets.
+The polynomial ZG,q is homogeneous of degree
+|V (G)| and set-multilinear in the vertex tables. For a subgraph H ⊆G and 2 ≤q′ ≤q, a
+substitution of variables, zero, and one sends ZG,q to ZH,q′. Pin each unused edge to state one
+and allow only the first q′ states on the retained edges. A table entry inconsistent with these
+choices is set to zero. A consistent entry becomes the corresponding variable at a retained
+vertex and becomes one at a deleted vertex. Each labeling of H has exactly one surviving
+extension to G. This gives the projections used in the three witness proofs. Lemma 7.2
+extends the construction to graph minors.
+3
+A common price for different cuts
+Write d = |V (G)|, e = |E(G)| and w = log q. The variables in the table at a vertex v form a
+slot. For a polynomial f in these variables, let A(f) be the array of coefficients of monomials
+containing exactly one variable from each slot. An index at v specifies a table entry and hence
+a tuple of deg(v) edge labels. We write this tuple as deg(v) separate indices of dimension q,
+in the table basis. An isolated vertex contributes a one-dimensional factor.
+For the graph polynomial ZG,q, a coefficient is one precisely when the two endpoint labels
+agree on every edge. Thus A(ZG,q) is a tensor product, with one equality wire Pq
+i=1 ei ⊗ei
+
+Paths, trees and grids
+6
+per edge. Across a fixed bipartition C | V (G) \ C of the slots its matrix rank is q|∂C|, where
+∂C is the set of edges crossing the cut. Each crossing wire is an identity matrix of rank q,
+and each internal wire is a nonzero vector on one side. In the circuit and branching-program
+decompositions below, different summands can have low rank across different cuts. We will
+use a single tensor invariant that detects a saving on each summand and controls the price of
+their sum.
+Euclidean tensor prices
+We use the following consequences of the Euclidean price theorem [23, Theorem 1.1, Section 2
+and Lemma 2.1]. We work over the algebraic closure K = F so that the same comparison
+applies to border computations.
+Theorem 3.1 (Euclidean pricing). Fix a Euclidean space of any finite dimension. Assign
+every index of a finite tensor over K to a site in this space, grouping all indices at one site
+into a single factor. There is one compatible system of prices H(T) for all such placements.
+Adjoining an unused site leaves the price unchanged. The price is real for T̸ = 0, and
+H(0) = −∞.
+1. Tensor products add prices. Applying one linear map to the entire factor at each site
+cannot increase the price.
+2. Sharing a common q-valued label among a finite nonempty set S of sites costs δ(S) log q,
+where
+δ(S) =
+√
+2π E max
+x∈S ⟨g, x⟩
+for a standard Gaussian vector g. This is the Gaussian mean width of the convex hull,
+normalized to give a segment its length. In particular, δ({x, y}) is the distance between x
+and y.
+3. For tensors in the same format placed at the same sites S, their ordinary sum satisfies
+H(T1 + · · · + TL) ≤max
+1≤i≤L H(Ti) + δ(S) log L.
+(3.1)
+4. In each fixed format and placement, the price sublevels {T : H(T) ≤a} are Zariski closed.
+An arbitrary array on indices at a single site can be supplied by a local linear map from a
+scalar. To deliver an index of dimension q from that site to a site at distance D, contract it
+with one end of an equality wire and use the other end as the output index. The wire costs
+Dw. We can choose the auxiliary sites for this construction separately for each summand.
+Only the common output sites enter the sum penalty in Equation (3.1).
+For any finite nonempty set S in the unit ball we have
+δ(S) = O
+ q
+log(2|S|)
+.
+(3.2)
+Indeed each ⟨g, x⟩has variance at most one. A union bound gives Pr(maxx∈S⟨g, x⟩> t) ≤
+|S| exp(−t2/2) for t ≥0, and integration of the tail gives the stated estimate.
+
+Paths, trees and grids
+7
+Fixed terminals and movable supply sites
+Give each edge its own coordinate axis in Re. Place its two endpoint indices at the opposite
+unit vectors on that axis, choosing the signs arbitrarily. Call these 2e sites the terminals.
+The target price at the terminals is
+H(A(ZG,q)) = 2ew,
+since each of its e wires has length two. We could supply any tensor of this format by putting
+its whole array at the origin and sending each of its 2e indices one unit to its terminal. The
+graph tensor attains this upper bound. To prove a lower bound, we will exploit a summand’s
+cut to supply it for strictly less.
+Let av be the sum of the terminal vectors of slot v. For C ⊆V (G) set aC = P
+v∈C av.
+The two endpoints of each edge internal to C cancel, and the edges leaving C contribute one
+unit vector each on mutually orthogonal axes. Consequently
+∥aC∥2 = |∂C|.
+(3.3)
+If the slots in C are supplied at z instead of the origin, the distance to a unit terminal u
+changes by at most −⟨z, u⟩+ ∥z∥2/2, since
+p
+1 −2⟨z, u⟩+ ∥z∥2 ≤1 −⟨z, u⟩+ ∥z∥2/2. The
+change in the total distance to the terminals belonging to C is therefore at most
+−⟨z, aC⟩+ 1
+2∥z∥2 X
+v∈C
+deg(v).
+(3.4)
+Moving a short distance in the direction of aC saves wire length at first-order rate
+p
+|∂C|.
+The following estimate compares that saving with the cost of sharing a rank label across the
+cut, as illustrated in Figure 2.
+i
+j
+A
+B
+D
+Cut C = {B}
+i
+j
+A
+Bi
+Bj
+D
+Graph tensor
+R
+0
+z
+A
+Bi
+Bj
+D
+Low-rank summand
+Figure 2. On the path A–B–D, the indices i and j of slot B occupy separate terminals Bi and Bj.
+Each edge of the graph gives a length-two equality wire between opposite terminals, for a total price
+of 4w. For a summand of rank at most R across {B} | {A, D}, the squares mark the two supply sites.
+Moving the site z toward both terminals of B shortens their q-dimensional wires. The wire from 0 to
+z has dimension R and costs ∥z∥log R.
+Lemma 3.2 (One cut per summand). Let G have d vertices and e edges, with 2 ≤d ≤w1/3,
+1 ≤e ≤2d and w = log q. Fix 1 ≤b ≤e. Suppose A(ZG,q) lies in the Zariski closure of sums
+of at most 2d tensors with the following property. For each summand there is a bipartition
+of slots C | V (G) \ C with |∂C| ≥b across which that summand has matrix rank at most R.
+Then for all sufficiently large w,
+log R ≥1
+2w
+√
+b.
+
+Paths, trees and grids
+8
+Proof. Suppose log R < w
+√
+b/2, and fix one summand T with its cut C. A rank factorization
+across C writes T = PR
+i=1 Ui ⊗Vi, with Ui on the slots in C and Vi on the remaining slots.
+Put the two supply sites at z = λaC/∥aC∥and 0. A single R-dimensional equality wire
+between them supplies the common index i. The local maps ei 7→Ui and ei 7→Vi produce
+the two sets of indices, which are then sent to their fixed terminals. The rank wire costs
+λ log R. By Equations (3.3) and (3.4), the wires to the terminals save at least λw
+√
+b −ewλ2
+against the original budget of 2ew. Taking λ =
+√
+b/(4e) gives
+H(T) ≤2ew −λ(w
+√
+b −log R) + ewλ2 ≤2ew −wb
+16e.
+All the summands now have prices at the same 2e terminals. Adding at most 2d of them
+costs at most O(d
+p
+log(2d)) above their largest price by Equations (3.1) and (3.2). This is at
+most wb/(32e) for all sufficiently large w, uniformly in the given ranges, since e ≤2d, b ≥1
+and d ≤w1/3. Thus the sums and their Zariski closure lie in the sublevel H ≤2ew−wb/(32e).
+The graph tensor has price 2ew, a contradiction.
+4
+Square grids and general circuits
+Let Gn be the n-by-n square grid. Summation over edge labels places the family (ZGn,n)n
+in VNPF . For the circuit lower bound, we use the fact that every partition placing at least
+a third of the vertices on each side cuts many edges. A small circuit would express the
+coefficient tensor as a sum in which each term has low rank across some such partition. The
+partition may vary with the term, as permitted in Lemma 3.2.
+Theorem 4.1 (Grid circuit lower bound). Let G be the r-by-r square grid, where r ≥2 and
+r2 ≤(log q)1/3. Over every field, the state sum ZG,q has degree-component border circuit size
+at least qΩ(√r) for all sufficiently large q.
+To obtain the partitions, we decompose the degree-d component of the circuit output
+into products of homogeneous factors of balanced degrees. This is a gate decomposition of
+the kind used by Valiant, Skyum, Berkowitz and Rackoff [34]. Extracting the coefficients
+with one variable per slot turns each product into outer products across balanced sets of grid
+vertices.
+Lemma 4.2 (Balanced slot sets). Suppose the variables are grouped into a set V of d ≥2
+slots, and a commutative arithmetic circuit of size s computes f. Its slot tensor has a
+decomposition
+A(f) =
+X
+U⊆V
+d/3<|U|≤2d/3
+TU,
+rankU|V \U(TU) ≤C(s + 1)(d + 1)2
+with an absolute constant C. In particular there are at most 2d terms. For a homogeneous
+target of degree d and degree-component border circuit size at most s, the slot tensor belongs
+to the Zariski closure of the set of such sums.
+Proof. Write [f]d for the degree-d component of f. At every gate, compute all homogeneous
+components through degree d, using convolution at products. This gives a homogeneous
+
+Paths, trees and grids
+9
+circuit for [f]d with at most C(s + 1)(d + 1)2 gates and inputs. The count includes splitting
+each of the O(s + 1) affine inputs used by the original circuit into its constant and linear
+parts.
+We maintain an expression for [f]d as a sum of products QvPv, where Pv is the polynomial
+at gate v and Qv is its multiplier. Initially the only term is the output, with multiplier
+one. Process gates in reverse topological order, adding all multipliers at each gate before
+processing it. Retain a term when deg Pv ≤2d/3. At a sum or difference of higher degree,
+distribute Qv to both inputs with the appropriate signs. At a product Pv = PuPt, choose
+an input of larger degree, say u, and pass the multiplier QvPt to u. In a tie choose the first
+input position. This identity works also for a square in characteristic two. Throughout, take
+gate degrees from the homogeneous construction and omit zero terms.
+Each step preserves the polynomial represented by the sum. A sum gate preserves degree
+along each input, and the larger input of a product of degree greater than 2d/3 has degree
+greater than d/3. Consequently the retained terms give an identity
+[f]d =
+X
+v
+QvPv,
+d/3 < deg Pv ≤2d/3,
+deg Qv = d −deg Pv.
+The number of terms is at most the number of gates and inputs in the homogeneous circuit,
+since each retained gate has a single accumulated multiplier.
+For U ⊆V let AU(P) denote the array of coefficients of monomials in P containing one
+variable from each slot of U and no other variables. In any contribution to a slot coefficient
+of QvPv, the variables contributed by Pv occupy some set U of size deg Pv. The variables
+contributed by Qv occupy its complement. Collecting contributions for each U gives
+TU =
+X
+v: deg Pv=|U|
+AU(Pv) ⊗AV \U(Qv),
+where the tensor factors are placed in the original slot order. Each summand has rank at
+most one across this cut, which gives the asserted rank bound. Finally, A(f) = A([f]d), and
+the coefficient map on the space of homogeneous degree-d polynomials is linear. It therefore
+takes the closure defining border size into the closure of the sums above.
+Proof of Theorem 4.1. Put d = r2. Color the vertices according to the two sides of a cut in
+Lemma 4.2. Each color occupies at least r2/3 vertices. If at least r/3 rows contain both
+colors, each of these rows supplies a horizontal crossing edge. Otherwise the mixed rows
+contain fewer than r2/3 vertices altogether. Each color must then occupy an entire row, so
+every column supplies a vertical crossing edge. In both cases the boundary has size at least
+⌈r/3⌉.
+Let s be the degree-component border circuit size of ZG,q. The grid has e = 2r(r−1) ≤2d
+edges. Lemma 3.2 applied to the closure in Lemma 4.2, with b = ⌈r/3⌉, yields
+log
+ C(s + 1)(d + 1)2 ≥
+1
+2
+q
+⌈r/3⌉log q.
+Since d ≤(log q)1/3, the contribution of C(d + 1)2 on the left is O(log log q). This proves the
+bound uniformly in r.
+For the family in Theorem 1.1, take q = n and restrict the n-by-n grid to an r-by-r
+subgrid with r = ⌊(log n)1/6⌋. Pinning the unused edges and vertices as in Section 2 gives
+
+Paths, trees and grids
+10
+the subgrid polynomial by projection. If the full grid has border circuit size s, its degree n2
+and Lemma 2.1 give a border circuit of size O((s + 1)(n2 + 1)2) for the subgrid. Theorem 4.1
+requires this size to be at least nΩ((log n)1/12). The polynomial overhead of projection is
+absorbed in the exponent.
+It remains to realize the full family as a Boolean sum over any field F. Encode each
+edge state by a block of ⌈log n⌉Boolean variables. At a vertex, multiply each table entry by
+the indicator that its incident blocks encode the corresponding edge labels, and sum over
+the entries. Each indicator is a product of bits and their complements. The product of the
+vertex polynomials selects exactly the monomial for a legal edge labeling and vanishes on
+every unused encoding. This product has polynomial degree and circuit size since there
+are n2 vertices, each of degree at most four and with at most n4 table entries. Summing it
+over the Boolean blocks yields ZGn,n, proving membership in VNPF . In the complex setting,
+Christandl et al. proved VNP-hardness for square-lattice contractions already with two states
+per edge [7, Theorem 26].
+5
+Binary trees and algebraic branching programs
+Let Bq,h = ZTh,q be the state sum on the complete binary tree Th with h levels and d = 2h −1
+vertices. A circuit computes Bq,h from the leaves up. At each nonroot vertex it stores the
+subtree sum for each of the q possible states of the parent edge. For a fixed parent state it
+sums, over the child-edge states, the product of the local table entry and the corresponding
+child sums. The circuit reuses each child sum for many entries of the parent’s table. The
+root returns the full state sum, and the circuit has size O(dq3). In particular (Bn,⌊log(2n)⌋)n
+belongs to VPF .
+Theorem 5.1 (Branching-program lower bound for binary trees). Over every field, for all
+sufficiently large q and h such that 2h −1 ≤(log q)1/3, the degree-component border ABP size
+of Bq,h is at least qΩ(
+√
+h).
+The subtree below one child of the root has (d −1)/2 vertices and just one boundary
+edge. Thus even a nearly equal division of the slots can have a small cut. A branching
+program gives us freedom to prescribe the cardinality of the cut. Hrubeš and Yehudayoff
+used this freedom to separate monotone branching programs from monotone circuits on a
+tree polynomial [13, Proposition 13]. For the state sum Bq,h we will choose k so that every
+k-vertex set has a large boundary. The spectral bound will control all resulting cuts at the
+same terminal sites.
+Lemma 5.2 (Prefixes of prescribed size). Fix 1 ≤k < d. If an ABP of size at most s
+computes f on d variable slots V , then its slot tensor has a decomposition
+A(f) =
+X
+U⊂V
+|U|=k
+TU,
+rankU|V \U TU ≤s.
+Here the rank is that of the matrix obtained by grouping slots on the two sides.
+Proof. Expand the polynomial of the ABP into source–sink paths and choose one term from
+the affine label on each path edge. A term that contributes to A(f) selects exactly one
+
+Paths, trees and grids
+11
+variable from each slot. Reading the selected variables in path order gives a permutation of
+V , which may depend on both the path and the selected terms.
+Cut the path immediately after the edge on which its kth variable was selected. Write U
+for the first k slots and v for the ABP vertex reached by that edge. For fixed U, v, form a
+coefficient array PU,v from the source–v paths that select one variable from each slot in U,
+select only constants elsewhere, and select a variable on their last edge. Form QV \U,v from
+the v–sink paths that select one variable from each complementary slot and select constants
+on all other edges. Each array entry sums the corresponding products of coefficients from
+the edge labels.
+Every such prefix can be followed by every such suffix, since the program is acyclic. Their
+contribution for fixed U, v is therefore the outer product PU,v ⊗QV \U,v. The variable on
+the final prefix edge identifies the cut uniquely, even when several constant terms follow it.
+Summing over the at most s choices of v gives TU and the rank bound.
+Proof of Theorem 5.1. We use the edge-isoperimetric bound of Bharadwaj and Chandran
+[1, Theorem 1 and Corollary 1]. We give the counting argument to see how the choice of k
+depends only on h. For U ⊂V (Th), write b for the indicator of the root in U. Along an edge
+from a parent to a child, the membership indicator changes by +1, −1, or 0. For 1 ≤j < h,
+let cj be the sum of these changes over the edges whose child subtree has j levels. Along the
+path from the root to each vertex the changes telescope. On summing over all vertices, a
+change at the top of a j-level subtree contributes once for each of its 2j −1 vertices. Hence
+|U| = b(2h −1) +
+h−1
+X
+j=1
+cj(2j −1),
+h−1
+X
+j=1
+|cj| ≤|∂U|.
+(5.1)
+A set with at most u boundary edges therefore has a size given by one of two root terms
+plus a multiset of at most u signed numbers from the 2(h −1) choices ±(2j −1). There are
+at most 2
+ 2(h−1)+u
+u
+ such sizes. For u = ⌊γh⌋with a sufficiently small absolute γ > 0, this is
+less than 2h −2 for all large h, by
+ m
+u
+ ≤(em/u)u. Thus some k ∈{1, . . . , d −1} requires at
+least u + 1 boundary edges for every vertex set of that size.
+Suppose Bq,h has degree-component border ABP size at most s. Extracting A(f) is linear
+on the space of degree-d components. By Lemma 5.2, A(Bq,h) lies in the closure of sums of
+at most
+ d
+k
+ ≤2d tensors of rank at most s across their respective k-slot cuts. Every one of
+those cuts has at least u + 1 crossing edges. Lemma 3.2 now gives log s ≥1
+2(log q)√u + 1,
+which proves the theorem.
+For the family in Theorem 1.1, take q = n and h0 = ⌊(log log n)/3⌋. The taller tree with
+⌊log(2n)⌋levels contains Th0 as a subtree, so its state sum projects to Bn,h0. By Lemma 2.1,
+a border ABP of size s for the taller tree would give one of size O((s + 1)2) for the shorter
+tree. Theorem 5.1 therefore gives s ≥nΩ(√log log n) for the taller tree as well.
+The same lower bound holds for the order of a matrix of affine forms representing this
+family by its determinant, even in the degree-component border sense. The determinant of
+an order-m matrix has an ABP of size polynomial in m over every field [17, 18]. Substituting
+affine forms in that ABP preserves its size, so the branching-program bound applies.
+
+Paths, trees and grids
+12
+6
+Paths and formula depth
+The state sum on a path is iterated matrix multiplication. With d ≥2 vertices and q states
+per edge, it is the (1, 1) entry of a product of d generic q × q matrices, using only the first
+row and last column at the endpoints. An ABP realizes this product with one source, d −1
+layers of q states, and one sink. In particular, taking d = q = n gives a family in VBPF . To
+obtain a formula, bisect the path and sum over the q possible labels on the middle edge.
+Each summand computes two shorter entries, so recursive bisection gives size qO(log d) for
+q ≥2. On short paths this exponent is optimal, even for degree-component border formulas.
+For the monotone and set-multilinear versions of iterated matrix multiplication, see Snir [29]
+and Tavenas, Limaye and Srinivasan [31].
+Theorem 6.1 (Short trees). Let G be any tree on d vertices and let w = log q.
+For
+2 ≤d ≤w1/3 and all sufficiently large q, the degree-component border formula size of ZG,q is
+at least qc log d over every field. Moreover, if ZG,q lies in the Zariski closure of the degree-d
+components of outputs of depth-h binary arithmetic circuits over the algebraic closure, then
+h ≥c′w log d. The constants c, c′ > 0 are absolute.
+A cut between two consecutive path vertices crosses just one edge. To recover a factor
+of log d in the lower bound we use cuts at several scales in a single placement. The cuts
+depend on how a formula splits the vertex groups among its products. That splitting defines
+a binary tree on the groups, whatever the shape of the original graph G. We first describe
+the information shared among descendants of a split, then choose sites where the price of
+this information is controlled by the formula depth.
+6.1
+The coefficient tensor of a formula
+Work with the d slots of Section 3, keeping each vertex table at a single site for now. For a
+set B of slots, write ∆B(2ℓ) for the diagonal tensor supplying one ℓ-bit label to every slot in
+B. When ℓ= 0 this is the tensor of all local units. In a rooted tree whose leaves are the
+slots, let Bs be the set of leaves below a node s.
+Lemma 6.2 (Coefficient extraction at the product gates). For a binary formula of depth h
+with output f, the tensor A(f) of coefficients using one variable from each slot is an ordinary
+sum of at most 4dd!(h + 1)d−1 tensors. Each summand is a local linear image, with one map
+at each slot, of
+O
+s internal
+∆Bs(2ℓs)
+for some ordered full binary tree on the slots and nonnegative integers ℓs satisfying
+X
+s: v∈Bs
+ℓs ≤h
+at every leaf v.
+Proof. For a subformula rooted at an occurrence u, extract the coefficient table on a nonempty
+set B of slots. Its entries are the coefficients of monomials containing one chosen variable
+from each slot of B and no other variables. For a singleton B this is the vector of linear
+coefficients of that slot. For |B| ≥2, expand down the formula to the first product occurrence
+p at which both children supply at least one variable. Such a p can be u itself. At each
+intervening product all variables come from just one child, so the unused child contributes
+
+Paths, trees and grids
+13
+its constant term. At a subtraction the right child contributes a minus sign. Denote the
+product of these path scalars by c(u, p).
+Consequently the table on B is the sum over p and over ordered partitions B = B1 ⊔B2
+with B1, B2 nonempty. Each term is c(u, p) times the tensor product of the extracted tables
+on B1 and B2 at the respective children of p, with slots returned to their original order. This
+is the coefficient rule at the gates. An affine leaf contributes zero to a table with |B| ≥2.
+Apply the rule recursively from the output. Group the resulting terms by the ordered
+binary tree τ of nontrivial splits, the bijection from its leaves to the d slots, and, at each
+split s, the distance ℓs from the root of its subformula to the chosen product occurrence.
+There are fewer than 4d possible shapes, d! labelings and at most (h + 1)d−1 lists of distances.
+Along any one leaf’s chain of calls, the traversed paths occupy disjoint portions of a path in
+the formula. Their lengths therefore sum to at most h.
+Fix such a group. At split s, take an independent ℓs-bit address, one bit for each downward
+choice of child on the way to p. Supply this address to all leaves in Bs. A leaf decodes its
+ancestor addresses in order. At each decoded product it knows from τ which child starts
+the next call. It can thus return the linear coefficient vector at its final call, or zero if an
+address fails to reach a product at a prescribed split. For each internal node designate one
+descendant leaf to multiply its vector by the scalar c(u, p) for that node. Each leaf’s rule on
+basis labels defines a linear map. Summing over the independent addresses in the product
+of diagonals now sums over exactly the consistent choices of products, each with its scalar
+appearing once. The resulting local image is the required group of terms.
+The price of a shared address depends on where its descendant leaves are placed. The next
+estimate chooses those sites separately for each tree τ. The terminal positions of Section 3
+stay fixed, so bounds obtained for different τ can eventually be added using Equation (3.1).
+6.2
+Placing the slots at several scales
+Recall that av is the sum of the unit terminal vectors at vertex v, and aC = P
+v∈C av.
+Connectivity of G gives ∥aC∥≥1 for every nonempty proper vertex set C, by Equation (3.3).
+A displacement parallel to aC at the vertices of C shortens the total distance to their terminals
+to first order. We choose one displacement per scale so that the shortenings add while each
+descendant set remains narrow.
+Lemma 6.3 (Placement of the leaves). For any ordered full binary tree τ on the d slots of a
+connected graph G with d ≥2, there are vectors zv in the terminal space with ∥zv∥≤1 such
+that
+X
+v
+⟨av, zv⟩≥c0 log d,
+δ({zv : v ∈Bs}) ≤C0
+|Bs|
+d
+for every node s.
+Here δ is the normalized Gaussian mean width of Theorem 3.1, and c0, C0 > 0 are absolute
+constants.
+Proof. Read the leaves in the order of τ. For each power of two k ≤d/2, the maximal
+subtrees having at most k leaves partition that order into consecutive blocks. Collect blocks
+from left to right, closing a cluster as soon as it has at least k leaves. Every cluster has fewer
+than 2k leaves, and only the last can have fewer than k. Thus each is a proper subset of the
+d slots and there are at least d/(2k) clusters. Figure 3 shows how the same split is seen at
+two scales.
+
+Paths, trees and grids
+14
+Write Ck(v) for the cluster of v. Displace every member of a cluster in the same unit
+direction aC/∥aC∥with weight k/d. The combined displacement is
+zv =
+X
+k
+k
+d
+aCk(v)
+∥aCk(v)∥.
+The weights sum to at most one. At a given scale, the inner products within a cluster sum
+to (k/d)∥aC∥. Thus
+X
+v
+⟨av, zv⟩=
+X
+k
+k
+d
+X
+C at scale k
+∥aC∥≥1
+2⌊log d⌋.
+For the width bound, fix a node s with b = |Bs|. At each scale k ≥b its entire subtree
+belongs to a single maximal block. Its displacement at that scale is a common translation,
+which leaves its width unchanged. At a scale k < b, the interval Bs meets at most 2 + b/k
+clusters. All except possibly the two end clusters lie wholly in the interval and have at least k
+leaves. There are therefore at most 2 + b/k unit displacement directions on Bs at this scale.
+The set of combined displacements on Bs is contained, up to translation, in the Minkowski
+sum of these sets of directions scaled by k/d. In the Gaussian formula, taking a maximum of
+a linear functional gives monotonicity under inclusion and additivity on Minkowski sums.
+Applying Equation (3.2) to each set of unit directions gives
+δ({zv : v ∈Bs}) ≤C
+X
+k<b
+k
+d
+q
+log(2 + b/k) ≤C0
+b
+d.
+At the jth dyadic scale below b, the summand is at most a constant times (b/d)2−j√j + 2,
+whose sum converges.
+6.3
+From depth to size
+Proof of Theorem 6.1. Let e = d −1 be the number of edges of G. Its split coefficient tensor
+has terminal price 2ew. Take a formula of depth h, and one summand in Lemma 6.2. For
+s
+1
+2
+3
+4
+5
+6
+7
+8
+k = 2
+k = 4
+Figure 3. An ordered tree of formula splits, with slots numbered in leaf order. The bars show
+the maximal subtrees of at most k leaves, and the boxes group consecutive bars into clusters. The
+highlighted subtree has Bs = {5, 6, 7, 8}. It meets two clusters when k = 2 and lies in one when k = 4,
+as the shaded boxes show. All four leaves therefore receive the same displacement at the larger scale.
+
+Paths, trees and grids
+15
+this summand choose the vectors zv of Lemma 6.3 and perform the map at slot v at the site
+λzv, with λ ≥0. Share each address among its descendants at those sites, then send the
+deg(v) output indices of each slot to their terminals by q-state wires. The resulting upper
+bound on the terminal price is
+2ew −wλ
+X
+v
+⟨av, zv⟩+ 1
+2wλ2 X
+v
+deg(v)∥zv∥2
++ λ
+X
+s
+ℓs δ({zv : v ∈Bs}).
+(6.1)
+The first line uses Equation (3.4) for the output wires. The second is the exact price of the
+independent address labels. Its coefficient of λ is at most C0h, since
+X
+s
+ℓs
+|Bs|
+d
+= 1
+d
+X
+v
+X
+s: v∈Bs
+ℓs ≤h.
+The first-order shortening in the first line is at least c0wλ log d, and the quadratic term is at
+most ewλ2. If h ≤c1w log d for sufficiently small c1, choosing λ = c2(log d)/d with c2 > 0
+sufficiently small bounds the price of each summand by
+2ew −c3
+w(log d)2
+d
+for an absolute c3 > 0.
+All summands now have the same 2e terminal sites. By Equations (3.1) and (3.2), adding
+the summands of Lemma 6.2 costs a premium of at most
+O
+ d
+q
+log(2d) log(d(h + 2))
+.
+The ratio of this premium to the saving is O(w−1/3 log w), uniformly for 2 ≤d ≤w1/3 and
+h ≤c1w log d. Thus the coefficient tensors of all such formulas lie in a fixed price sublevel
+strictly below 2ew for all sufficiently large w. The sublevel is Zariski closed, and extraction
+of one variable per slot is a linear map on degree-d components. The graph polynomial is
+therefore excluded even from the degree-component border of the depth-h formulas. Unfolding
+a binary circuit into a formula preserves its depth and its output, giving the claimed circuit
+depth bound as well.
+Finally, a formula of size m can be balanced to depth O(log(m + 2)) over every field [4].
+For the division-free construction, push subtraction signs to the affine leaves and select a
+subformula g containing between a third and two thirds of the leaves. The output equals
+ag + b, where a is the product of the siblings at the multiplication gates on the path from
+g to the root, and b is the original expression evaluated with g = 0. Each of a, b, g uses at
+most two thirds of the original leaves plus one. Recursion down to constant size gives the
+desired depth. Balancing preserves the polynomial before closure, so the depth bound yields
+the degree-component border formula size in the theorem.
+For a path, Theorem 6.1 and the bisection formula give matching exponents. The estimate
+extends to 2 ≤d ≤(log q)B for any fixed B > 1/3, with lower bound qΩB(log d) on every
+tree in this range. When d > (log q)1/3, project to a subtree on ⌊(log q)1/3⌋vertices. The
+logarithm of this subtree size is ΩB(log d), and the quadratic cost of the border formula
+projection in Lemma 2.1 only changes the implied constant in the exponent.
+
+Paths, trees and grids
+16
+Taking q = n and projecting the n-vertex path to its first ⌊(log n)1/3⌋vertices gives
+degree-component border formula size nΩ(log log n). Its layered ABP has polynomial size, so
+this proves the path separation in Theorem 1.1.
+The same lower bound transfers to the order-n determinant. Take q = ⌊√n⌋and d =
+⌊(log q)1/3⌋. Let A be the weighted adjacency matrix of the layered ABP in topological order.
+It is strictly upper triangular, so det(I−A) = 1. The source–sink entry of (I−A)−1 = P
+j≥0 Aj
+is the path polynomial. By the cofactor formula it is also a signed minor of I −A of order
+(d −1)q + 1 ≤n [18, 33]. Absorb the sign into one row and pad with an identity block to
+obtain an affine projection of the order-n determinant. Lemma 2.1 transfers the short-path
+lower bound and completes the proof of Theorem 1.1.
+7
+Classification of graph state sums
+The three separation witnesses also determine which graph families admit polynomial-size
+computations of their state sums. Recall that ZG,q assigns a separate variable to every choice
+of the q-valued labels on the edges incident to each vertex, as in Equation (1.1). We measure
+size in terms of the number d of vertices and the alphabet size q. A single vertex of degree t
+thus supplies qt distinct input variables. In a multigraph every parallel edge carries its own
+label and counts separately towards degrees and cuts.
+Write m(G) for the largest order of a connected component and ∆(G) for the maximum
+degree. The cutwidth cw(G) is the minimum, over vertex orders, of the largest number of
+edges crossing from a prefix to its complement. A tree decomposition consists of a tree of
+vertex sets, called bags. The bags containing a given vertex form a nonempty connected
+subtree, and the two ends of each edge belong to a common bag. The treewidth tw(G) is the
+minimum largest bag size minus one. Requiring the decomposition tree to be a path gives
+pathwidth, denoted by pw(G).
+Theorem 7.1 (Polynomial-size graph state sums). Fix a field and a class G of nonempty
+finite loopless multigraphs. In each model below, a single polynomial in d + q bounds the size
+of ZG,q for every G ∈G and every integer q ≥2 if and only if the indicated parameters are
+bounded on G.
+Arithmetic model
+Bounded graph parameters
+Formula
+m(G) and ∆(G)
+Algebraic branching program
+cw(G)
+Circuit
+tw(G) and ∆(G)
+For a sequence Gn with |V (Gn)| ≤nO(1), the same criteria, uniformly in n, characterize
+polynomial size for ZGn,n. In both formulations the upper bounds hold for exact computation,
+and the necessary conditions already hold for degree-component border size.
+7.1
+The degree obstruction
+Two vertices joined by t parallel edges give a dot product of two tables of length qt. This
+graph has component order two and treewidth one for every t. The coefficient matrix of the
+dot product is the qt-by-qt identity. The same obstruction occurs at any vertex v of degree t.
+Flatten the coefficient tensor across the slot at v and all remaining slots. Each of its qt rows
+
+Paths, trees and grids
+17
+has nonempty support, since every choice of incident labels extends to a full edge labeling.
+The supports are disjoint, since the table indices at the neighbors determine all these labels.
+The rank is therefore qt over every field.
+This rank bound still detects large tables when affine input forms are free. For a size-s
+computation, let U be the span of the linear parts of its affine inputs in the variables at v.
+There are O(s + 1) such inputs in each of the three models. In the part of the output linear
+in those variables, each product of input forms takes its v-linear term from exactly one factor.
+Extracting a coefficient in the other slots therefore gives a vector in U. The flattening has
+rank at most dim U = O(s + 1). Since this condition is defined by vanishing minors of the
+slot tensor, it holds also on the degree-component closure.
+Consequently a polynomial size bound requires bounded degree. For a graph class take
+q ≥max{2, d} arbitrarily large for each G. For a sequence take q = n. In both cases the
+bound q∆(G) = O(s + 1) forces a uniform bound on ∆(G). In the branching-program row,
+cutwidth already controls degree. In any order the edges incident to v cross either the cut
+immediately before v or the cut immediately after it, so ∆(G) ≤2 cw(G).
+7.2
+Exact computations from graph decompositions
+Formulas.
+The state sum factors over connected components. In a component on at most a
+vertices, enumerate its at most q∆(G)a/2 edge labelings. Each labeling contributes one product
+of local table entries. Summing these products within each component and multiplying the
+results gives a formula of size O((d + 1)q∆(G)a/2). An isolated vertex contributes its single
+variable.
+Branching programs.
+Take an order of cutwidth k, and place one layer after each prefix.
+A state records the labels of the at most k edges that cross the current cut. At the next
+vertex, the state gives the labels on its backward edges. Choose labels for its forward edges,
+read the resulting table entry as the transition weight, and retain just the labels that cross
+the next cut. Every full edge labeling determines one source–sink path of the required weight,
+and every such path comes from a labeling. There are at most dqk+∆(G) transitions.
+Circuits.
+A tree decomposition of width k yields a circuit of size O((d + 1)q∆(G)(k+1)).
+Contract adjacent bags whenever one contains the other, keeping the larger bag, and root the
+remaining tree. Each nonroot bag contains a vertex absent from its parent. By connectedness
+this is the highest occurrence of that vertex, so the decomposition has at most d + 1 bags.
+Assign each vertex table to a bag containing the vertex. Replace the vertex set of each
+bag by the list of all edges incident to that set. The new list has at most ∆(G)(k + 1) entries
+and includes every edge label needed by a table assigned there. For each edge, the bags
+containing it still form a connected subtree, since the subtrees of its endpoints intersect. This
+construction is related to the characterization of edge contraction complexity by line-graph
+treewidth due to Markov and Shi [19].
+Compute a table at each bag, starting at the leaves. For each assignment on its edge list,
+multiply the local vertex entries by the child tables evaluated on the edges common to the
+child and the bag. Sum these values over the labels absent from the parent. The resulting
+table is indexed by the labels shared with the parent. Connectedness ensures that every label
+used on both sides of this boundary occurs in the intersection, and that each other label is
+
+Paths, trees and grids
+18
+summed out exactly once. At the root the output is ZG,q. The total number of child factors
+and assigned vertex tables over all bags is O(d + 1), giving the stated gate count.
+7.3
+Transferring lower bounds through graph minors
+To use a graph minor H, we must convert a computation for its host G into one for ZH,q.
+Each vertex of H is represented by a connected set of host vertices. The construction routes
+the labels entering this set to a single vertex, where its table entry is read. The required host
+alphabet depends only on the degree of H.
+Lemma 7.2 (Projection to a minor). Let H be a loopless minor of a finite loopless multigraph
+G, and set b = max{1, ⌊∆(H)/2⌋}. If qb ≤n, then ZH,q is a projection of ZG,n using only
+variables, zero and one.
+Proof. Choose disjoint connected branch sets for the vertices of H. For each edge of H,
+choose a distinct host edge joining its two branch sets. Use the first q states on each chosen
+edge to carry its label. Within the branch set for a vertex v, choose a spanning tree and
+weight each tree vertex by the number of chosen edges meeting it. The total weight is
+degH(v). Root the tree at a weighted centroid, so every component below the root has at
+most half the total weight. To find such a root, move into any neighboring component of
+weight greater than half. Each move leaves less than half the weight behind, so this walk on
+a finite tree terminates.
+Fix an ordering of the chosen edges. On each tree edge from a child to its parent, encode
+in one host state the tuple of labels entering the child’s subtree, in the induced order. The
+tuple has at most ⌊degH(v)/2⌋entries, so qb ≤n makes all its values available. At a nonroot
+vertex, set a local entry to one precisely when the tuple sent to its parent agrees with the
+tuples from its children and the labels of the chosen edges meeting the vertex. At the root
+these same data specify the entire tuple at v. Use the corresponding variable of ZH,q there.
+This also covers an isolated vertex of H, whose tuple is empty.
+Pin all unused edges to a single state and give unused vertices weight one on legal inputs.
+Set inconsistent table entries and unused encodings to zero. Each labeling of H extends
+uniquely to a surviving host labeling, because every tuple on a tree edge is forced by the
+chosen external labels. The corresponding monomial is exactly the product of the variables
+read at the roots.
+Necessity in Theorem 7.1. First consider a sequence Gn of polynomially bounded order. The
+degree obstruction allows us to assume ∆(Gn) bounded. Each of the remaining unbounded
+parameters forces its own witnesses.
+• If component order is unbounded, arbitrarily long paths occur as subgraphs. In a graph
+of bounded degree, balls of any fixed radius have bounded order.
+• If cutwidth is unbounded, so is pathwidth. Indeed
+pw(G) ≤cw(G) ≤∆(G)(pw(G) + 1).
+For the first inequality, form each path bag from the next vertex in an order and the
+processed vertices with an edge to an unprocessed vertex. For the second, order the
+vertices by their first occurrence in a path decomposition. At each cut, every processed
+
+Paths, trees and grids
+19
+vertex with a future neighbor belongs to the bag in which the next vertex first occurs.
+The crossing edges are therefore incident to at most pw(G) + 1 processed vertices.
+The excluded-forest theorem gives complete binary trees of arbitrarily many levels as
+minors [3].
+• If treewidth is unbounded, square grids of arbitrarily large side length occur as minors
+by the excluded-grid theorem [6, 28].
+Treewidth and pathwidth depend only on the underlying simple graph. The tree and
+grid minors just obtained are thus also minors of the original multigraphs. For every fixed
+witness size, the corresponding minor occurs along a subsequence with n →∞. Lemma 7.2
+retains q = n for paths and binary trees and permits q = ⌊√n⌋for grids.
+Suppose the host border size were polynomial in n. Lemma 2.1, applied with host degree
+|V (Gn)|, would give an upper bound nC for all projected witnesses, with C independent
+of the witness size. But the short-witness lower bounds grow as qΩ(log d′) for formulas on a
+path of d′ vertices, qΩ(
+√
+h) for ABPs on a binary tree of h levels, and qΩ(√r) for circuits on
+an r-by-r grid (Theorems 6.1, 5.1 and 4.1). Choose the witness size large enough that its
+exponent in n exceeds C, even accounting for the square root in the grid alphabet. Then
+take n sufficiently large along the corresponding subsequence so that the hypotheses of the
+short-witness bound hold. This proves necessity for sequences.
+Finally, if a graph class has an unbounded parameter in its row, choose graphs on which
+that parameter tends to infinity. Give each graph a distinct index n at least its order and fill
+the other indices from one fixed graph in the class. A uniform polynomial bound in d + q
+would give a polynomial bound in n for this sequence at q = n, contrary to the preceding
+argument.
+References
+[1] B. V. Subramanya Bharadwaj and L. Sunil Chandran. Bounds on isoperimetric values of trees.
+Discrete Mathematics, 309:834–842, 2009.
+[2] C. S. Bhargav, S. Dutta, and N. Saxena. Improved lower bound, and proof barrier, for constant
+depth algebraic circuits. ACM Transactions on Computation Theory, 16:23:1–23:22, 2024.
+[3] Daniel Bienstock, Neil Robertson, Paul Seymour, and Robin Thomas. Quickly excluding a forest.
+Journal of Combinatorial Theory, Series B, 52(2):274–283, 1991.
+[4] Richard P. Brent. The parallel evaluation of general arithmetic expressions. Journal of the ACM,
+21(2):201–206, 1974.
+[5] Peter Bürgisser. Completeness and Reduction in Algebraic Complexity Theory, volume 7 of
+Algorithms and Computation in Mathematics. Springer, 2000.
+[6] Chandra Chekuri and Julia Chuzhoy. Polynomial bounds for the grid-minor theorem. Journal of
+the ACM, 63(5):40:1–40:65, 2016.
+[7] Matthias Christandl, Vladimir Lysikov, Vincent Steffan, Albert H. Werner, and Freek Witteveen.
+The resource theory of tensor networks. Quantum, 8:1560, 2024.
+[8] Anuj Dawar and Gregory Wilsenach. Symmetric arithmetic circuits. In 47th International
+Colloquium on Automata, Languages, and Programming (ICALP), 2020.
+
+Paths, trees and grids
+20
+[9] Arnaud Durand, Meena Mahajan, Guillaume Malod, N. de Rugy-Altherre, and Nitin Saurabh.
+Homomorphism polynomials complete for VP. Chicago Journal of Theoretical Computer Science,
+2016.
+[10] Zeev Dvir, Guillaume Malod, Sylvain Perifel, and Amir Yehudayoff. Separating multilinear
+branching programs and formulas. In Proceedings of the Forty-Fourth Annual ACM Symposium
+on Theory of Computing, pages 615–624. ACM, 2012.
+[11] Prateek Dwivedi, Benedikt Pago, and Tim Seppelt. Lower bounds in algebraic complexity via
+symmetry and homomorphism polynomials. In Proceedings of the 58th Annual ACM Symposium
+on Theory of Computing, pages 631–640. ACM, 2026. Full version arXiv:2601.09343.
+[12] Michael A. Forbes. Low-depth algebraic circuit lower bounds over any field. In 39th Computational
+Complexity Conference, volume 300 of Leibniz International Proceedings in Informatics, pages
+31:1–31:16. Schloss Dagstuhl, 2024.
+[13] Pavel Hrubeš and Amir Yehudayoff. On isoperimetric profiles and computational complexity. In
+43rd International Colloquium on Automata, Languages, and Programming, volume 55 of Leibniz
+International Proceedings in Informatics, pages 89:1–89:12. Schloss Dagstuhl, 2016.
+[14] K. A. Kalorkoti. A lower bound for the formula size of rational functions. SIAM Journal on
+Computing, 14(3):678–687, 1985.
+[15] Balagopal Komarath, Anurag Pandey, and Chengot Sankaramenon Rahul. Monotone arithmetic
+complexity of graph homomorphism polynomials. In 49th International Colloquium on Automata,
+Languages, and Programming, volume 229 of Leibniz International Proceedings in Informatics,
+pages 83:1–83:20. Schloss Dagstuhl–Leibniz-Zentrum für Informatik, 2022.
+[16] Nutan Limaye, Srikanth Srinivasan, and Sébastien Tavenas. Superpolynomial lower bounds
+against low-depth algebraic circuits. Journal of the ACM, 72:26:1–26:35, 2025.
+[17] Meena Mahajan and V. Vinay. Determinant: Combinatorics, algorithms, and complexity. Chicago
+Journal of Theoretical Computer Science, 1997(5), 1997.
+[18] Guillaume Malod and Natacha Portier. Characterizing Valiant’s algebraic complexity classes.
+Journal of Complexity, 24(1):16–38, 2008.
+[19] Igor L. Markov and Yaoyun Shi. Simulating quantum computation by contracting tensor networks.
+SIAM Journal on Computing, 38(3):963–981, 2008.
+[20] Ketan Mulmuley and Milind Sohoni. Geometric complexity theory I: An approach to the P vs.
+NP and related problems. SIAM Journal on Computing, 31:496–526, 2001.
+[21] Noam Nisan. Lower bounds for non-commutative computation. In Proceedings of the 23rd Annual
+ACM Symposium on Theory of Computing, pages 410–418. ACM, 1991.
+[22] OpenAI. Ten advances in mathematics and theoretical computer science. Research manuscript,
+August 1, revised August 6, 2026. Chapter 5, Circuit and formula lower bounds for the permanent.
+https://cdn.openai.com/pdf/ten-proofs-oai.pdf.
+[23] OpenAI.
+Euclidean geometry in the asymptotic spectrum of tensors.
+OpenAI Math Re-
+lease preprint OAI:Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026,
+2026.
+[24] OpenAI. Circuit lower bounds for Hamiltonian cycle and the permanent. OpenAI Math Release
+preprint OAI:Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026,
+2026.
+
+Paths, trees and grids
+21
+[25] Ran Raz. Separation of multilinear circuit and formula size. Theory of Computing, 2:121–135,
+2006.
+[26] Ran Raz. Multi-linear formulas for permanent and determinant are of super-polynomial size.
+Journal of the ACM, 56(2):8:1–8:17, 2009.
+[27] Ran Raz. Tensor-rank and lower bounds for arithmetic formulas. Journal of the ACM, 60(6),
+2013.
+[28] Neil Robertson and Paul D. Seymour. Graph minors. V. Excluding a planar graph. Journal of
+Combinatorial Theory, Series B, 41(1):92–114, 1986.
+[29] Marc Snir.
+On the size complexity of monotone formulas.
+In Automata, Languages and
+Programming, volume 85 of Lecture Notes in Computer Science, pages 621–631. Springer, 1980.
+[30] Volker Strassen. The asymptotic spectrum of tensors. Journal für die reine und angewandte
+Mathematik, 384:102–152, 1988.
+[31] Sébastien Tavenas, Nutan Limaye, and Srikanth Srinivasan. Set-multilinear and non-commutative
+formula lower bounds for iterated matrix multiplication. In Proceedings of the 54th Annual ACM
+SIGACT Symposium on Theory of Computing, pages 416–425. ACM, 2022.
+[32] Seinosuke Toda.
+Classes of arithmetic circuits capturing the complexity of computing the
+determinant. IEICE Transactions on Information and Systems, E75-D(1):116–124, 1992.
+[33] Leslie G. Valiant. Completeness classes in algebra. In Proceedings of the Eleventh Annual ACM
+Symposium on Theory of Computing, pages 249–261. ACM, 1979.
+[34] Leslie G. Valiant, Sven Skyum, Stuart Berkowitz, and Charles Rackoff. Fast parallel computation
+of polynomials using few processors. SIAM Journal on Computing, 12(4):641–644, 1983.
