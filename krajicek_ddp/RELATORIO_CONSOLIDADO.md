@@ -581,3 +581,24 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** Q-compactness, extração do Cor. 2.2, (D-loc), N.2/N.3, R-α, R-β, H-χ — todos (C), inalterados. O flip (Caso 2 da tricotomia) segue condicional ao fecho por substituição de pps fortes ([Kra25, Thm. 2.4.4], citado em [K19] §1, conteúdo não verificado diretamente).
 
 **Próximos passos:** (1) Q-compactness — decidir num caso concreto (H1 §4: modelos contáveis não-padrões de `PV`, ultrapoderes?); (2) (D-loc) para os nomes de um `T_f` dado, uma vez exibido (ou assumido) `T_f`; (3) registrar a restrição de escopo do "Sentido" em H1 §1.1 (refutado nas duas direções no não-padrão e, agora, também no padrão sob a alternativa-total).
+
+## 15. Adendo — Q-compactness reenquadrada: Q-equiv, correção de D-3, lacuna em H1 Thm 2.1 (10/12/2026)
+
+**O que foi registrado (10/12/2026):** a Q-compactness foi trabalhada (H1 §§1.3, 2.1–2.2, 3.3 e 4 lidos na íntegra) e o resultado está num arquivo novo — `krajicek_ddp/c-coord-q-compactness.md` (enunciado precisado, equivalência com o no-G, casos concretos, veredito) — registrado no `INDICE.md` v6.67.
+
+**Vereditos:**
+
+- **Q-compactness permanece ABERTA (C), mas reenquadrada (P):** o que o documento decide é o seu estatuto, não a sua resposta.
+- **Teorema Q-equiv (P):** Q-compactness (padrão-finita, Q-std) vale em `M_0` se e somente se vale o Thm 1.1 (no-G) em `M_0`. Prova por filtro + teorema do ideal primo booleano: filtro próprio gerado por 𝒯 estender-se-ia a um ultrafiltro realizando 𝒯 (contradizendo o no-G); filtro impróprio dá um meet padrão-finito 0, i.e., um `T_f` refutante. Decidir uma é decidir a outra — a lacuna do passo (2) é também a lacuna de Q-compactness.
+- **Correção de D-3 (P):** (C-coord) ⟹ Q-compactness (via D-1 + Q-equiv). A afirmação de `c-coord-dicotomia-rota-d.md` §3 (D-3) de que Q-compactness "não segue de (C-coord)" está **errada**; só a extração permanece independente. Sob rota D, o que falta para (C1′) é a autologia + extração, não Q-compactness. O registro de D-3 no §14 deve ser lido com esta correção.
+- **Ultrapoderes de N excluídos (P):** nenhum ultrapoder `N^U/U` (`U` não-principal) satisfaz `T_S` — pelo lema da colagem (disjunção disjunta finita de fórmulas falsificáveis não é tautologia) + Łoś. O caso concreto "ultrapoderes" de H1 §4 fecha negativamente; modelos contáveis de `T_S` existem por Löwenheim–Skolem, mas não são ultrapoderes.
+- **Teorema W-não-vazio (P):** para todo nome padrão `N` (com `2^ℓ < m`), `W_N ≠ ∅` — prova por interseção de subcubos ((S2) + (S4) + colagem padrão-finita). Nenhuma refutação barata via nome padrão: para `N` padrão, `[τ_N] = 1` e `[δ_N] = 1`, logo `[δ_N → τ_N] = 1`. Uma `T_f` refutante — se existir — precisa de um nome **não-padrão** com `W = ∅`.
+- **Lacuna no Thm 2.1 de H1 (P):** a prova de H1 §2.2 forma "a extensão de `x` pela união dos `y_j`" supondo compatibilidade que a definição de "coberto" (§2.1) não fornece — é a obstrução de B-std (Φ-satisfatibilidade). Versão corrigida com a hipótese exata (J) (implicada por `W ≠ ∅`, não por cobertura): se `T_f` padrão-finito tem refutação EF interna e vale (J), então `EF ⊢ φ` em `M_0`. Corolário: toda `T_f` refutante viola (J) e contém algum `N_j` com `W_{N_j} = ∅` (não-padrão, pelo §4).
+- **Cor. 2.2 — não se obtém de T_f refutante pela rota de H1 (P):** a autologia em índice novo fica como questão independente **(Q-aut) (C, nova)** — existe `N` e `v` (externa) com `i = code(N,v) ∉ M_0`, `i < m` (em `M[G]`), tais que `(α)_i` não tem falsificador em `M_0`? Ambiguidade 8 registrada (segunda parte): H1 §§2.1–2.2 não fixa o alcance de `v` em "coberto" nem o sentido de "real" em "falsificador real"; o Cor. 2.2 escreve `i := code(N_j,v) ∈ M` e, na mesma frase, `(i ∉ M: …)` — os dois `M` não podem ser o mesmo.
+- **(A) vs. (B) reenquadradas (P):** (B) — só refutações globais, não-padrões — equivale a ¬no-G, i.e., a ¬Q-compactness. (A) precisa de **três** gaps, não dois: no-G/Q-compactness, (Q-aut), extração. Uma Q-compactness "barata" (via (Q-W)) daria só o primeiro item.
+- **Dicotomia N.2/N.3 (C), inalterada.**
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*): Q-compactness é sobre refutações finitas internas de `𝒯`, não sobre M.2/N.1.
+
+**O que isto NÃO fecha:** Q-compactness, (Q-aut), extração do Cor. 2.2, (D-loc), N.2/N.3, R-α, R-β, H-χ — todos (C), inalterados. O flip (Caso 2 da tricotomia) segue condicional ao fecho por substituição de pps fortes ([Kra25, Thm. 2.4.4], citado em [K19] §1, conteúdo não verificado diretamente).
+
+**Próximos passos:** (1) **(Q-W)** — nome não-padrão com `W = ∅` e `[δ_N] = 1` (obstáculo: colagem M-finita); (2) **(Q-aut)** — a autologia em índice novo; (3) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (4) **correções no dossiê** — D-3 (Q-compactness segue de (C-coord)); H1 §2.1–2.2 (ambiguidade 8; Thm 2.1 com (J)).
