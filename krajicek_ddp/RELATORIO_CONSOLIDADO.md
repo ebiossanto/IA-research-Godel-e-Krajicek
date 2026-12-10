@@ -548,3 +548,18 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** B-std-alt (análogo de B-std sob a alternativa-total), (Q-α_k) sob a alternativa-total, N.2/N.3, R-α, R-β, H-χ, Q-compactness — todos (C), inalterados. O flip (Caso 2 da tricotomia) segue condicional ao fecho por substituição de pps fortes ([Kra25, Thm. 2.4.4], citado em [K19] §1, conteúdo não verificado diretamente).
 
 **Próximos passos:** (1) registrar a restrição de escopo do "Sentido" em H1 §1.1 (refutado nas duas direções no não-padrão; agora também no padrão, via E1 estendido); (2) auditar o gap de N3 §2.4 contra o framework `B(p)`/padrão-finito (R-α/H-χ), com a lição metodológica de `c-coord-q-alfa-k.md` §8 (enfraquecimento vs. omissão) como guia; (3) modelo Lean toy (`lean4/CcoordToy.lean`, proposto, não tentado) — agora com a cirurgia como teorema a mais para modelar.
+
+## 13. Adendo — DD16 atualizada: B-std-alt refutado, E1-alt estendido ao padrão (10/12/2026)
+
+**O que foi registrado (10/12/2026):** o último item que o §12 deixou em aberto — B-std-alt, o análogo de B-std sob a alternativa-total — foi fechado, e o resultado está num arquivo novo — `krajicek_ddp/c-coord-b-std-alt.md` (B-std-alt refutado; E1-alt estendido ao padrão) — registrado no `INDICE.md` v6.65 (DD16 atualizada).
+
+**Vereditos:**
+
+- **B-std-alt refutado (P):** a coordenação falha também sob a alternativa-total com nome padrão. No mesmo modelo de (Q-α_k), sem cirurgia nova, o **Lema G-alt (P)** dá `G` universal com `ν_G(a_c) = 0` e `ν_G = y*` nos espelhos de `at(α_1)` (filtro próprio por testemunha padrão-finita + Claims 1–2, framework `B(p)`); o disjuncto de índice 1 dispara sob `ν_G` pela leitura local (D-L) e nenhum disjuncto de índice 0 dispara (prescrição) — logo `ν_G(N) = 0 ∉ F_N(ν_G)` com `ν_G(τ_N) = 1`.
+- **E1-alt estende-se ao padrão (P):** ¬(C-coord)^tot-alt vale com o nome padrão `N = ⟨a_c⟩`. Corolário: o "Sentido" falha nas duas direções também no padrão sob a alternativa-total (⟹ por este teorema; ⟸ por `N_s`).
+- **Dependência de leitura (P):** sob G (rejeitada) a construção não dispara — o que mostra por que fixar a leitura local (D-L) foi decisivo. B-std-alt sob G permanece (C), mas é moot: G é leitura rejeitada.
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*): E1 é sobre coordenação (passo (2) do no-G), não sobre M.2/N.1.
+
+**O que isto NÃO fecha:** N.2/N.3, R-α, R-β, H-χ, Q-compactness — todos (C), inalterados. O flip (Caso 2 da tricotomia) segue condicional ao fecho por substituição de pps fortes ([Kra25, Thm. 2.4.4], citado em [K19] §1, conteúdo não verificado diretamente).
+
+**Próximos passos:** (1) registrar a restrição de escopo do "Sentido" em H1 §1.1 (refutado nas duas direções no não-padrão e, agora, também no padrão sob a alternativa-total); (2) auditar o gap de N3 §2.4 contra o framework `B(p)`/padrão-finito (R-α/H-χ), com a lição metodológica de `c-coord-q-alfa-k.md` §8 (enfraquecimento vs. omissão) como guia; (3) modelo Lean toy (`lean4/CcoordToy.lean`, proposto, não tentado) — agora com a cirurgia e o Lema G-alt como teoremas a mais para modelar.
