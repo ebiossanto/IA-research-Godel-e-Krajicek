@@ -644,3 +644,20 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** (Q-aut), extração do Cor. 2.2, (D-loc), N.2/N.3, R-α, R-β, H-χ, Ambiguidade 9, Ambiguidade 10 — todos (C), inalterados.
 
 **Próximos passos:** (1) **Fixar `D`** — exibir o circuito-projeção e computar seu valor em índices novos; (2) **extração** — reformular sem o Cor. 2.2 como premissa; (3) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (4) **Ambiguidade 9** — desambiguar H1 §1.1; (5) **Ambiguidade 10** — registrar `D`.
+
+## 18. Adendo — D fixado como projeção de lista padrão; (Q-aut) segue aberta (10/12/2026)
+
+**O que foi registrado (10/12/2026):** o passo "fixar `D`" foi trabalhado e o resultado está num arquivo novo — `krajicek_ddp/c-coord-fixar-d.md` (definição fixada, os três lemas de não-decisão, (Q-aut) reenquadrada, decisões (K1)/(K3)) — registrado no `INDICE.md` v6.70.
+
+**Vereditos:**
+
+- **`D` fixado (P):** `D(α,i) := (α)_i`, a i-ésima string na lista codificada por `α`, onde `len(α) = m` — a projeção de lista padrão de [K19] v5 §4, passos (3)–(4) (A): "(y)_i e (z)_i denotam a i-ésima string na lista codificada por y, z" e, substituindo `y := α`, o quantificador `∀i<len(y)` vira `⋀_{i<m}`. Corroborado pelo reparo de J1_referee §C (que já tratava `(α)_i` como projeção dada) e pela convenção `dget` do Lean do dossiê (acesso total, `⊥` fora do domínio).
+- **(Q-aut) segue ABERTA (C) — a fixação não a decide (P):** (1) o default `⊥` não se aplica a índices novos — índices novos satisfazem `i < m = len(α)`, logo estão *dentro* do domínio; (2) (S1)–(S4) não restringem `D` em índices novos — os quantificadores variam só sobre `M_0`; (3) nenhum circuito PV pode dar default em índices novos — "`x ∈ M_0`" não é definível em `M[G]` por fórmula limitada (cofinalidade + `Σ^b_1`-elementaridade de [Kra98, Thm 4.1]). Logo (Q-aut) virou **fato sobre o código `α`**, não sobre os axiomas: os valores de `D` em índices novos são as entradas armazenadas da lista, e nada no material decide se alguma é tautologia. Os dois desfechos seguem compatíveis (P); a independência plena por dois modelos é trabalho aberto (C).
+- **Ambiguidade 10 respondida quanto à definição (P); Ambiguidade 11 (nova):** os valores de `D(α,i)` para `i < m` em `M[G]` com `i ∉ M_0` não são determinados pelos axiomas nem pela definição de `D` — são fatos sobre o código `α` no modelo dado.
+- **Decisões mínimas apresentadas, não adotadas:** **(K1)** hipótese de mansidão de `α` (a extensão `M[G]` preserva (S4)) → (Q-aut) = NÃO, mas mata a rota H1 para (C1′); **(K2)** projeção guardada — rejeitada como definição de `D` (não implementável como circuito PV); **(K3)** aceitar (Q-aut) aberta por modelo (default recomendado) → (A) precisa dela como hipótese explícita. A escolha é de Euzébio.
+- **(A) e dicotomia N.2/N.3 (C), inalteradas:** a extração segue órfã de premissa; a lista de gaps continua "(Q-aut) + extração" — agora com (Q-aut) precisamente localizada (Ambiguidade 11) e com a decisão (K1)/(K3) pendente. (D-loc) inalterada (não depende de `D` em índices novos).
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*).
+
+**O que isto NÃO fecha:** (Q-aut), extração do Cor. 2.2, (D-loc), N.2/N.3, R-α, R-β, H-χ, Ambiguidades 9 e 11 — todos (C), inalterados.
+
+**Próximos passos:** (1) **Decisão (K1)/(K3)** — ou construção de modelos com cada desfecho de (Q-aut); (2) **extração** — reformular sem o Cor. 2.2 como premissa; (3) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (4) **Ambiguidade 9** — desambiguar H1 §1.1; (5) **Ambiguidade 11** — valores de `D` em índices novos.
