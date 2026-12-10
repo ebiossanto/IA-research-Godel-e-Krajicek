@@ -266,6 +266,7 @@ retomada da mesma sessão (quando falhavam, o orquestrador completava).
   **abre** (dual de `¬φ`, mecanismo Teorema K). **Enunciado correto:
   condicional à semântica escolhida para `τ_N`** — a pergunta **Q1** da carta
   (enviada 11/10) decide. **Não resumir M.2 sem esta ressalva.**
+  **Atualização 10/12/2026 (R1*):** sob R1* (R1 restrita a `q` totais, alcance padrão) M.2 e N.1 passam a **firmes** no escopo R1* — a condicionalidade restante é só o alcance merge/não-padrão, onde (C-coord) segue sem decisão (rotas (B)/(E)). Ver `krajicek_ddp/R1_LEMA_INVARIANCIA_COORD.md` §§1 e 4.
 - **M.3–M.5**: nomes **padrão** nunca são adversariais (guarda `R(N)⊆m` automática
   em todo modelo ⟹ J.6-a′ sem ressalva; famílias internas não-padrão-muitas = `(C)`);
   **duas** condições canônicas `≡ ⊥` na semente (`¬φ` e `C_{N_s}`) = **duas fontes
@@ -333,7 +334,7 @@ valorações falsificantes, todos provados em Lean 4 (`lake build` limpo).
 6. **Canto adversarial decidido** (M): `m` sempre não-padrão (M.0); sem falsificador
    global (M.1); **`C_{N_s} ≡ ⊥` condicional** (M.2 — **sob `q` total**; sob `q`
    parcial com merge pode falhar → **Q1** da carta) — 2ª fonte de não-compactude
-   **se o condicional fechar**; nomes padrão inofensivos (M.3–M.5).
+   **se o condicional fechar**; nomes padrão inofensivos (M.3–M.5). **(Atualização 10/12/2026: firme sob R1*; ver §10.)**
 7. **Nota editorial a Krajíček — ✅ ENVIADA em 11/10/2026 18:14**
    (`CARTA_FINAL_ENVIO.md`; para jan.krajicek@protonmail.com e
    krajicek@karlin.mff.cuni.cz) — **📨 respostas do autor em 12/10/2026**
@@ -349,10 +350,7 @@ valorações falsificantes, todos provados em Lean 4 (`lake build` limpo).
    tensão EF-vs-P do artigo, por dentro.
 
 **Próximos passos recomendados (ordem):**
-1. **Aguardar a resposta de Krajíček** (as 4 perguntas da carta delimitam o residual:
-   semântica de `τ_N`/`q` total, leitura (i)/(iii), `(8)` em `M′`, Condition 1);
-   registrar a resposta no dossiê quando chegar — **com o desfecho de N**: se `q`
-   total, a redução N.1 fica firme; se par, o trap M.2 abre e a pergunta cai.
+1. **Q1 como questão interna — R1* registrado (10/12/2026)**: Q2–Q4 respondidos pelo autor em 30/11/2026 (constantes (A✔); `(8)` não é condição; Condition 1 = hipótese sobre `M`); Q1 (`τ_N`) segue sem resposta e foi tratada internamente — R1* + lema de invariância + (C-coord) em `krajicek_ddp/R1_LEMA_INVARIANCIA_COORD.md`: M.2/N.1 firmes sob R1*; decidir a rota para (C-coord)^tot — hipótese explícita (D), forcing (B) ou contraexemplo (E).
 2. Conferir no artigo o ponto frágil `i_0 ∈ M*` (Equipe E, §3(c)) — barato e decisório.
 3. ~~Decidir a refutação interna de `{C_{N_s}}`~~ **feito (N)** — ~~pendências
    viraram residuais: R-α e R-β~~ **feito (N2, §8.1)**: R-α = **(∗′)** → frente
@@ -497,3 +495,18 @@ repositório pode saltá-la.
   `AUDITORIA_EXTERNA_DDRES_G-N.md` §E; MathOverflow segue **congelado** até
   confirmação) + avançar os abertos internos na ordem: resposta de Krajíček →
   `N3` → [K19 5.7]/família alternante → fonte Σ₁ (Q2.4).
+
+## 10. Adendo — R1* + lema de invariância + (C-coord) (10/12/2026)
+
+**O que foi registrado (10/12/2026):** Q1 (`τ_N`) segue sem resposta do autor (Q2–Q4 respondidos em 30/11/2026; decisão de 01/12: Q1 como questão interna, sem novo contato). O trabalho interno de 10/12 está em `krajicek_ddp/R1_LEMA_INVARIANCIA_COORD.md` (arquivo novo) e registrado no `INDICE.md` v6.62 (DD7 de condicional a firme sob R1*; nova frente DD15).
+
+**Vereditos:**
+
+- **R1*** (R1 restrita a `q` totais, com alcance declarado: ponto fixo e `C_N ≡ ⊤` só para nomes padrão, guarda `R(N) ⊆ m` automática por M.0+M.5): M.2 e N.1 passam a **firmes** no escopo R1*. R1* não acrescenta hipótese nova — é a conjunção do que o dossiê já provou (K-FP′ + M.2), com o alcance declarado.
+- **Lema de invariância** (nomes padrão): restringir a disjunção a `q` totais não muda o valor de `τ_N` — **(P) por redução a K-FP′**; a redação como lema autônomo ainda **não passou pelo referee hostil interno** (próximo passo de verificação).
+- **(C-coord)** — a coordenação que o passo (2) de no-G (H1 §1.2) exige e nada fornece: enunciada formalmente, com negação exata e 5 ambiguidades registradas. Rotas: (A) alcance padrão = R1* (funciona); (B) forcing e (E) contraexemplo, **abertas**; (C) redefinição de `τ_N`, **bloqueada**; (D) hipótese explícita, **disponível**.
+- **Tabela 3 leituras × 2 alcances:** R1* decide 5 das 6 células. **Q1-a é inerte para M.2/N.1; só Q1-b decide, e só no alcance não-padrão.** A 6ª célula (merge/não-padrão) fica explicitamente aberta.
+
+**O que isto NÃO fecha:** Q1 em geral (célula merge/não-padrão), a dicotomia N.2/N.3, os residuais R-α e R-β, o canto H-χ, Q-compactness e a direção `⟸` do "Sentido" de H1 §1.1. Não afirmar fechamento de Q1 além de R1*.
+
+**Próximos passos:** referee interno do lema (§2 do arquivo novo); decidir a rota para (C-coord)^tot — (D) agora, ou (B)/(E) como pesquisa aberta; formalizar em Lean 4 o fragmento padrão (K-FP′ + M.0/M.5); enviar o e-mail de agradecimento a Krajíček (manual, pendente).

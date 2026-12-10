@@ -1,6 +1,8 @@
-# Indice da Pesquisa Gödel–Krajíček
-
-**Versão:** 6.61 (09/12/2026 — **+ análise família 379 `openai/math` + rotinas varredura 07/12 e 09/12 + AÇÃO P1 executada**: `openai_math/PREPRINTS_FAMILIA_379.md` — o PDF *Euclidean geometry in the asymptotic spectrum of tensors* = **base da família 379** (7 manuscripts; irmãos com claim **VP≠VNP** + VF⊊VBP⊊VP⊊VNP e LB `exp(c(log N)²/(loglog N)²)` para Hamiltoniano direcionado em todo corpo e permanente **fora da car. 2**); **O4 da varredura 27/11 RESPONDIDO** = fidelidade **PARCIAL** (qualitativa formalizada no Lean deles e conferida, quantitativa dos papers não formalizada; referee R1–R7) · varredura **05→07/12** (`pequalnp/VARREDURA_2026-12-07.md`: **note-6 NOVO** lido, 31 artigos A-367…A-398, frentes 7→dormant/stopped, ações P1–P4) · varredura **07→09/12** (`pequalnp/VARREDURA_2026-12-09.md`: **⭐ INCIDENTE DE SCHEMA DO HUB DETECTADO E CORRIGIDO** — `files.map` virou ponteiro `overview.live.json?n=…` com campo `base` e `files.overview` virou texto narrativo; `pequalnp/varredura.py` corrigido em 3 pontos (query string no `embedded_hash`, chave `overview` dedicada, resolução do ponteiro antes do diff); deltas das 2 primeiras execuções eram artefato; estado real: checked **148.237 (+3.721)**, papers/plan_v2/letters/news **hash idêntico**, 6/6 programas + 48/48 frentes **zero mudança**; **narrativa do hub = novo canal de evidência**) · **AÇÃO P1 EXECUTADA: `pequalnp/A375_CRUZAMENTO_LGCT026.md`** — A-375 lido por inteiro (produto de 3 permanentes 3×3 ∈ **[37,46]** = medida **aditiva**; disclaimer literal "nothing about either side of P versus NP") + **3 `.lean` verificados por leitura adversarial (0 sorry/axiom; statements batem; runs GitHub Success `47086754658`/`47086760782`)** · **⭐ QUESTÃO 4×4×14×14 DA NARRATIVA RESOLVIDA NA LITERATURA: `arXiv:2611.06658` (Sheshadri, 04/11/2026) = dc(per₄) = 15 EXATO** (não existe 14×14; Grenet 2⁴−1 ótimo); **border dc(per₄) ∈ [9,15]** (Petrou, Zenodo 23/11); **mesmo autor da arXiv:2610.40484 = fonte do `L-gct-026`**; hub não o cita (2 leituras registradas) · **cadeia de prior art do `L-gct-026` em 9 itens** (MR04/CCL08 = **(A)** com DOI, demais **(A)-nc**) · referee A375 R1–R10; lints verdes; `lean4/` intocado; v6.60 (05/12/2026 — **+ rotina varredura 04→05/12**: checked **136.074 (+33.609 = RECORDE absoluto)**, lemmas +35.472, checked_last_hour **3.433 (recorde)**, conjecture +1.654 (library **−4.848** absorveu a ingestão de ontem; meta +6.449) · **⭐ A-354 brackets de COMPRIMENTO de refutação**: unary-PH caixada em **[101,109]** linhas (4 sistemas; `L-pcx-722/724/726/727`) + **`L-pcx-472` ≥93 / `L-pcx-183` ≤157** em Res(⊕) = **eixo minref, (A)-nc, MONITORAR** · **⭐ A-357** (`L-pcx-709`, row do A-230): grau baixo F₂ p/ Tseitin mod 4 em tamanho arbitrário = **parede da comparação avançando** (par do parked `L-pcx-071`) · **⭐ NOVA LINHA `clique-few-not-gates` [first line]** (clb): `L-clb-393/394` conjectures (clique c/ ~(2−3/d)log2 N NOTs > qualquer potência) = **eco direto do K-FLOOR** (`L-meta-115538` segue `conjecture`; `clique-slice-floor` → support: "o floor é a questão em outra forma") · **NOVA `certificate-link`** (certificado replayado p/ LB de circuito; eco `gk_drat_extraction`) · **`uniform-rule` +6 rows + auditoria deles**: refutados ≠ deciders, regra de troca morta em 8 vértices = **eco C2 explícito** · `w4-tri9` → stopped · 44 linhas (2 novas, 2 status) · **31 artigos** (A-332…A-366) · **papers: rename org `brilliant-hq`→`open-goat`** (sem paper novo; `pequalnp/papers.json` opcional atualizar) · plan/letters **SEM MUDANÇA** → **Q1 (`τ_N`) sem resposta (M.2 condicional)** · **delta nenhum gera (C) nosso** · `pequalnp/VARREDURA_2026-12-05.md`; v6.59 (04/12/2026 — **+ rotina varredura 03→04/12**: checked **102.465 (+13.167, 1º acima de 100 mil)**, **conjecture +7.822 (+82%, 3ª subida seguida — puxada por library +7.102 = ingestão massiva, programa triplicou)**, refuted +1.189 (meta +1.176) · **⭐ NOVA LINHA `pcx-resolution-length-and-width` [support]** (proof_complexity, rows vazias = staged): **PRISM4** (nº de linhas de resolução p/ paridade em prismas) + **RES3** (refutação de **largura 3** de 3-colourabilidade p/ grafos sem K₄) = **3º resultado de comprimento/largura de refutação** p/ monitorar ao lado de A-268/A-230, **(A)-nc** · **⭐ ALERTA PAPERS: note-3 + note-4 VOLTARAM ao listing** (note-3 publicado 03/12 13:57Z sob R-204) → **PDFs baixados e lidos**: note-3 = tamanho exato `3m−1` (com fio de cofator zero) / `2m` (sem ele, até com NOT), **fio extra custa exatamente `m−1`** (3 rows Lean, **(A)-nc**); note-4 = `k+1` camadas com ≤`k` NOTs → regra monótona sem NOT (**redução formal NOT→monotone**, **(A)-nc**) · linhas **`uniform-rule-three-colouring` +9 rows** (F3/energias/Kempe) e **`clique-slice-floor` +11 rows** (39→42, 3 novas, 0 status) + `colouring-evidence-families`/`w4-tri9` novas · **A-338 construção 27 portões pontos-e-linhas** pós-refutação de `L-meta-1629`; `K-FLOOR` segue conjecture · **proof_complexity +7 checked/−6 conjecture** (calmo; `L-pcx-071` parked intacto; único artigo A-313 `L-pcx-696/697`) · plan/plan_v2/letters **SEM MUDANÇA** → **Q1 (`τ_N`) segue sem resposta (M.2 condicional)** · 34 artigos · **delta nenhum gera (C) nosso** · `pequalnp/VARREDURA_2026-12-04.md`; v6.58 (03/12/2026 — **+ referee FINAL da dicotomia L.1′ §2 (rodada 4 de `L1_referee.md`)**: verbatim (1)/(2)/(3)/(8)/rodapé 2 verificado **(A✔ v4 L550–594, L768–815)** · **passo de transferência decomposto**: T1 (`i_0∈M*`, cadeia F1 §2 — r1–r3 (C), **r1 aberta**) + T2 (`SAT M*→M′` = "hence by (8)" (A✔) — justificativa (C)) — ambos herdados do item (5) do artigo · convenção forte **definida** (C1, NOTA M4) · fork na forma MAIOR-3 (C3) · instância 2.1-legítima declarada (C6, Condition 1+`(S4)`) · `CARTA` §4/§5 atualizada: **"referee final pendente" → CONCLUÍDO** — promovível **só como (P)+(A) CONDICIONAL a T1∧T2** · Gray: **C3 conferida** na linha (faltava "σ's sem instância minref≥8") · docs `L1_phi_insatisfativel.md` §2/§6/§7d + `L1_referee.md` rodada 4; v6.57 (03/12/2026 — **+ T2 H_b3 EXECUTADO (exit 0) → SEM_DADOS no primário**: **H_b3 (dirn=+1) = SEM_DADOS (5/8 pares; `dado=null`, α intacto; H_b3 segue (C) sem veredito)** · **H_b1T2 gate não atingido (8/40; censura 31/40 = 78%)** · H_b2R SEM_DADOS (n=8, 7/8 D<0 descritivo) · 1.128 linhas, ASSERT 0, checkpoint 0 linhas perdidas (2 exit-1 transientes externos) · AMENDMENT 1 (60 h ativas) cumprido ≈32 h · **lição p/ T3: censura 78% → cap/levezar/S≥60 em pré-registro novo** · referee R1 aprovado c/ 5 condições · docs 36 §3 + `36_HB3_T2_PREREG_referee.md`; v6.56 (03/12/2026 — **+ rotina varredura 02→03/12**: checked **89.298 (+6.896)**, **conjecture +239 (2ª subida seguida)**, **proof_complexity +53 checked (553→606) / retired +13** (parked `L-pcx-071` intacto; monitorar `L-pcx-718/720`/`709`), **⭐ target meta `L-meta-1629` REFUTADO** (flagship deles → `K-FLOOR` assume; (A)-nc), linhas `uniform-rule-three-colouring` +9 e `clique-slice-floor` +5, A-305/A-306 = eco C2, papers/letters sem mudança · `pequalnp/VARREDURA_2026-12-03.md`; v6.55 (02/12/2026 — **+ rotina varredura 01→02/12**: checked **82.402 (+22.609, 2º recorde seguido)**, **conjecture +757 = 1ª subida desde 29/11**, **A-268 `L-pcx-718/720` bracket (300,1.294] de comprimento de refutação em sistema de paridades = contato mais próximo de minref (MONITORAR, (A)-nc)**, **papers: note-3/note-4 REMOVIDOS do listing** (evidências locais preservadas; R-204?), 2 hard links novos (`K-FLOOR`, regra fixa 3-colour), linhas de ataque sem mudança · `pequalnp/VARREDURA_2026-12-02.md`; v6.54 (01/12/2026 — **+ RESPOSTA DE KRAJÍČEK A Q2–Q4 (e-mail de 30/11, incorporada 01/12)**: **Q2 constantes = SIM (A✔)** · **Q3 `(8)` não é condição do Problema 2.1** + condições = sala `M*`/(i)⇒preservação de provas/[7, Thm 9.4.2]→`M′` com (ii)+(iii) + característica pretendida em (5) = não-cofinalidade de `n^c` (c padrão) em `Log(M*)` · **Q4 Condition 1 = "hypothesis about M" (A✔)** · **Q1 da carta (semântica de `τ_N`) segue ABERTA** (mantém `M.2` condicional) · corpo (dicotomia/`P≠NP`, cadeia `i₀`) não endereçado → referee hostil + mapa de impacto em `krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`; propagação: C2/N2/N3/RELATORIO/README/PLANO/EVOLUCAO/CONTRIBUICOES; rascunho de follow-up **obsoleto** · v6.53 (01/12/2026 — **+ rotina varredura 29/11→01/12**: checked **59.793 (+20.191, recorde)**, conjecture −4.584, **Note 3+4 publicados**, **A-230 `L-pcx-709` = par do parked `L-pcx-071` (MONITORAR)** · `pequalnp/VARREDURA_2026-12-01.md`; v6.52 (29/11/2026 — **+ paper p/ Overleaf**: `paper_overleaf/main.tex` (PT, single-file, pdfLaTeX) com Teorema 4.3/Lemas 4.1–4.2 + verificação + limites; compilado localmente 6 pp. · v6.51 (29/11/2026 — **+ rotina varredura 28→29/11**: proof_complexity +113 checked, Note 2 reescrito, 119 artigos · `pequalnp/VARREDURA_2026-11-29.md` · v6.50 (29/11/2026 — **F1 VERIFICADO: a lacuna não existe**: `L_PV`-structure ⟹ `Log(M*)⊆M*`, `m≤|α|`, `i₀∈Log(M′)` (autor 12/10) → passo (5) **VÁLIDO (i)** com ressalvas (C) r1–r3; DD3/RELATORIO/F1 com notas datadas; carta corrigida; follow-up com parágrafo de confirmação · `krajicek_ddp/F1_REVISAO_2026-11-29.md` · v6.49 (29/11/2026 — **4ª onda: auditoria externa do PACOTE recebida e processada**: veredito *"a prova se sustenta, com dois ajustes pequenos"* → passo (3) corrigido (r(·)) + custo fechado **`O(‖Π‖+‖Λ‖)` ≤ `2‖Π‖`** em `C_disjuncao_viavel.md`/dossiê (diffs verificados byte-a-byte),6 resíduos datados/errata, fuzz com asserção `≤ 2‖Π‖`, pysat skip, F1/Lean/escopo = pendências · `CRITICA_EXTERNA_2026-11-29.md` · v6.48 (29/11/2026 — **+ fuzz independente Lema 4.1/Teorema 4.3**:
+# Indice da Pesquisa Gödel–Krajíček
+
+
+
+**Versão:** 6.62 (10/12/2026 — **+ R1* + lema de invariância + (C-coord)**: DD7 de CONDICIONAL a FIRME sob R1* (M.2/N.1 firmes no escopo R1*); nova frente DD15; arquivo novo `krajicek_ddp/R1_LEMA_INVARIANCIA_COORD.md` (R1*, lema de invariância p/ nomes padrão, (C-coord) formal + 5 ambiguidades, tabela 3×2); Q1 segue ABERTA no alcance merge/não-padrão (rotas (B)/(E))**); v6.61 (09/12/2026 — **+ análise família 379 `openai/math` + rotinas varredura 07/12 e 09/12 + AÇÃO P1 executada**: `openai_math/PREPRINTS_FAMILIA_379.md` — o PDF *Euclidean geometry in the asymptotic spectrum of tensors* = **base da família 379** (7 manuscripts; irmãos com claim **VP≠VNP** + VF⊊VBP⊊VP⊊VNP e LB `exp(c(log N)²/(loglog N)²)` para Hamiltoniano direcionado em todo corpo e permanente **fora da car. 2**); **O4 da varredura 27/11 RESPONDIDO** = fidelidade **PARCIAL** (qualitativa formalizada no Lean deles e conferida, quantitativa dos papers não formalizada; referee R1–R7) · varredura **05→07/12** (`pequalnp/VARREDURA_2026-12-07.md`: **note-6 NOVO** lido, 31 artigos A-367…A-398, frentes 7→dormant/stopped, ações P1–P4) · varredura **07→09/12** (`pequalnp/VARREDURA_2026-12-09.md`: **⭐ INCIDENTE DE SCHEMA DO HUB DETECTADO E CORRIGIDO** — `files.map` virou ponteiro `overview.live.json?n=…` com campo `base` e `files.overview` virou texto narrativo; `pequalnp/varredura.py` corrigido em 3 pontos (query string no `embedded_hash`, chave `overview` dedicada, resolução do ponteiro antes do diff); deltas das 2 primeiras execuções eram artefato; estado real: checked **148.237 (+3.721)**, papers/plan_v2/letters/news **hash idêntico**, 6/6 programas + 48/48 frentes **zero mudança**; **narrativa do hub = novo canal de evidência**) · **AÇÃO P1 EXECUTADA: `pequalnp/A375_CRUZAMENTO_LGCT026.md`** — A-375 lido por inteiro (produto de 3 permanentes 3×3 ∈ **[37,46]** = medida **aditiva**; disclaimer literal "nothing about either side of P versus NP") + **3 `.lean` verificados por leitura adversarial (0 sorry/axiom; statements batem; runs GitHub Success `47086754658`/`47086760782`)** · **⭐ QUESTÃO 4×4×14×14 DA NARRATIVA RESOLVIDA NA LITERATURA: `arXiv:2611.06658` (Sheshadri, 04/11/2026) = dc(per₄) = 15 EXATO** (não existe 14×14; Grenet 2⁴−1 ótimo); **border dc(per₄) ∈ [9,15]** (Petrou, Zenodo 23/11); **mesmo autor da arXiv:2610.40484 = fonte do `L-gct-026`**; hub não o cita (2 leituras registradas) · **cadeia de prior art do `L-gct-026` em 9 itens** (MR04/CCL08 = **(A)** com DOI, demais **(A)-nc**) · referee A375 R1–R10; lints verdes; `lean4/` intocado; v6.60 (05/12/2026 — **+ rotina varredura 04→05/12**: checked **136.074 (+33.609 = RECORDE absoluto)**, lemmas +35.472, checked_last_hour **3.433 (recorde)**, conjecture +1.654 (library **−4.848** absorveu a ingestão de ontem; meta +6.449) · **⭐ A-354 brackets de COMPRIMENTO de refutação**: unary-PH caixada em **[101,109]** linhas (4 sistemas; `L-pcx-722/724/726/727`) + **`L-pcx-472` ≥93 / `L-pcx-183` ≤157** em Res(⊕) = **eixo minref, (A)-nc, MONITORAR** · **⭐ A-357** (`L-pcx-709`, row do A-230): grau baixo F₂ p/ Tseitin mod 4 em tamanho arbitrário = **parede da comparação avançando** (par do parked `L-pcx-071`) · **⭐ NOVA LINHA `clique-few-not-gates` [first line]** (clb): `L-clb-393/394` conjectures (clique c/ ~(2−3/d)log2 N NOTs > qualquer potência) = **eco direto do K-FLOOR** (`L-meta-115538` segue `conjecture`; `clique-slice-floor` → support: "o floor é a questão em outra forma") · **NOVA `certificate-link`** (certificado replayado p/ LB de circuito; eco `gk_drat_extraction`) · **`uniform-rule` +6 rows + auditoria deles**: refutados ≠ deciders, regra de troca morta em 8 vértices = **eco C2 explícito** · `w4-tri9` → stopped · 44 linhas (2 novas, 2 status) · **31 artigos** (A-332…A-366) · **papers: rename org `brilliant-hq`→`open-goat`** (sem paper novo; `pequalnp/papers.json` opcional atualizar) · plan/letters **SEM MUDANÇA** → **Q1 (`τ_N`) sem resposta (M.2 condicional)** · **delta nenhum gera (C) nosso** · `pequalnp/VARREDURA_2026-12-05.md`; v6.59 (04/12/2026 — **+ rotina varredura 03→04/12**: checked **102.465 (+13.167, 1º acima de 100 mil)**, **conjecture +7.822 (+82%, 3ª subida seguida — puxada por library +7.102 = ingestão massiva, programa triplicou)**, refuted +1.189 (meta +1.176) · **⭐ NOVA LINHA `pcx-resolution-length-and-width` [support]** (proof_complexity, rows vazias = staged): **PRISM4** (nº de linhas de resolução p/ paridade em prismas) + **RES3** (refutação de **largura 3** de 3-colourabilidade p/ grafos sem K₄) = **3º resultado de comprimento/largura de refutação** p/ monitorar ao lado de A-268/A-230, **(A)-nc** · **⭐ ALERTA PAPERS: note-3 + note-4 VOLTARAM ao listing** (note-3 publicado 03/12 13:57Z sob R-204) → **PDFs baixados e lidos**: note-3 = tamanho exato `3m−1` (com fio de cofator zero) / `2m` (sem ele, até com NOT), **fio extra custa exatamente `m−1`** (3 rows Lean, **(A)-nc**); note-4 = `k+1` camadas com ≤`k` NOTs → regra monótona sem NOT (**redução formal NOT→monotone**, **(A)-nc**) · linhas **`uniform-rule-three-colouring` +9 rows** (F3/energias/Kempe) e **`clique-slice-floor` +11 rows** (39→42, 3 novas, 0 status) + `colouring-evidence-families`/`w4-tri9` novas · **A-338 construção 27 portões pontos-e-linhas** pós-refutação de `L-meta-1629`; `K-FLOOR` segue conjecture · **proof_complexity +7 checked/−6 conjecture** (calmo; `L-pcx-071` parked intacto; único artigo A-313 `L-pcx-696/697`) · plan/plan_v2/letters **SEM MUDANÇA** → **Q1 (`τ_N`) segue sem resposta (M.2 condicional)** · 34 artigos · **delta nenhum gera (C) nosso** · `pequalnp/VARREDURA_2026-12-04.md`; v6.58 (03/12/2026 — **+ referee FINAL da dicotomia L.1′ §2 (rodada 4 de `L1_referee.md`)**: verbatim (1)/(2)/(3)/(8)/rodapé 2 verificado **(A✔ v4 L550–594, L768–815)** · **passo de transferência decomposto**: T1 (`i_0∈M*`, cadeia F1 §2 — r1–r3 (C), **r1 aberta**) + T2 (`SAT M*→M′` = "hence by (8)" (A✔) — justificativa (C)) — ambos herdados do item (5) do artigo · convenção forte **definida** (C1, NOTA M4) · fork na forma MAIOR-3 (C3) · instância 2.1-legítima declarada (C6, Condition 1+`(S4)`) · `CARTA` §4/§5 atualizada: **"referee final pendente" → CONCLUÍDO** — promovível **só como (P)+(A) CONDICIONAL a T1∧T2** · Gray: **C3 conferida** na linha (faltava "σ's sem instância minref≥8") · docs `L1_phi_insatisfativel.md` §2/§6/§7d + `L1_referee.md` rodada 4; v6.57 (03/12/2026 — **+ T2 H_b3 EXECUTADO (exit 0) → SEM_DADOS no primário**: **H_b3 (dirn=+1) = SEM_DADOS (5/8 pares; `dado=null`, α intacto; H_b3 segue (C) sem veredito)** · **H_b1T2 gate não atingido (8/40; censura 31/40 = 78%)** · H_b2R SEM_DADOS (n=8, 7/8 D<0 descritivo) · 1.128 linhas, ASSERT 0, checkpoint 0 linhas perdidas (2 exit-1 transientes externos) · AMENDMENT 1 (60 h ativas) cumprido ≈32 h · **lição p/ T3: censura 78% → cap/levezar/S≥60 em pré-registro novo** · referee R1 aprovado c/ 5 condições · docs 36 §3 + `36_HB3_T2_PREREG_referee.md`; v6.56 (03/12/2026 — **+ rotina varredura 02→03/12**: checked **89.298 (+6.896)**, **conjecture +239 (2ª subida seguida)**, **proof_complexity +53 checked (553→606) / retired +13** (parked `L-pcx-071` intacto; monitorar `L-pcx-718/720`/`709`), **⭐ target meta `L-meta-1629` REFUTADO** (flagship deles → `K-FLOOR` assume; (A)-nc), linhas `uniform-rule-three-colouring` +9 e `clique-slice-floor` +5, A-305/A-306 = eco C2, papers/letters sem mudança · `pequalnp/VARREDURA_2026-12-03.md`; v6.55 (02/12/2026 — **+ rotina varredura 01→02/12**: checked **82.402 (+22.609, 2º recorde seguido)**, **conjecture +757 = 1ª subida desde 29/11**, **A-268 `L-pcx-718/720` bracket (300,1.294] de comprimento de refutação em sistema de paridades = contato mais próximo de minref (MONITORAR, (A)-nc)**, **papers: note-3/note-4 REMOVIDOS do listing** (evidências locais preservadas; R-204?), 2 hard links novos (`K-FLOOR`, regra fixa 3-colour), linhas de ataque sem mudança · `pequalnp/VARREDURA_2026-12-02.md`; v6.54 (01/12/2026 — **+ RESPOSTA DE KRAJÍČEK A Q2–Q4 (e-mail de 30/11, incorporada 01/12)**: **Q2 constantes = SIM (A✔)** · **Q3 `(8)` não é condição do Problema 2.1** + condições = sala `M*`/(i)⇒preservação de provas/[7, Thm 9.4.2]→`M′` com (ii)+(iii) + característica pretendida em (5) = não-cofinalidade de `n^c` (c padrão) em `Log(M*)` · **Q4 Condition 1 = "hypothesis about M" (A✔)** · **Q1 da carta (semântica de `τ_N`) segue ABERTA** (mantém `M.2` condicional) · corpo (dicotomia/`P≠NP`, cadeia `i₀`) não endereçado → referee hostil + mapa de impacto em `krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`; propagação: C2/N2/N3/RELATORIO/README/PLANO/EVOLUCAO/CONTRIBUICOES; rascunho de follow-up **obsoleto** · v6.53 (01/12/2026 — **+ rotina varredura 29/11→01/12**: checked **59.793 (+20.191, recorde)**, conjecture −4.584, **Note 3+4 publicados**, **A-230 `L-pcx-709` = par do parked `L-pcx-071` (MONITORAR)** · `pequalnp/VARREDURA_2026-12-01.md`; v6.52 (29/11/2026 — **+ paper p/ Overleaf**: `paper_overleaf/main.tex` (PT, single-file, pdfLaTeX) com Teorema 4.3/Lemas 4.1–4.2 + verificação + limites; compilado localmente 6 pp. · v6.51 (29/11/2026 — **+ rotina varredura 28→29/11**: proof_complexity +113 checked, Note 2 reescrito, 119 artigos · `pequalnp/VARREDURA_2026-11-29.md` · v6.50 (29/11/2026 — **F1 VERIFICADO: a lacuna não existe**: `L_PV`-structure ⟹ `Log(M*)⊆M*`, `m≤|α|`, `i₀∈Log(M′)` (autor 12/10) → passo (5) **VÁLIDO (i)** com ressalvas (C) r1–r3; DD3/RELATORIO/F1 com notas datadas; carta corrigida; follow-up com parágrafo de confirmação · `krajicek_ddp/F1_REVISAO_2026-11-29.md` · v6.49 (29/11/2026 — **4ª onda: auditoria externa do PACOTE recebida e processada**: veredito *"a prova se sustenta, com dois ajustes pequenos"* → passo (3) corrigido (r(·)) + custo fechado **`O(‖Π‖+‖Λ‖)` ≤ `2‖Π‖`** em `C_disjuncao_viavel.md`/dossiê (diffs verificados byte-a-byte),6 resíduos datados/errata, fuzz com asserção `≤ 2‖Π‖`, pysat skip, F1/Lean/escopo = pendências · `CRITICA_EXTERNA_2026-11-29.md` · v6.48 (29/11/2026 — **+ fuzz independente Lema 4.1/Teorema 4.3**:
 26.300 provas / 0 falhas, fix passo(3) exercitado 773×, custo/lit ≤ 1,75 — resposta à auditoria 28/11 · v6.47 (28/11/2026 — **+ integração caos_lyapunov/**: 3 repos da linha
 irmã de sistemas dinâmicos auditados e integrados com referee (Eixo B
 descartado; claims S²₂ e corr(grau) REJEITADAS; benchmark Tseitin
@@ -21,26 +23,42 @@ CONFIRMADA anti-persistência); …)
 `i₀` → leitura (A)) e 30/11/2026 (Q2–Q4 FECHADOS — constantes (A✔), `(8)`
 não é condição, Condition 1 = hipótese sobre `M`; **Q1 da carta (`τ_N`) aberta**;
 `CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`)**;
-Teorema K, K-FP′, `¬φ` insatisfatível, `C_{N_s}≡⊥` **(condicional a `q` total —
-Q1 respondido → leitura (A), interpretação (P) no dossiê)**;
+Teorema K, K-FP′, `¬φ` insatisfatível, `C_{N_s}≡⊥` **(FIRME sob R1* — 10/12/2026; alcance merge/não-padrão segue aberto)**;
 `DD_Res ∈ P` **(auditoria externa pendente)**; Teorema Q condicional
-em Core; rascunho MO (não postado)
-
-> **Terminologia (fixada em 12/10/2026 — ver `CRITICA_EXTERNA_2026-10-12.md`):**
-> **"RECOMENDADO (rn)" = aprovado em `n` rodadas internas de crítica estruturada
-> (referee hostile interno; logs `*_referee.md`) — NÃO é peer review nem
-> validação da comunidade.** Os itens (P) de K/L/M/N são argumentos próprios
-> **condicionais**; a ponte modelos não-padrão → complexidade (L2→L3) está
-> **aberta** (`krajicek_ddp/RELATORIO_CONSOLIDADO.md` §9.1). PPR/RBT/RCS =
-> programa experimental **no modelo finito escolhido**. Auditoria externa
-> pendente: `krajicek_ddp/AUDITORIA_EXTERNA_DDRES_G-N.md`.
-
----
-
-## Estrutura dos Documentos
-
-### NÚCLEO ATUAL (começar por aqui)
-
+em Core; rascunho MO (não postado)
+
+
+
+> **Terminologia (fixada em 12/10/2026 — ver `CRITICA_EXTERNA_2026-10-12.md`):**
+
+> **"RECOMENDADO (rn)" = aprovado em `n` rodadas internas de crítica estruturada
+
+> (referee hostile interno; logs `*_referee.md`) — NÃO é peer review nem
+
+> validação da comunidade.** Os itens (P) de K/L/M/N são argumentos próprios
+
+> **condicionais**; a ponte modelos não-padrão → complexidade (L2→L3) está
+
+> **aberta** (`krajicek_ddp/RELATORIO_CONSOLIDADO.md` §9.1). PPR/RBT/RCS =
+
+> programa experimental **no modelo finito escolhido**. Auditoria externa
+
+> pendente: `krajicek_ddp/AUDITORIA_EXTERNA_DDRES_G-N.md`.
+
+
+
+---
+
+
+
+## Estrutura dos Documentos
+
+
+
+### NÚCLEO ATUAL (começar por aqui)
+
+
+
 | Arquivo | Conteúdo | Status |
 |---------|----------|--------|
 | `CONTRIBUICOES_DO_PROJETO.md` | **SÍNTESE das descobertas/contribuições por área** (complexidade de provas, aritmética limitada, reflexão/slow, geradores, negativas, metodologia) + fronteira de claims | **ATIVO — começar por aqui (visão externa)** |
@@ -54,24 +72,42 @@ em Core; rascunho MO (não postado)
 | **`gk_dd_cert.py` (+ teste/referee/demo)** | **EXTRATOR DE CERTIFICADOS DD** — Teorema 4.3 executável: saturação/DAG/**DRAT→DAG** (UP com rastreio) → certificado da sub-derivação pura + **verificador independente** (recusa adulteração); motor Res(k) com **detecção automática de violação (G1)**; teste7/7 no CI | **ATIVO — RECOMENDADO r1 · peça da auditoria externa** |
 | **`fuzz_independente_lema41_teorema43.py`** (+ `fuzz_independente_lema41_teorema43_results.json`, `_referee.md`)** | **FUZZ INDEPENDENTE (P) do Lema 4.1 + Teorema 4.3** — resposta direta à auditoria externa de 28/11 (implementação própria: literal sinalado, passos axiom|resolve|weaken|copy, fecho DP em bitmask; sem reuso de `experimentos_disjuncao.py`); verifica v0 (prova original válida), `E_i ⊆ D_i`, `E_s = ⊥`, sub-refutação pura ≤|π| com folhas ∈ Λ_{i*} e `i*` = lado único insat · **run 29/11 (seed 20261128): 26.300 provas / 0 falhas** · **fix do passo (3) exercitado 773×** (variante ingênua falha = `reuse_terminal`, reproduz o achado (i) da auditoria) · **custo/literais máx 1,75 · médio ~1,2** (confirma (ii): ≤2,5, refuta `O(|π|²)` como cota real) · determinismo OK · referee r1: 2 defeitos do próprio fuzz corrigidos antes do run final (máscara taut 32 bits; hash CRLF) + limites B1–B5 declarados (não é prova; provas ≤ ~30 linhas; i* único) | **EXECUTADO — RECOMENDADO r1 (N2)** |
 | `EVOLUCAO_PROJETO.md` | **HISTÓRICO VIVO** | **ATUALIZAR A CADA PASSO** |
-| `ONDE_ESTAMOS_E_PROXIMOS_PASSOS.md` | Estado honesto (Level 0→4) + descobertas possíveis D1–D6 (13/10) + gaps | ATIVO (indexado em 19/11 pelo claims-lint) |
-| `09_EVOLUCAO_PERFIL_REFLEXAO_GERADORES.md` | **NÚCLEO: g^{a,b}, δ, 𝒢, ρ_b, RBT + §35–40** | **ATIVO** |
-| `08_PROGRAMA_INTERPRETABILIDADE_VS_GERADORES.md` | PPR, ≼_ppr, R1/R2, R3 aberto | ATIVO |
-| `10_EXPERIMENTO_GERADORES_FINITOS.md` | RBT=SIM, suffix0 (depois: vácuo) | EXECUTADO |
-| `11_PPR3_THETA_SUFFIX0.md` | suffix0 VÁCUO; CC-Θ aberta | EXECUTADO |
-| `12_NOTA_CURTA_POSICIONAMENTO_DELTA_RBT.md` | δ/RBT vs Pudlák/Krajíček; ρ_b vs P–W | NOTA |
-| **`13_EXPERIMENTO_SLOW_VS_FAST_DELTA.md`** | **RCS CONFIRMADA** | **EXECUTADO** |
-| **`14_R_RAMOS_RBT_PPR.md`** | **R_w design + testado (PPR-2)** | **TESTADO** |
-| **`15_FORMALIZACAO_LEAN_PR15.md`** | **Lean VERIFICADO (lake build limpo); lemma3=teorema (interface)** | **ATIVO** |
-| **`16_EXTENSAO_EXPERIMENTO13_RCS.md`** | **RCS ROBUSTA 4/4** | **EXECUTADO** |
-| **`17_R_RAMOS_PPR2_TESTE.md`** | **PPR-2 refinado 3/3 (cond. C)** | **EXECUTADO** |
-| **`18_R_W_E0_E3_PPR2.md`** | **R_w PPR-2 em E0–E3: 4/4 PASSA** | **EXECUTADO** |
-| **`19_PPR3_THETA_RAMOS.md`** | **Θ ramos: CC-Θ 32/32, polinomial** | **EXECUTADO** |
-| **`23_COND_B_RBT_EXPLICITO.md`** | **cond. (B) NÃO-VÁCIA: 10 disparos, PPR-2 20/20, CC-Θ 20/20** | **EXECUTADO** |
-| **`24_FOUNDATION_LEMMA3_ALLCOV.md`** | **lemma3 PROVADO; (C) ALL_COV ⇔ δ=0 (limiar maxκ)** | **EXECUTADO** |
-| **`25_FOUNDATION_INSTANCE_FP_DELTA.md`** | **Foundation instância Lemma3Hyp; PR7 comprimento vs δ SIM (modelo)** | **EXECUTADO** |
-| **`26_REVISAO_EXTERNA_PONTUAL.md`** | **Revisão externa: só banners/orig./esqueleto — sem redesenhar programa** | **EXECUTADO** |
-| **`27_TEOREMA_Q_GODEL2_BRIDGE_MO.md`** | **PR27: Q condicional; bridge δ; Gödel II rota A; FoundationBridge BUILD VERDE (0 sorry)** | **EXECUTADO** |
+| `ONDE_ESTAMOS_E_PROXIMOS_PASSOS.md` | Estado honesto (Level 0→4) + descobertas possíveis D1–D6 (13/10) + gaps | ATIVO (indexado em 19/11 pelo claims-lint) |
+
+| `09_EVOLUCAO_PERFIL_REFLEXAO_GERADORES.md` | **NÚCLEO: g^{a,b}, δ, 𝒢, ρ_b, RBT + §35–40** | **ATIVO** |
+
+| `08_PROGRAMA_INTERPRETABILIDADE_VS_GERADORES.md` | PPR, ≼_ppr, R1/R2, R3 aberto | ATIVO |
+
+| `10_EXPERIMENTO_GERADORES_FINITOS.md` | RBT=SIM, suffix0 (depois: vácuo) | EXECUTADO |
+
+| `11_PPR3_THETA_SUFFIX0.md` | suffix0 VÁCUO; CC-Θ aberta | EXECUTADO |
+
+| `12_NOTA_CURTA_POSICIONAMENTO_DELTA_RBT.md` | δ/RBT vs Pudlák/Krajíček; ρ_b vs P–W | NOTA |
+
+| **`13_EXPERIMENTO_SLOW_VS_FAST_DELTA.md`** | **RCS CONFIRMADA** | **EXECUTADO** |
+
+| **`14_R_RAMOS_RBT_PPR.md`** | **R_w design + testado (PPR-2)** | **TESTADO** |
+
+| **`15_FORMALIZACAO_LEAN_PR15.md`** | **Lean VERIFICADO (lake build limpo); lemma3=teorema (interface)** | **ATIVO** |
+
+| **`16_EXTENSAO_EXPERIMENTO13_RCS.md`** | **RCS ROBUSTA 4/4** | **EXECUTADO** |
+
+| **`17_R_RAMOS_PPR2_TESTE.md`** | **PPR-2 refinado 3/3 (cond. C)** | **EXECUTADO** |
+
+| **`18_R_W_E0_E3_PPR2.md`** | **R_w PPR-2 em E0–E3: 4/4 PASSA** | **EXECUTADO** |
+
+| **`19_PPR3_THETA_RAMOS.md`** | **Θ ramos: CC-Θ 32/32, polinomial** | **EXECUTADO** |
+
+| **`23_COND_B_RBT_EXPLICITO.md`** | **cond. (B) NÃO-VÁCIA: 10 disparos, PPR-2 20/20, CC-Θ 20/20** | **EXECUTADO** |
+
+| **`24_FOUNDATION_LEMMA3_ALLCOV.md`** | **lemma3 PROVADO; (C) ALL_COV ⇔ δ=0 (limiar maxκ)** | **EXECUTADO** |
+
+| **`25_FOUNDATION_INSTANCE_FP_DELTA.md`** | **Foundation instância Lemma3Hyp; PR7 comprimento vs δ SIM (modelo)** | **EXECUTADO** |
+
+| **`26_REVISAO_EXTERNA_PONTUAL.md`** | **Revisão externa: só banners/orig./esqueleto — sem redesenhar programa** | **EXECUTADO** |
+
+| **`27_TEOREMA_Q_GODEL2_BRIDGE_MO.md`** | **PR27: Q condicional; bridge δ; Gödel II rota A; FoundationBridge BUILD VERDE (0 sorry)** | **EXECUTADO** |
+
 | **`27_MATHOVERFLOW_PERGUNTA.md`** | **Rascunho MO (EN) — NÃO publicado sem confirmação** | **RASCUNHO** |
 | **`28_PONTE_PROVA_FRACTAL_D4.md`** (+ `_referee.md`) | **D4′ v1: ponte prova→fractal — 188 UNSAT reais (Cadical195 DRAT + Z3); D_H separa `php` (4/4 IC95 exclui0, raw+log1p) = regime de crescimento; refutada leitura "dura=mais fractal"; H_C2 deferido** | **EXECUTADO — RECOMENDADO r1** |
 | **`29_PONTE_PROVA_FRACTAL_D4V2.md`** (+ `_referee.md`) | **D4′ v2+r2: comprimentos MÍNIMOS canônicos (minref) vs DRAT pareado, famílias n≤6 (controle do regime), 12 testes a priori — H_C3/H_C4 sem separação; r2: BCa+TOST+MDE80 → equivalência ±0,20=6/6 (±0,10 inacessível, MDE≈0,19), exclusão r1 → INCOERENTE, BCa não resolve saturação (8/81), pista boxdim 2/3; 7º/8º bugs (tau invertido; seed não-determinístico)** | **EXECUTADO (2 rodadas) — RECOMENDADO r2** |
@@ -80,57 +116,99 @@ em Core; rascunho MO (não postado)
 | **`32_PONTE_PROVA_FRACTAL_D4V5.md`** (+ `_referee.md`) | **D4′ v5/r5: `saltos` PRIMÁRIO — H_D1 CONFIRMADA 3/3 Bonferroni (3ª rodada: r3→r4→r5, magnitude 0,08–0,19, ICs sobrepostos); método de IC novo SELECIONADO PELA CALIBRAÇÃO (percentil+estratificado: tipo-I 0,075 vs BCa 0,325; S4–S6 pré-run) — H_D3 incidência real 4,4% (r4:33%), z0 extremos 61→12, degenerados 16→2, head-to-head bloco8 4/9 bloqueado vs primário 0/9; H_D2 PARCIAL 5/6 (eq±0,05 certificada, pista (d) e fonte (f) limpas pela 1ª vez, (a) sem efeito 3ª vez); H_D4 ATINGIDO 6/6 (MDE 0,014–0,052); regra 2 níveis (ramo concordante 0 ocorrências); 2 bugs de plumbing pós-pré-reg + smoke test; n=512 disjunto r2–r4** | **EXECUTADO — RECOMENDADO r5** |
 | **`33_PONTE_PROVA_FRACTAL_D4V6.md`** (+ `_referee.md`) | **D4′ v6/r6 CONSOLIDAÇÃO: estratos EXATOS do `relinc` (transformação recalculada por réplica) — H_E1 PARCIAL (5/45→2/45, todos os5 originais resolvidos) + H_F3 CONFIRMADA (1/45 em dado novo); H_F1 saltos **CONFIRMADA 3/3 na4ª rodada** com (b) salvo pelo ramo concordante **pela1ª vez em dado real** (flag visível) + H_F1b Cochran Q **SEM HETEROGENEIDADE** (p=0,13–0,71, sem tendência em4 rodadas); H_F2 boxdim **CONFIRMADA 6/6** (5/6 teriam sido bloqueados pelo método r4); H_F4 DISPAROU 4× (ramo mantido); H_F5 **6/6** (MDE 0,014–0,042); z0 extremos 12→28 (monitoramento); S7 smoke em toda execução; n=512 disjunto r2–r5** | **EXECUTADO — RECOMENDADO r6** |
 | **`34_TAU_KUP_MINREF.md`** (+ `_referee.md`) | **τ k↑ (pendência original do D4′): `minref_deep` estende o minref para n>6** (pools de profundidade `d≤t`, pares deduplicados, propriedade17/17) — **EXECUTADO (396/396,26/11)**: **H_t1 CONFIRMADA 118/132 = 89,4%** (n=7 exato dentro de max_aux=6M) · **H_t2 REFUTADA (0/2) pela regra — leitura obrigatória dupla: contrastes INCONCLUSIVOS (MDE 0,53/0,59; censura 0/11/58%; peso em k3−k2 = −0,243 [−0,606,+0,135])** · **ASSERT 0/396** · médias minref **planas** 6,95/6,71/6,82 vs **drat crescente** 8,74/10,18/11,31 → **lacuna1,79→3,47→4,49 = (P) descritivo, candidata (C) não-claim** · fronteira %exato 100/89/42 · erratum anotação pré-reg ("96/16-32"→396/132) · patch `saturation` mid-run invariante (3 camadas) · CSV sha `f5d51c57…` | **EXECUTADO — R1 aprovado com4 condições de redação** |
-| **`35_SERIES_EM_B.md`** (+ `_referee.md`) | **séries em b (índice lex de b para σ fixo — a série ordinal do D4′, docs 28 §7.3 / 29 §3 "com minref") — EXECUTADO (904/904,27/11):** gerador `gen_tau_at_b` (namespace `tau_b`, DISJ) · grade k=2,w=5 (n=7, T=28-30) × σ 6000..6031 (S=32), max_aux=6M · **H_b1 CONFIRMADA (16/32 σ's utilizáveis)** · **H_b2 CONFIRMADA: média D=acf₁(real)−média₁₀₀₀ acf₁(permutações) = −0,243 [−0,365;−0,109] percentil, BCa [−0,354;−0,095] concordante, dirn=−1, n=16, MDE 0,183, z0 0,05 — minref(lex b) ANTI-PERSISTENTE (14/16 σ's no sinal)** · **3 condições do referee: escopo "σ's sem minref≥8" na claim + caveat direção (sonda única) + nota de poder/outlier** · H_b3 **candidata (C)**: D_minref −0,23 vs D_drat **+0,80** (polaridades opostas; sem verbo confirmatório) · ASSERT 0/904 · S3 pego degeneração `saltos`→acf₁ pré-commit · crash0xC0000005 contido (507→904) · CSV sha `50ecd215…` | **EXECUTADO — R1 aprovado com4 condições de redação** |
+| **`35_SERIES_EM_B.md`** (+ `_referee.md`) | **séries em b (índice lex de b para σ fixo — a série ordinal do D4′, docs 28 §7.3 / 29 §3 "com minref") — EXECUTADO (904/904,27/11):** gerador `gen_tau_at_b` (namespace `tau_b`, DISJ) · grade k=2,w=5 (n=7, T=28-30) × σ 6000..6031 (S=32), max_aux=6M · **H_b1 CONFIRMADA (16/32 σ's utilizáveis)** · **H_b2 CONFIRMADA: média D=acf₁(real)−média₁₀₀₀ acf₁(permutações) = −0,243 [−0,365;−0,109] percentil, BCa [−0,354;−0,095] concordante, dirn=−1, n=16, MDE 0,183, z0 0,05 — minref(lex b) ANTI-PERSISTENTE (14/16 σ's no sinal)** · **3 condições do referee: escopo "σ's sem minref≥8" na claim + caveat direção (sonda única) + nota de poder/outlier** · H_b3 **candidata (C)**: D_minref −0,23 vs D_drat **+0,80** (polaridades opostas; sem verbo confirmatório) · ASSERT 0/904 · S3 pego degeneração `saltos`→acf₁ pré-commit · crash0xC0000005 contido (507→904) · CSV sha `50ecd215…` | **EXECUTADO — R1 aprovado com4 condições de redação** |
+
 | **`36_HB3_T2_PREREG.md`** (+ `_referee.md`) | **T2 — H_b3 confirmatória + replicação H_b2 em grade NOVA (σ 6032..6071, S=40, DISJ; pré-registro C1: hipóteses/portões/seeds `20261201`/teto fixados antes de qualquer execução; ~~teto 20 h wall~~ **AMENDMENT 1 (02/12, aprovado pelo autor): teto 60 h de TEMPO ATIVO** — sleep ≈7 h não conta, relógio ajustado no resume inválida tempos de σ do log)** — **EXECUTADO 03/12 (exit 0 após 2 exit-1 transientes externos; checkpoint 0 linhas perdidas; 40/40 σ's, 1.128 linhas, ASSERT 0, 31/40 σ's CENSURADOS = 78%)**: **H_b1T2 gate NÃO ATINGIDO (8/40 utilizáveis)** · **H_b3 PRIMARIA = SEM_DADOS (5/8 pares < gate; `dado=null`, α intacto) — teste confirmatório NÃO rodou, H_b3 segue (C) SEM VEREDITO** · H_b2R SEM_DADOS (n=8; 7/8 D<0 descritivo) · pares 5/8 = 62,5% ≈ taxa T1 do caveat 3 (6034/6037/6061 sem série drat completa) · **descritivo: 5/5 Δ>0 (+0,94…+1,59) — proibido verbo confirmatório** · **lição de desenho p/ T3: censura 78% inviabilizou os gates → cap maior/levezar/S≥60 em pré-registro NOVO** · referee R1: APROVADO c/ 5 condições de redação (C1–C5) · CSV sha `978775a9…` + JSON | **EXECUTADO — R1 aprovado c/ 5 condições** |
 | **`37_GRAY_PREREG.md`** (+ `_referee.md`) | **série em b sob índice de GRAY (reindexação pura das 904 medições da T1 — 0 instâncias novas; pré-registro C1)** — resposta ao item §6.2 do doc 35: anti-persistência é do lex ou de `b` em si? — **EXECUTADO (02/12, exit 0, 1,0 s): H_g1 CONFIRMADA (OK) — D_gray = −0,175 [−0,239;−0,114] percentil, BCa [−0,240;−0,119] concordante, dirn=−1, n=16, MDE 0,086, z0 −0,020, 15/16 no sinal — anti-persistência NÃO é artefato do lex, é inerente a `b` (atenuada pelas lacunas 2–4/σ = 32−T, conservadora)** · H_g2 descritiva: polaridade Gray +0,981 (lex +1,021), pareado +0,067 · erratum pré-run `inv_gray`→`gray` pego pelo selftest ANTES dos dados · população 16/16 = fixada (exit3 não disparou; **herança da regra A1 da T1: são os σ's sem instância minref≥8 — C3 conferida nesta revisão**) · CSV sha `7a7d196e…` | **EXECUTADO — R1 aprovado com 5 condições de redação** |
-| `00/02/04/05`, `support/*`, `paper2` | **PR26: REJEITADO + novidade provisória + pseudocódigo** | **CORRIGIDO** |
-| `01/06/03` | **PR12: banners REJEITADO/histórico** | **CORRIGIDO** |
-| Scripts | exp10, ppr3, reimpl, slow_vs_fast, **_ext**, test_Rw, **_E0E3**, **ppr3_ramos**, **_RBT_B**, **_allcov**, **fp_length_vs_delta** | SCRIPTS |
-| `lean4/Gothic_Generators/Core.lean` | **VERIFICADO `lake build` (0 sorry, 0 axiom; lemma3=teorema)**; Lean 4.34.0 | **OK** |
-| `lean4/Gothic_Generators/FoundationInstance.lean` | **moved → `FoundationBridge/`** | **OK** |
-| **`FoundationBridge/`** | **instância Foundation isolada; 0 sorry no fonte; `GodelSecond` rota A** | **OK (build Mathlib pendente)** |
-| `lean-toolchain`, `lakefile.toml` | Toolchain Lean 4.34 + Lake | **OK** |
-
-### CAMPANHA DD_P (Krajíček 2025, arXiv:2506.20221) — pasta `krajicek_ddp/`
-
-| Arquivo | Conteúdo | Status |
-|---------|----------|--------|
-| **`krajicek_ddp/RELATORIO_CONSOLIDADO.md`** | **Consolidação de TUDO (rodadas A–M)** | **ATIVO** |
-| `krajicek_ddp/CONTEXTO_COMUM.md` | Contexto centralizado (estado das frentes 11/10) | **ATIVO** |
-| `krajicek_ddp/A_teoremas_exatos.md` | Teoremas exatos do artigo (L21–22, L190/375, L341, L442, L513–518) | VERIFICADO |
-| `krajicek_ddp/B_lean_relatorio.md` + `lean4/Gothic_Generators/DDP.lean` | `DD_P` em Lean 4 — **compila** (2 `sorry`s permanentes) | **OK** |
-| `krajicek_ddp/C_disjuncao_viavel.md` | **`DD_Res ∈ P`** + refutação pura ≤ \|π\|; 3000/3000 exp. | **RECOMENDADO** |
-| `krajicek_ddp/D_geradores_consequencias.md` | NW/[8] reconstruído; `(K)⟹(ST)`; Lema 2 | VERIFICADO |
-| `krajicek_ddp/E_ataque_problema21.md` | Decomposição E1–E5 do passo (5); ponto frágil | VERIFICADO |
-| `krajicek_ddp/F1_verificacao_passo7.md` (+ **`F1_REVISAO_2026-11-29.md`**) | Texto **verbatim** em v4 e v5/LMCS ✓ (referee 10/10); **leitura de lacuna RECLASSIFICADA (29/11, pós-auditoria): passo (5) VÁLIDO** — `L_PV`-structure ⟹ `Log(M*)⊆M*`, `m≤|α|`, `i₀∈Log(M′)` (autor); ressalvas (C) r1–r3 | **RECOMENDADO — status (i) com ressalva** |
-| `krajicek_ddp/F2_versao_finita.md` / `F3_...` | Lema de suficiência finita; obstáculos O1–O8 | RECOMENDADO |
-| `krajicek_ddp/G1_log_forcing.md` | **`Log(M[G])=Log(M)`**; **`(F-b')` refutado** (Thm 4.3) | RECOMENDADO |
-| `krajicek_ddp/G2_semente_Fsent.md` | **Obstrução ZFC** (Thm 2.1); correção `2.1→(F-sent)` | RECOMENDADO |
-| `krajicek_ddp/H1_colecao_refutacao.md` | **Thm 1.1 "no-G"**; redução (A)/(B) | RECOMENDADO |
-| `krajicek_ddp/I1_Qcompactness_ultrapoderes.md` | Ultrapoderes fora de `S`; B.1 (nenhuma instância padrão); venue `M_0⊨S` viva | **RECOMENDADO (v5)** |
-| `krajicek_ddp/J1_Qcompactness_M0.md` | **Teorema K**; K.2 (`T_PV+BB+(S2)(S3)(S4)` inconsistente); `(Hjoint)`; J.6 | **RECOMENDADO (v4)** |
-| `krajicek_ddp/J2_ponto_fixo.md` | **K-FP′**; J.6-a′; semântica `τ_N` aberta | **RECOMENDADO (v3)** |
-| `krajicek_ddp/L1_phi_insatisfativel.md` | **L.1** (`T_PV+(S4)⊢∀rφ(r)`); **L.3′** (C.3 negativa); L.3a; L.4; **dicotomia §2 — rodada 4 FINAL 03/12 (C1–C6): convenção forte definida, cadeia T1/T2 escrita** | **RECOMENDADO (v4; dicotomia fechada como referee — (P)+(A) CONDICIONAL a T1∧T2)** |
-| `krajicek_ddp/M_canto_adversarial.md` | **M.0–M.5**: `m` não-padrão; **`C_{N_s}≡⊥`** — adversarial `(C)` decidido | **RECOMENDADO (v4)** |
-| `krajicek_ddp/N1_refutacao_interna_CN_s.md` | **N.1**: refutação interna de `{C_{N_s}}` ⟺ `EF⊢Taut(α)` interna; N.2 dicotomia (C1′); N.3 R-α/R-β | **RECOMENDADO (v3)** |
-| **`krajicek_ddp/NOTA_EDITORIAL_Krajicek.md`** | **Nota a Krajíček (errata + dicotomia + perguntas + carta EN)** | **RASCUNHO — aguardando autor** |
+| `00/02/04/05`, `support/*`, `paper2` | **PR26: REJEITADO + novidade provisória + pseudocódigo** | **CORRIGIDO** |
+
+| `01/06/03` | **PR12: banners REJEITADO/histórico** | **CORRIGIDO** |
+
+| Scripts | exp10, ppr3, reimpl, slow_vs_fast, **_ext**, test_Rw, **_E0E3**, **ppr3_ramos**, **_RBT_B**, **_allcov**, **fp_length_vs_delta** | SCRIPTS |
+
+| `lean4/Gothic_Generators/Core.lean` | **VERIFICADO `lake build` (0 sorry, 0 axiom; lemma3=teorema)**; Lean 4.34.0 | **OK** |
+
+| `lean4/Gothic_Generators/FoundationInstance.lean` | **moved → `FoundationBridge/`** | **OK** |
+
+| **`FoundationBridge/`** | **instância Foundation isolada; 0 sorry no fonte; `GodelSecond` rota A** | **OK (build Mathlib pendente)** |
+
+| `lean-toolchain`, `lakefile.toml` | Toolchain Lean 4.34 + Lake | **OK** |
+
+
+
+### CAMPANHA DD_P (Krajíček 2025, arXiv:2506.20221) — pasta `krajicek_ddp/`
+
+
+
+| Arquivo | Conteúdo | Status |
+
+|---------|----------|--------|
+
+| **`krajicek_ddp/RELATORIO_CONSOLIDADO.md`** | **Consolidação de TUDO (rodadas A–M)** | **ATIVO** |
+
+| `krajicek_ddp/CONTEXTO_COMUM.md` | Contexto centralizado (estado das frentes 11/10) | **ATIVO** |
+
+| `krajicek_ddp/A_teoremas_exatos.md` | Teoremas exatos do artigo (L21–22, L190/375, L341, L442, L513–518) | VERIFICADO |
+
+| `krajicek_ddp/B_lean_relatorio.md` + `lean4/Gothic_Generators/DDP.lean` | `DD_P` em Lean 4 — **compila** (2 `sorry`s permanentes) | **OK** |
+
+| `krajicek_ddp/C_disjuncao_viavel.md` | **`DD_Res ∈ P`** + refutação pura ≤ \|π\|; 3000/3000 exp. | **RECOMENDADO** |
+
+| `krajicek_ddp/D_geradores_consequencias.md` | NW/[8] reconstruído; `(K)⟹(ST)`; Lema 2 | VERIFICADO |
+
+| `krajicek_ddp/E_ataque_problema21.md` | Decomposição E1–E5 do passo (5); ponto frágil | VERIFICADO |
+
+| `krajicek_ddp/F1_verificacao_passo7.md` (+ **`F1_REVISAO_2026-11-29.md`**) | Texto **verbatim** em v4 e v5/LMCS ✓ (referee 10/10); **leitura de lacuna RECLASSIFICADA (29/11, pós-auditoria): passo (5) VÁLIDO** — `L_PV`-structure ⟹ `Log(M*)⊆M*`, `m≤|α|`, `i₀∈Log(M′)` (autor); ressalvas (C) r1–r3 | **RECOMENDADO — status (i) com ressalva** |
+
+| `krajicek_ddp/F2_versao_finita.md` / `F3_...` | Lema de suficiência finita; obstáculos O1–O8 | RECOMENDADO |
+
+| `krajicek_ddp/G1_log_forcing.md` | **`Log(M[G])=Log(M)`**; **`(F-b')` refutado** (Thm 4.3) | RECOMENDADO |
+
+| `krajicek_ddp/G2_semente_Fsent.md` | **Obstrução ZFC** (Thm 2.1); correção `2.1→(F-sent)` | RECOMENDADO |
+
+| `krajicek_ddp/H1_colecao_refutacao.md` | **Thm 1.1 "no-G"**; redução (A)/(B) | RECOMENDADO |
+
+| `krajicek_ddp/I1_Qcompactness_ultrapoderes.md` | Ultrapoderes fora de `S`; B.1 (nenhuma instância padrão); venue `M_0⊨S` viva | **RECOMENDADO (v5)** |
+
+| `krajicek_ddp/J1_Qcompactness_M0.md` | **Teorema K**; K.2 (`T_PV+BB+(S2)(S3)(S4)` inconsistente); `(Hjoint)`; J.6 | **RECOMENDADO (v4)** |
+
+| `krajicek_ddp/J2_ponto_fixo.md` | **K-FP′**; J.6-a′; semântica `τ_N` aberta | **RECOMENDADO (v3)** |
+
+| `krajicek_ddp/L1_phi_insatisfativel.md` | **L.1** (`T_PV+(S4)⊢∀rφ(r)`); **L.3′** (C.3 negativa); L.3a; L.4; **dicotomia §2 — rodada 4 FINAL 03/12 (C1–C6): convenção forte definida, cadeia T1/T2 escrita** | **RECOMENDADO (v4; dicotomia fechada como referee — (P)+(A) CONDICIONAL a T1∧T2)** |
+
+| `krajicek_ddp/M_canto_adversarial.md` | **M.0–M.5**: `m` não-padrão; **`C_{N_s}≡⊥`** — adversarial `(C)` decidido | **RECOMENDADO (v4)** |
+
+| `krajicek_ddp/N1_refutacao_interna_CN_s.md` | **N.1**: refutação interna de `{C_{N_s}}` ⟺ `EF⊢Taut(α)` interna; N.2 dicotomia (C1′); N.3 R-α/R-β | **RECOMENDADO (v3)** |
+
+| **`krajicek_ddp/NOTA_EDITORIAL_Krajicek.md`** | **Nota a Krajíček (errata + dicotomia + perguntas + carta EN)** | **RASCUNHO — aguardando autor** |
+
 | `krajicek_ddp/*_referee.md` | Referees hostile preservados (F–N, NOTA, L1, J1, J2, I1, H1, G2) | AUDIT |
 | **`krajicek_ddp/PROSA_VS_LEAN_piloto_referee.md`** | **Piloto prosa×Lean sobre §9.1 + dossiê `DD_Res ∈ P`**: 9 achados (F1–F9) — `sorry` 628:8/690:8 = warning real do Lean ✓ · Lean não contém Teorema 4.3 ✓ · **`3000/3000` reproduzido byte a byte** ✓ · 3 omissões do rótulo "verbatim" **CORRIGIDAS** em §A.1 · nota de custo `O(\|Π\|²+\|Π\|·m)` adicionada à fonte §2.3 · guardas P5/P6 da regra §9.1 verdes | **EXECUTADO — RECOMENDADO r1** |
 | **`krajicek_ddp/PROSA_VS_LEAN_r2_frentes_G-N_referee.md`** | **r2 sobre as 13 frentes (§B)**: R2-1 linha **H1** com cross-ref desatualizado (§1.3 ≠ "convenção de abertas") **CORRIGIDA** · R2-2 ponteiro v5 adicionado à linha F1 · R2-3 "(N1 §0.3)" · rodadas §D.2 5/5/3/2 confirmadas (4/4) · G1/G2/I1/J1/J2/L1/M/N2/C2/Q2 marcadores confirmados · **P7+P8 codificados; r2 limpo → PROMOVIDO AO CI** | **EXECUTADO — RECOMENDADO r2** |
 | **`krajicek_ddp/PROSA_VS_LEAN_r3_p3b_E_Q24_referee.md`** | **r3**: **P3b diff normalizado completo** dos 3 quotes A.1 × fonte (sanidade do extrator auto-testada: 385/332/425 chars, iguais) **fecha a objeção R3 de r1** · P7 → **15 entradas** (+E `E1–E5`/`passo (5)`/`frágil`; +Q2.4 `Pudlák`/`i-RFN`/`K19`/`(C)` + referee obrigatório) · **P4 --replay confere 5 taxas + médias** (fecha R4) · **r3 limpo, exit 0** | **EXECUTADO — RECOMENDADO r3** |
 | **`krajicek_ddp/PROSA_VS_LEAN_r4_fonte_primaria_referee.md`** | **r4 com FONTE PRIMÁRIA**: HTML do arXiv v5 baixado (`fontes/arxiv_2506.20221v5.html`, 158.449 bytes, sha256 `E7282222…FC49`) → o artigo escreve **`i_o` (letra `o`)** na lacuna → transcrição de `A_teoremas_exatos.md` **CORRIGIDA com nota *sic*** · linha F1 confirmada contra a v5 (Theorem 3, eqs (7)/(8), lacuna presente) → nota no §B · cross-ref §9.2 "`§7.6`" (inexistente) → **§7 item 6** · **P3c (fragmento × 3 fontes) + P9 (4 condicionais τ_N + 3 terminologias) codificados; r4 limpo, exit 0** | **EXECUTADO — RECOMENDADO r4** |
 | **`krajicek_ddp/PROSA_VS_LEAN_r5_arxiv_v4_referee.md`** | **r5 fecha B1**: HTML da **v4** salvo (`fontes/arxiv_2506.20221v4.html`, sha256 `C1781BE1…C63E`) → **lacuna presente nas DUAS versões** (texto idêntico `But by (7) io… already in M*`) · `Theorem 4` só na v4 × `Theorem 3` só na v5 = **renumeração confirmada com fonte primária** · coluna "O que o auditor checa" da linha F1 virou **RESPONDIDO** · **P10 codificado (normalização sem espaços p/ dupla renderização MathML); r5 limpo, P1–P10 exit 0** | **EXECUTADO — RECOMENDADO r5** |
-| **`krajicek_ddp/NOVAS_REFERENCIAS_2026_referee.md`** | **A1 (da varredura web)**: +4 referências — `[Kra26-fdp]` arXiv:2604.04830 (Krajíček, *Failure of the strong FDP*, out/2026) e `[RWZ26]` Ren–Wang–Zhong ITCS 2026 em `C_disjuncao` §9; `[Kra26-zk]` arXiv:2607.13540 (ZK efetiva) e `[RWZ26]` em `D_geradores` §8 — **corpos intocados**; verificação por varredura do HTML (`_verify_refs.py`): **nenhum dos dois cita `DD_P`/2506.20221 nem discute Resolução/enfraquecimento** → escopo do Lema 4.1 segue sem cobertura (prior-art via `letters` pendente, §A.3) | **EXECUTADO — RECOMENDADO r1** |
-
-### Papers e Conjecturas
-
-| Arquivo | Conteúdo | Status |
-|---------|----------|--------|
-| `papers/paper1_barreira_interpretabilidade.md` | "Barateando a Diagonalização" | Nota exploratória |
+| **`krajicek_ddp/NOVAS_REFERENCIAS_2026_referee.md`** | **A1 (da varredura web)**: +4 referências — `[Kra26-fdp]` arXiv:2604.04830 (Krajíček, *Failure of the strong FDP*, out/2026) e `[RWZ26]` Ren–Wang–Zhong ITCS 2026 em `C_disjuncao` §9; `[Kra26-zk]` arXiv:2607.13540 (ZK efetiva) e `[RWZ26]` em `D_geradores` §8 — **corpos intocados**; verificação por varredura do HTML (`_verify_refs.py`): **nenhum dos dois cita `DD_P`/2506.20221 nem discute Resolução/enfraquecimento** → escopo do Lema 4.1 segue sem cobertura (prior-art via `letters` pendente, §A.3) | **EXECUTADO — RECOMENDADO r1** |
+
+
+
+### Papers e Conjecturas
+
+
+
+| Arquivo | Conteúdo | Status |
+
+|---------|----------|--------|
+
+| `papers/paper1_barreira_interpretabilidade.md` | "Barateando a Diagonalização" | Nota exploratória |
+
 | `papers/paper2_hierarquia_ordinal.md` | Hierarquia ordinal e consistência lenta | Nota exploratória |
-| **`paper_overleaf/main.tex`** (+ `LEIA_ME.md`) | **Paper em português p/ Overleaf**: *Disjunção viável para resolução em tempo linear* — Lema 4.1 (recorte c/ representante `r(·)`), Lema 4.2 (pureza), **Teorema 4.3 `DD_Res ∈ P`** (`O(‖Π‖+‖Λ‖)` sem fator `m`, sub-prova ≤ `|Π|`), Corolário 4.4, FDP `p(t)=t`; verificação 3.000/3.000 + fuzz 26.300/0 (seed 20261128); §7 = limites honestos (sem lower bound, sem P≠NP, DD_P aberto, 2ª via auditoria pendente); **compilado localmente (MiKTeX pdfLaTeX): 6 páginas, 0 erros** | **VERSÃO DE TRABALHO — não submetido; não é peer review** |
-| `CONJECTURA_FP_K.md` | FP-K | **PERGUNTA DE PESQUISA** (rebaixada; ver 09 §18 para versão δ) |
-| `07_pontos_fixos_incompletude.md` | Parte 2: pontos fixos, física | Teoremas+analogias+conjecturas separados |
+| **`paper_overleaf/main.tex`** (+ `LEIA_ME.md`) | **Paper em português p/ Overleaf**: *Disjunção viável para resolução em tempo linear* — Lema 4.1 (recorte c/ representante `r(·)`), Lema 4.2 (pureza), **Teorema 4.3 `DD_Res ∈ P`** (`O(‖Π‖+‖Λ‖)` sem fator `m`, sub-prova ≤ `|Π|`), Corolário 4.4, FDP `p(t)=t`; verificação 3.000/3.000 + fuzz 26.300/0 (seed 20261128); §7 = limites honestos (sem lower bound, sem P≠NP, DD_P aberto, 2ª via auditoria pendente); **compilado localmente (MiKTeX pdfLaTeX): 6 páginas, 0 erros** | **VERSÃO DE TRABALHO — não submetido; não é peer review** |
+
+| `CONJECTURA_FP_K.md` | FP-K | **PERGUNTA DE PESQUISA** (rebaixada; ver 09 §18 para versão δ) |
+
+| `07_pontos_fixos_incompletude.md` | Parte 2: pontos fixos, física | Teoremas+analogias+conjecturas separados |
+
 | `CONTINUIDADE_PESQUISA.md` | Documento de continuidade | Atualizado |
 
 ### Estudos de Fontes Externas
@@ -158,103 +236,199 @@ em Core; rascunho MO (não postado)
 | **`openai_math/PREPRINTS_FAMILIA_379.md`** (+ 4 PDFs/READMEs, `doc379.md`, 3 arquivos Lean de entrada, textos extraídos, em `preprints/`) | **Análise do paper `Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors` (24/11) = BASE da família 379** (7 manuscripts do `openai/math`): pertinência **ALTA** nos irmãos — **`Paths-trees-and-grids` = claim VP≠VNP** + VF⊊VBP⊊VP⊊VNP (state sum n^{Ω((log n)^{1/12)})}, borda) e **`Circuit-lower-bounds-Hamiltonian-cycle-and-permanent`** = LB exp(c(log N)²/(loglog N)²) para HCN (todo corpo) e permanente (**fora car. 2** — exclusão porque *"in characteristic two the permanent coincides with the determinant"*, (A)) — prior art/contexto do **`L-gct-026`** (cadeia Mignon–Ressayre→Cai–Chen–Li→GCT citada no related work) · **O4 (varredura 27/11) RESPONDIDO**: fidelidade **parcial** — Lean confirma qualitativa (`Standalone.vp_ne_vnp`, `strict_inclusions`, `corollary12`; sem sorry/axiom nos de entrada), quantitativa dos papers **não formalizada** (doc379) · **nenhum efeito em P vs NP / DD_P / L2→L3** (declarado) · escopo formal `doc379.md` = modelo p/ §A.3 · **(A)-nc** (preprint sem peer review; não compilamos o repo deles — referee §6 R2) | **EXECUTADO — RECOMENDADO r1** |
 | **`openai_math/VARREDURA_2026-11-27.md`** (+ `README/CONTENTS/formalization.yaml/history`, `fidelity-table.csv` do MathVet) | **Varredura de `github.com/openai/math`** (730 manuscritos gerados por IA + Lean): triagem dirigida = **ZERO** proof complexity/aritmética limitada/Gödel/Krajíček (nosso eixo segue exclusivo) · relevantes: **#108 claim cúbico perm-det = FONTE CONFIRMADA do `L-gct-026`** (registro do lemma declara "manuscript of 24 Sep 2026 cited by arXiv:2610.40484" → citação literal aponta p/ `openai/math` #108; MathVet `full`, Comparator) · #112 depth-3 2^{ω(√n)} · #378 **ETH falso** (grupo Impagliazzo–Paturi–Williams examinando; E^NP, não resolve `L-clb-036`) · #379 (24/11) VP≠VNP+Hamiltoniano aritmético (fidelidade pendente) · `ten-proofs` Permanent.lean · **metodologia a copiar**: Comparator (challenge+3 axiomas) e **MathVet fidelity table/protocolo pré-registrado** = modelo p/ auditoria `DD_Res` (§A.3) · evidências: `lemma_L-gct-026.json`, `arxiv_2610.40484.html` | **EXECUTADO — RECOMENDADO r1 (loop confirmado r2)** |
 | **`varredura_web/VARREDURA_WEB_2026-11-27.md`** | **Varredura web profunda (fontes primárias, fases P1–P7)**: alvo = **v5 última, LMCS publicado 06/05/2026, sem corrigenda, sem discussão pública da lacuna** (erratum ① segue único) · prior art FDP: **`arXiv:2604.04830` Krajíček "Failure of the strong FDP" (out/2026) = NOVO p/ nós** + `2607.13540` ZK efetiva + `2606.13367`/`2609.35927` (Pap26 já nosso ✓) · D4′: nicho "fractal de provas" **vazio**, mas citar linha **point-to-set/Lutz–Mayordomo–Nies** · **INI Cambridge LFC (set–dez/2026, Buss+Krajíček organizando; Pudlák DVF; LFCW03 30/11–04/12; talks "ETH is False", Range Avoidance/Ren, Forcing RG)** = audiência/autor p/ erratum e contexto vivo · caveats: S2 429 + OpenAlex com DOI mal-attached (citações pendentes) | **EXECUTADO — RECOMENDADO r1** |
-| **`caos_lyapunov/`** (+ `referee_integracao_caos_lyapunov.md`) | **Extração da linha irmã de sistemas dinâmicos (3 repos públicos do autor, HEADs 15/10, auditados 28/11 — builds/testes executados):** `Indecidibilidade-Caos` (`bbc43c7`; ✅ `lake build` 7 jobs + `pytest` 26/26 reproduzidos) = **H1 do proxy de Kolmogorov REFUTADA** (fronteira `z²+c` 0,140 vs 3,766 bits/símbolo → consistente **Braverman–Yampolsky**) + **E5 redução halting→bacia 7/7** (Moore 1990, (A)) + **`indecidivel_por_reducao_turing` (T1) provado no kernel = lema (P) da vertente, reaproveitável na linha Gödel** + `MATH_CODE_MAP` (padrão mat↔código↔teste, referência p/ `FERRAMENTAS.md` após checar sobreposição) · `Lyapunov-Aritmetica-Limitada` (`d5bcb00`) = F2/C1/M1 provados, mas **flags r1: `S2.lean`+`Complementar.lean` NÃO compilam (fora do `lakefile` — build verde enganoso; "S2 compila" = falso); axioma `S12_collection` trivial (falta `∀x≤m`) → "H1 teorema em S²₂" REJEITADO; `corr(grau,DRAT)=0,00` É ESTRUTURAL (180 pts = 30 instâncias ×6; `drat_linhas` vem do glucose sobre o CNF, certificado nunca entra na medição) → NÃO citar; e5: grau≡família + `expoente` mislabeled** · `Órbitas` (`a93a109`) = **stub descartado** (`Ponte.lean` corrompido: 65 `\n` literais, `teorema`, H2/H3 por `trivial`) · **(C) condicionada:** família Tseitin de órbitas (divisores próprios) como benchmark UNSAT/DRAT paralelo ao `php` (exige reimplementação sem glucose de caminho fixo + fronteira N primo/composto + brute-force n≤4) · **uso: contexto (A)-nc n=30 p/ "instância domina prova" (não é evidência do doc 34 — B2); caveat D4′: proxy cego = mesma armadilha que refutou H1** · credenciais varridas = limpo (histórico `--depth 1` não auditado) | **EXECUTADO — RECOMENDADO r1** |
-
-### Documentos de Apoio (em `support/`) — CONTÊM AFIRMAÇÕES DESATUALIZADAS/REJEITADAS
-
-| Arquivo | Status |
-|---------|--------|
-| `00_avaliacao_novelidade.md` | Parcialmente válido |
-| `01_framework_estendido.md` | **DESCARTADO** (framework anterior) |
-| `02_teoremas_principais.md` | **REJEITADO** (Teoremas 4-6 não provados — auditoria 22/09/2026) |
-| `03_meta_complexidade_aplicacoes.md` | **DESCARTADO** (especulativo) |
-| `04_questoes_abertas_referencias.md` | Desatualizado (Q1 usa premissa rejeitada) |
-| `05_verificacao_lean4.md` | Plano Lean 4 ainda útil (não certifica T4-6) |
-
-### Documentos Originais (raiz) — DESATUALIZADOS
-
-| Arquivo | Status |
-|---------|--------|
-| `goedel_complexity_paper_pnp.md` | **DESCARTADO** (Teorema 1 inválido) |
-| `06_paper2_hierarquia_ordinal.md` | Substituído por `papers/paper2_...` |
-| `goedel_complexity_original_contributions.md` | Desatualizado |
-
----
-
-## Status dos Resultados (versão honesta)
-
-### TEOREMAS (provados, na literatura ou elementares)
-
-| # | Resultado | Status | Fonte |
-|---|-----------|--------|-------|
-| T1 | Completude da lógica proposicional | PROVADO | Clássico |
-| T2 | Proposição 1: pontos fixos ↔ status lógico | PROVADO | Elementar, novo |
-| T3 | Proposição 2: distribuições invariantes (caso finito) | PROVADO | Deutsch (1991) |
-| T4 | Proposição 3: Fix(f) ≠ ∅ ≡ problema da parada | PROVADO | Elementar, novo |
-| T5 | Choquet-Bruhat–Geroch (1969) | PROVADO | Clássico |
-| T6 | Markov (1958): homeomorfismo indecidível (dim ≥ 4) | PROVADO | Clássico |
-| T7 | Tarski: geometria real decidível | PROVADO | Clássico |
-| T8 | Corolário Gödel–Turing: laco paradoxal irreconhecível | PROVADO | Corolário |
-| **T9** | **Prop. 1 (09): \|g_T^{a,b}(u)\|=\|u\|+1** | **PROVADO** | **Novo, elementar** |
-| **T10** | **Teo. 2 (09): δ_S ≤ δ_T se T⊆S** | **PROVADO** | **Novo, elementar** |
-| **T11** | **Telescoping (09 §10): δ_{T_0}−δ_{T_m}=Σ𝒢** | **PROVADO** | **Novo, elementar** |
-| **T12** | **Lema 3 (09): Φ_T^{w*}↔Con(T)** | **PROVADO** | **Novo, sob formalização** |
-| **T13** | **Teo. 4 (09): δ_T=1, δ_{T'}=0** | **PROVADO** | **Novo, sob hipóteses** |
-| **T14** | **08 Lemas 7.1-7.2: ≼_ppr é pré-ordem** | **PROVADO** | **Novo, elementar** |
-| **T15** | **08 Prop 8.1/Cor 8.2: transferência de hardness** | **PROVADO** | **Novo, elementar** |
-
-### CONJECTURAS / PERGUNTAS (não provadas)
-
-| # | Item | Status | Documento |
-|---|------|--------|-----------|
-| P1 | **FP-K**: análogo Freund–Pakhomov para g_T | **PERGUNTA DE PESQUISA** (rebaixada, originalidade não certificada) | `CONJECTURA_FP_K.md` |
-| C2 | Censura cósmica exclui estruturas Malament–Hogarth | CONJECTURA ABERTA | `07_...` |
-| C3 | Física necessariamente codifica aritmética | ESPECULATIVA | `07_...` |
-| C4 | Teorema da Incompletude Cosmológica | ESPECULATIVA | `07_...` |
-
-### PROGRAMA ATIVO (pós-auditoria + núcleo 09)
-
-| # | Problema | Status | Documento |
-|---|----------|--------|-----------|
-| **PR0** | **Espectro de Reflexão: δ, 𝒢, ρ_b, RBT** | **NÚCLEO — Teo. 2, Lema 3, Teo. 4 PROVADOS** | `09_...` |
-| **PR1** | **g_PA ≼_ppr g_{PA+RFN(PA)}?** (PPR-Reflection-1) | **ABERTO** — R1/R2 provados, R3 aberto | `08_...` §17, §25 |
-| PR2 | Conjectura PPR-Reflection: g_{T_k} ≼_ppr g_{T_{k+1}} | CONJECTURA (nova no projeto) | `08_...` §26 |
-| PR3 | Conjectura de quebra: ∃k tal que g_{T_k} ⋠_ppr g_{T_{k+1}} | CONJECTURA alternativa | `08_...` §27 |
-| PR4 | Hipótese RCS: α ↦ δ_{T_α}(Φ,b) contém info não ordinal? | HIPÓTESE falsificável | `09_...` §28 |
-| PR5 | ρ_b: independente de codificação? | ABERTO | `09_...` §32 |
-| PR6 | Transferência: δ_S ≤ δ_T ⟹? g_T ≼_ppr g_S | ABERTO | `09_...` §23 |
-| PR7 | Freund–Pakhomov: Con*(PA) aparece em δ? | **PERGUNTA GERADA** (varredura) | `10_...` §1.4 |
-| PR8 | δ/RBT: prioridade vs. Pudlák/Krajíček | **NOTA 12: busca inicial NÃO**; profundizar | `12_...` |
-| PR9 | PPR-3: Θ para `suffix0` | **FALHOU: suffix0 vácuo** — abandonado | `11_...` §4.3 |
-| PR10 | R não-vácuo (índices w ou códigos π) | **ABERTO** | `11_...` §7 |
-| PR11 | CC-Θ: Θ polinomial | **ABERTO** | `11_...` §3.3 |
-| PR12 | Aplicar correções 01/06/03 (09 §33) | **APLICADAS** (PR12) | `01/06/03` |
-| PR13 | Plano 09 §35: prova formal Φ_PA↔Con(PA) | **ABERTO** (plano) | `09_...` §35 |
-| PR14 | Iteração 09 §36: mesma Φ em T_0,T_1,... | **ABERTO** (plano) | `09_...` §36 |
-| PR15 | Formalização Lean Lema 3+Teo 4+RCS | **ESQUELETO** (sorry) | `15_...` |
-| PR16 | Estender 13 (κ, razão, \|W\|) | **FEITO — RCS ROBUSTA 4/4** | `16_...` |
-| PR17 | Testar R_w (índices) PPR-2 | **FEITO — PPR-2 3/3 (cond. A∨B∨C)** | `14_...`, `17_...` |
-| PR18 | Fechar sorry delta_mono em Lean | **FEITO — prova completa (sem sorry)** | `Core.lean` |
-| PR19 | PPR-3: Θ sobre provas de ramos | **FEITO — CC-Θ 32/32, polinomial** | `19_...` |
-| PR20 | Testar R_w nos cenários E0–E3 (RCS) | **FEITO — 4/4 PASSA PPR-2** | `18_...` |
-| PR21 | Fechar sorries theorem4/rcs em Lean | **FEITO — provas completas sem sorry** (lake build pendente) | `Core.lean`, `15_...` |
-| **DD1** | **Campanha DD_P: teoremas exatos (A)** | **FEITO** — 3 correções aos enunciados | `krajicek_ddp/A_...` |
-| **DD2** | **`DD_Res ∈ P` + refutação pura (C)** | **FEITO — RECOMENDADO** | `krajicek_ddp/C_...` |
-| **DD3** | **Passo (5) do Problema 2.1 (F1)** | **FEITO — verbatim v4+v5 ✓; referee 10/10; **RECLASSIFICADO 29/11**: leitura de lacuna refutada pela auditoria e confirmada na verificação → **passo VÁLIDO (i) com ressalva (C)** — `F1_REVISAO_2026-11-29.md`** | `krajicek_ddp/F1_...` |
-| **DD4** | **Obstrução ZFC + correção (G1/G2)** | **FEITO — `Log(M[G])=Log(M)`; `(F-b')` refutado; `2.1→(F-sent)`** | `krajicek_ddp/G1/G2` |
-| **DD5** | **Teorema K + K-FP′ (J1/J2)** | **FEITO — coleção impossível; ponto fixo padrão** | `krajicek_ddp/J1/J2` |
-| **DD6** | **`¬φ` insatisfatível + C.3 negativa (L)** | **FEITO — `T_PV+(S4)⊢∀rφ(r)`** | `krajicek_ddp/L1_...` |
-| **DD7** | **Canto adversarial `(C)` (M)** | **FEITO CONDICIONAL — `C_{N_s}≡⊥` sob `q` total; sob `q` parcial com merge pode falhar → Q1 da carta decide** | `krajicek_ddp/M_...` |
+| **`caos_lyapunov/`** (+ `referee_integracao_caos_lyapunov.md`) | **Extração da linha irmã de sistemas dinâmicos (3 repos públicos do autor, HEADs 15/10, auditados 28/11 — builds/testes executados):** `Indecidibilidade-Caos` (`bbc43c7`; ✅ `lake build` 7 jobs + `pytest` 26/26 reproduzidos) = **H1 do proxy de Kolmogorov REFUTADA** (fronteira `z²+c` 0,140 vs 3,766 bits/símbolo → consistente **Braverman–Yampolsky**) + **E5 redução halting→bacia 7/7** (Moore 1990, (A)) + **`indecidivel_por_reducao_turing` (T1) provado no kernel = lema (P) da vertente, reaproveitável na linha Gödel** + `MATH_CODE_MAP` (padrão mat↔código↔teste, referência p/ `FERRAMENTAS.md` após checar sobreposição) · `Lyapunov-Aritmetica-Limitada` (`d5bcb00`) = F2/C1/M1 provados, mas **flags r1: `S2.lean`+`Complementar.lean` NÃO compilam (fora do `lakefile` — build verde enganoso; "S2 compila" = falso); axioma `S12_collection` trivial (falta `∀x≤m`) → "H1 teorema em S²₂" REJEITADO; `corr(grau,DRAT)=0,00` É ESTRUTURAL (180 pts = 30 instâncias ×6; `drat_linhas` vem do glucose sobre o CNF, certificado nunca entra na medição) → NÃO citar; e5: grau≡família + `expoente` mislabeled** · `Órbitas` (`a93a109`) = **stub descartado** (`Ponte.lean` corrompido: 65 `\n` literais, `teorema`, H2/H3 por `trivial`) · **(C) condicionada:** família Tseitin de órbitas (divisores próprios) como benchmark UNSAT/DRAT paralelo ao `php` (exige reimplementação sem glucose de caminho fixo + fronteira N primo/composto + brute-force n≤4) · **uso: contexto (A)-nc n=30 p/ "instância domina prova" (não é evidência do doc 34 — B2); caveat D4′: proxy cego = mesma armadilha que refutou H1** · credenciais varridas = limpo (histórico `--depth 1` não auditado) | **EXECUTADO — RECOMENDADO r1** |
+
+
+
+### Documentos de Apoio (em `support/`) — CONTÊM AFIRMAÇÕES DESATUALIZADAS/REJEITADAS
+
+
+
+| Arquivo | Status |
+
+|---------|--------|
+
+| `00_avaliacao_novelidade.md` | Parcialmente válido |
+
+| `01_framework_estendido.md` | **DESCARTADO** (framework anterior) |
+
+| `02_teoremas_principais.md` | **REJEITADO** (Teoremas 4-6 não provados — auditoria 22/09/2026) |
+
+| `03_meta_complexidade_aplicacoes.md` | **DESCARTADO** (especulativo) |
+
+| `04_questoes_abertas_referencias.md` | Desatualizado (Q1 usa premissa rejeitada) |
+
+| `05_verificacao_lean4.md` | Plano Lean 4 ainda útil (não certifica T4-6) |
+
+
+
+### Documentos Originais (raiz) — DESATUALIZADOS
+
+
+
+| Arquivo | Status |
+
+|---------|--------|
+
+| `goedel_complexity_paper_pnp.md` | **DESCARTADO** (Teorema 1 inválido) |
+
+| `06_paper2_hierarquia_ordinal.md` | Substituído por `papers/paper2_...` |
+
+| `goedel_complexity_original_contributions.md` | Desatualizado |
+
+
+
+---
+
+
+
+## Status dos Resultados (versão honesta)
+
+
+
+### TEOREMAS (provados, na literatura ou elementares)
+
+
+
+| # | Resultado | Status | Fonte |
+
+|---|-----------|--------|-------|
+
+| T1 | Completude da lógica proposicional | PROVADO | Clássico |
+
+| T2 | Proposição 1: pontos fixos ↔ status lógico | PROVADO | Elementar, novo |
+
+| T3 | Proposição 2: distribuições invariantes (caso finito) | PROVADO | Deutsch (1991) |
+
+| T4 | Proposição 3: Fix(f) ≠ ∅ ≡ problema da parada | PROVADO | Elementar, novo |
+
+| T5 | Choquet-Bruhat–Geroch (1969) | PROVADO | Clássico |
+
+| T6 | Markov (1958): homeomorfismo indecidível (dim ≥ 4) | PROVADO | Clássico |
+
+| T7 | Tarski: geometria real decidível | PROVADO | Clássico |
+
+| T8 | Corolário Gödel–Turing: laco paradoxal irreconhecível | PROVADO | Corolário |
+
+| **T9** | **Prop. 1 (09): \|g_T^{a,b}(u)\|=\|u\|+1** | **PROVADO** | **Novo, elementar** |
+
+| **T10** | **Teo. 2 (09): δ_S ≤ δ_T se T⊆S** | **PROVADO** | **Novo, elementar** |
+
+| **T11** | **Telescoping (09 §10): δ_{T_0}−δ_{T_m}=Σ𝒢** | **PROVADO** | **Novo, elementar** |
+
+| **T12** | **Lema 3 (09): Φ_T^{w*}↔Con(T)** | **PROVADO** | **Novo, sob formalização** |
+
+| **T13** | **Teo. 4 (09): δ_T=1, δ_{T'}=0** | **PROVADO** | **Novo, sob hipóteses** |
+
+| **T14** | **08 Lemas 7.1-7.2: ≼_ppr é pré-ordem** | **PROVADO** | **Novo, elementar** |
+
+| **T15** | **08 Prop 8.1/Cor 8.2: transferência de hardness** | **PROVADO** | **Novo, elementar** |
+
+
+
+### CONJECTURAS / PERGUNTAS (não provadas)
+
+
+
+| # | Item | Status | Documento |
+
+|---|------|--------|-----------|
+
+| P1 | **FP-K**: análogo Freund–Pakhomov para g_T | **PERGUNTA DE PESQUISA** (rebaixada, originalidade não certificada) | `CONJECTURA_FP_K.md` |
+
+| C2 | Censura cósmica exclui estruturas Malament–Hogarth | CONJECTURA ABERTA | `07_...` |
+
+| C3 | Física necessariamente codifica aritmética | ESPECULATIVA | `07_...` |
+
+| C4 | Teorema da Incompletude Cosmológica | ESPECULATIVA | `07_...` |
+
+
+
+### PROGRAMA ATIVO (pós-auditoria + núcleo 09)
+
+
+
+| # | Problema | Status | Documento |
+
+|---|----------|--------|-----------|
+
+| **PR0** | **Espectro de Reflexão: δ, 𝒢, ρ_b, RBT** | **NÚCLEO — Teo. 2, Lema 3, Teo. 4 PROVADOS** | `09_...` |
+
+| **PR1** | **g_PA ≼_ppr g_{PA+RFN(PA)}?** (PPR-Reflection-1) | **ABERTO** — R1/R2 provados, R3 aberto | `08_...` §17, §25 |
+
+| PR2 | Conjectura PPR-Reflection: g_{T_k} ≼_ppr g_{T_{k+1}} | CONJECTURA (nova no projeto) | `08_...` §26 |
+
+| PR3 | Conjectura de quebra: ∃k tal que g_{T_k} ⋠_ppr g_{T_{k+1}} | CONJECTURA alternativa | `08_...` §27 |
+
+| PR4 | Hipótese RCS: α ↦ δ_{T_α}(Φ,b) contém info não ordinal? | HIPÓTESE falsificável | `09_...` §28 |
+
+| PR5 | ρ_b: independente de codificação? | ABERTO | `09_...` §32 |
+
+| PR6 | Transferência: δ_S ≤ δ_T ⟹? g_T ≼_ppr g_S | ABERTO | `09_...` §23 |
+
+| PR7 | Freund–Pakhomov: Con*(PA) aparece em δ? | **PERGUNTA GERADA** (varredura) | `10_...` §1.4 |
+
+| PR8 | δ/RBT: prioridade vs. Pudlák/Krajíček | **NOTA 12: busca inicial NÃO**; profundizar | `12_...` |
+
+| PR9 | PPR-3: Θ para `suffix0` | **FALHOU: suffix0 vácuo** — abandonado | `11_...` §4.3 |
+
+| PR10 | R não-vácuo (índices w ou códigos π) | **ABERTO** | `11_...` §7 |
+
+| PR11 | CC-Θ: Θ polinomial | **ABERTO** | `11_...` §3.3 |
+
+| PR12 | Aplicar correções 01/06/03 (09 §33) | **APLICADAS** (PR12) | `01/06/03` |
+
+| PR13 | Plano 09 §35: prova formal Φ_PA↔Con(PA) | **ABERTO** (plano) | `09_...` §35 |
+
+| PR14 | Iteração 09 §36: mesma Φ em T_0,T_1,... | **ABERTO** (plano) | `09_...` §36 |
+
+| PR15 | Formalização Lean Lema 3+Teo 4+RCS | **ESQUELETO** (sorry) | `15_...` |
+
+| PR16 | Estender 13 (κ, razão, \|W\|) | **FEITO — RCS ROBUSTA 4/4** | `16_...` |
+
+| PR17 | Testar R_w (índices) PPR-2 | **FEITO — PPR-2 3/3 (cond. A∨B∨C)** | `14_...`, `17_...` |
+
+| PR18 | Fechar sorry delta_mono em Lean | **FEITO — prova completa (sem sorry)** | `Core.lean` |
+
+| PR19 | PPR-3: Θ sobre provas de ramos | **FEITO — CC-Θ 32/32, polinomial** | `19_...` |
+
+| PR20 | Testar R_w nos cenários E0–E3 (RCS) | **FEITO — 4/4 PASSA PPR-2** | `18_...` |
+
+| PR21 | Fechar sorries theorem4/rcs em Lean | **FEITO — provas completas sem sorry** (lake build pendente) | `Core.lean`, `15_...` |
+
+| **DD1** | **Campanha DD_P: teoremas exatos (A)** | **FEITO** — 3 correções aos enunciados | `krajicek_ddp/A_...` |
+
+| **DD2** | **`DD_Res ∈ P` + refutação pura (C)** | **FEITO — RECOMENDADO** | `krajicek_ddp/C_...` |
+
+| **DD3** | **Passo (5) do Problema 2.1 (F1)** | **FEITO — verbatim v4+v5 ✓; referee 10/10; **RECLASSIFICADO 29/11**: leitura de lacuna refutada pela auditoria e confirmada na verificação → **passo VÁLIDO (i) com ressalva (C)** — `F1_REVISAO_2026-11-29.md`** | `krajicek_ddp/F1_...` |
+
+| **DD4** | **Obstrução ZFC + correção (G1/G2)** | **FEITO — `Log(M[G])=Log(M)`; `(F-b')` refutado; `2.1→(F-sent)`** | `krajicek_ddp/G1/G2` |
+
+| **DD5** | **Teorema K + K-FP′ (J1/J2)** | **FEITO — coleção impossível; ponto fixo padrão** | `krajicek_ddp/J1/J2` |
+
+| **DD6** | **`¬φ` insatisfatível + C.3 negativa (L)** | **FEITO — `T_PV+(S4)⊢∀rφ(r)`** | `krajicek_ddp/L1_...` |
+
+| **DD7** | **Canto adversarial `(C)` (M)** | **FEITO — FIRME SOB R1* (10/12/2026)** — `C_{N_s}≡⊥` e N.1 firmes no escopo R1* (`q` total, nomes padrão com guarda `R(N)⊆m`); alcance merge/não-padrão segue ABERTO (M.2 pode falhar; (C-coord) sem decisão — rotas (B)/(E)) → ver `krajicek_ddp/R1_LEMA_INVARIANCIA_COORD.md`** | `krajicek_ddp/M_...` |
+
 | **DD8** | **Nota editorial a Krajíček** | **✅ ENVIADA 11/10/2026 18:14** (protonmail + karlin); **📨 RESPOSTA 12/10/2026 14:48 UTC** — ponto `i₀` respondido (`i₀` = comprimento de elemento de `M'` ∈ `Log(M')` → leitura (A)); **📨 RESPOSTA Q2–Q4 em 30/11/2026** — constantes **(A✔)**, `(8)` não é condição, leituras (i)–(iii) as impressas, Condition 1 = hipótese sobre `M` → **Q2/Q3/Q4 FECHADOS**; **Q1 (`τ_N`) aberta**; encerramento = **só
 agradecimento (decidido 01/12; texto em `krajicek_ddp/CARTA_AGRADENCIMENTO_ENCERRAMENTO.md`,
-envio manual pendente)** | `krajicek_ddp/CARTA_FINAL_ENVIO.md`, `CARTA_FINAL_RECEBIDA.md`, **`krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`** |
-| **DD9** | **Refutação interna de `{C_{N_s}}` (N)** | **FEITO — reduzida a `EF⊢Taut(α)` (N.1); dicotomia (C1′)** | `krajicek_ddp/N1_...` |
-| **DD10** | **Residuais R-α/R-β (N2)** | **FEITO (RECOMENDADO r5)** — R-α=(∗′) com 4 formas da ameaça **(C)**→N3; N2.3′ no escopo efetivo; R-β: compressão necessária≠suficiente; **N3 rodada2 (20/11): movimento (ii) EXECUTADO** — H-separ mecanismo **(P) executável**, acoplamento C2 desacoplado, lema de constantes (P), regressão commitada; lift §2.4 segue **(C)**; **Q4 respondida 30/11** (padrão "hipótese sobre M" **(A)**; H-χ segue **(C)** — nunca foi pergunta enviada) | `krajicek_ddp/N2_residuals_RA_RB.md`, **`krajicek_ddp/N3_construction_compactness_chi_top.md` §7** (+`N3_rodada2_referee.md`, `n3_hsepar_*`) |
-| **DD11** | **`DD_{Res(k)}` (C2)** | **PARCIAL (RECOMENDADO r5)** — C2.1 **teorema**; **r1:** regras exatas [K19 5.7] (A) + "Lema 4.1"=nosso; **r2: contraexemplo (G1)** (candidato retraído) → **C2.2′ teorema (P) linha-puro**; **r3/LP: critério DECIDIDO — via LP RETRAÍDA** (candidato `(γ,REF_t)` não alterna p/ t poli + **Nec**); **C2.2 = única via (C)** | `krajicek_ddp/C2_r2_G1_contraexemplo.md`, **`krajicek_ddp/C2_LP_familia_alternante.md`** (+referees), `gk_alternating_family.py`, `gk_c2_projection_sim.py` |
-| **DD12** | **Instâncias `(τ_n,q)` (Q2)** | **FEITO (RECOMENDADO r3)**; **fonte Σ₁ varrida 19/11 (C→candidata)**: A=`Con_T(f(n))` (Pudlák §6–§7) · B=`i-RFN(G_i)` (KP90); K19 caps.9/17=setup/FI; pendências A1/A2/A5 | `krajicek_ddp/Q2_instancias_tau_n_q.md`, **`krajicek_ddp/Q2.4_fonte_SIGMA1_K19_KP90.md`** (+referee) |
-| **DD13** | **Avaliação externa 2ª onda + resposta** | **APLICADA (P1–P5, P10)** — terminologia de status; M.2 condicional; build reproduzido; PPR reclassificado; três níveis L1/L2/L3 | `CRITICA_EXTERNA_2026-10-12.md` |
-| **DD14** | **Pacote de auditoria externa (G–N + `DD_Res`)** | **PRONTO** — checklist (a)–(e) do T4.3; tabela G–N com o que checar; §C não-reivindicado; §E vias (MO congelado) | `krajicek_ddp/AUDITORIA_EXTERNA_DDRES_G-N.md` |
-
+envio manual pendente)** | `krajicek_ddp/CARTA_FINAL_ENVIO.md`, `CARTA_FINAL_RECEBIDA.md`, **`krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`** |
+
+| **DD9** | **Refutação interna de `{C_{N_s}}` (N)** | **FEITO — reduzida a `EF⊢Taut(α)` (N.1); dicotomia (C1′)** | `krajicek_ddp/N1_...` |
+
+| **DD10** | **Residuais R-α/R-β (N2)** | **FEITO (RECOMENDADO r5)** — R-α=(∗′) com 4 formas da ameaça **(C)**→N3; N2.3′ no escopo efetivo; R-β: compressão necessária≠suficiente; **N3 rodada2 (20/11): movimento (ii) EXECUTADO** — H-separ mecanismo **(P) executável**, acoplamento C2 desacoplado, lema de constantes (P), regressão commitada; lift §2.4 segue **(C)**; **Q4 respondida 30/11** (padrão "hipótese sobre M" **(A)**; H-χ segue **(C)** — nunca foi pergunta enviada) | `krajicek_ddp/N2_residuals_RA_RB.md`, **`krajicek_ddp/N3_construction_compactness_chi_top.md` §7** (+`N3_rodada2_referee.md`, `n3_hsepar_*`) |
+
+| **DD11** | **`DD_{Res(k)}` (C2)** | **PARCIAL (RECOMENDADO r5)** — C2.1 **teorema**; **r1:** regras exatas [K19 5.7] (A) + "Lema 4.1"=nosso; **r2: contraexemplo (G1)** (candidato retraído) → **C2.2′ teorema (P) linha-puro**; **r3/LP: critério DECIDIDO — via LP RETRAÍDA** (candidato `(γ,REF_t)` não alterna p/ t poli + **Nec**); **C2.2 = única via (C)** | `krajicek_ddp/C2_r2_G1_contraexemplo.md`, **`krajicek_ddp/C2_LP_familia_alternante.md`** (+referees), `gk_alternating_family.py`, `gk_c2_projection_sim.py` |
+
+| **DD12** | **Instâncias `(τ_n,q)` (Q2)** | **FEITO (RECOMENDADO r3)**; **fonte Σ₁ varrida 19/11 (C→candidata)**: A=`Con_T(f(n))` (Pudlák §6–§7) · B=`i-RFN(G_i)` (KP90); K19 caps.9/17=setup/FI; pendências A1/A2/A5 | `krajicek_ddp/Q2_instancias_tau_n_q.md`, **`krajicek_ddp/Q2.4_fonte_SIGMA1_K19_KP90.md`** (+referee) |
+
+| **DD13** | **Avaliação externa 2ª onda + resposta** | **APLICADA (P1–P5, P10)** — terminologia de status; M.2 condicional; build reproduzido; PPR reclassificado; três níveis L1/L2/L3 | `CRITICA_EXTERNA_2026-10-12.md` |
+
+| **DD14** | **Pacote de auditoria externa (G–N + `DD_Res`)** | **PRONTO** — checklist (a)–(e) do T4.3; tabela G–N com o que checar; §C não-reivindicado; §E vias (MO congelado) | `krajicek_ddp/AUDITORIA_EXTERNA_DDRES_G-N.md` |
+| **DD15** | **R1* + lema de invariância + (C-coord) (Q1)** | **FEITO (10/12/2026)** — R1* (R1 restrita a `q` totais, alcance padrão); lema de invariância autônomo p/ nomes padrão (P por redução a K-FP′; referee pendente); (C-coord) formal + 5 ambiguidades + rotas (A)–(E); tabela 3×2: R1* decide 5/6 células; merge/não-padrão aberto | `krajicek_ddp/R1_LEMA_INVARIANCIA_COORD.md` |
+
+
+
 ### 
 
 ## Dados Frontier (13/10/2026)
@@ -269,102 +443,198 @@ Artefatos gerados por python gk_frontier_integration.py:
 
 Consulte DESCOBERTAS_FRONTIER_2026-10-13.md para análise completa.
 
-DESCARTADOS / REJEITADOS (não usar)
-
-| # | Resultado antigo | Motivo |
-|---|------------------|--------|
-| D1 | Teorema 1 original (barreira de interpretabilidade) | Enumeração exponencial ≠ polinomial; Krajíček (2023) já faz |
-| D2 | Tabela de bounds duplamente exponenciais | Especulativa, sem derivação |
-| D3 | Cortes ordinais C(α) | Não sabemos se hierarquia é suficiente |
-| D4 | **Teorema 4: s_P ≥ 2^{c|T_α|n}** | **REJEITADO** (auditoria): contagem ≠ lower bound; \|T_α\| ambíguo |
-| D5 | **Teorema 5: cortes estritos** | **NÃO PROVADO** (auditoria): falta ponte teorias↔sistemas |
-| D6 | **Teorema 6(a)(b)(c)** | **NÃO PROVADO** (auditoria): T_* não é r.e.; hardness ≠ completude |
-| D7 | Observação b(n) genérico | **JÁ EXISTE** — Krajíček (2023), rodapé 3, Seção 3 |
-| D8 | "g_T hard para sistemas que interpretam T" | **NÃO AFIRMADO** por Krajíček — hardness universal é aberta |
-
----
-
-## Varredura Bibliográfica (22/09/2026) — resumo
-
-| Conceito nosso | Encontrado? | Posicionamento |
-|----------------|-------------|----------------|
-| δ (déficit de cobertura) | **NÃO** (busca inicial) | Candidato a novidade; profundizar |
-| RBT (transição de ramo) | **NÃO** (busca inicial) | Nome proposto; candidato |
-| ρ_b (rank de cobertura) | **PRÓXIMO: Pakhomov–Walsh reflection rank** | DISTINTO: eles=ordinal; nós=δ=0 |
-| g^{a,b} (dois orçamentos) | **NÃO explícito** em Krajíček | Refinamento; verificar livro 2025 |
-
----
-
-## Experimento 10 — Resultados (22/09/2026)
-
-| Pergunta | Resultado |
-|----------|-----------|
-| δ diminui T₀→T₁? | **SIM** (𝒢=4, b≥20) |
-| RBT ocorre? | **SIM** (5/9 b: `0000→ALL_COV`) |
-| Candidato R? | ~~`suffix0`~~ **VÁCUO/abandonado** (11 §4.3) |
-| δ decresce com b? | **SIM** [16,16,16,5,4,4,4,4,4] |
-| Teo. 4 (δ₀=1,δ₁=0)? | **Parcial** (δ₀=4, δ₁=0, b≥20) |
-
-## Reimplementação (busca real, resolução) — 22/09/2026
-
-| Verificação | Resultado |
-|-------------|-----------|
-| δ_T0, δ_T1, G | 4, 0, **4** (estável) |
-| RBT | **SIM** |
-| Con T0 / Con T1 | False / True ✓ |
-| Natureza | **proposicional** (não PA aritmética) |
-
-## Experimento 13 — Slow vs Fast (RCS) — 22/09/2026
-
-| Verificação | Resultado |
-|-------------|-----------|
-| Mesma Φ, hierarquias lenta/rápida | **SIM** |
-| ∃α,b: δ_F ≠ δ_S | **SIM** — 3–4/30 pares (α=1, b≥3) |
-| **RCS** | **CONFIRMADA no modelo** |
-
-## PR16 — Extensão RCS (robustez) — 22/09/2026
-
-| Config | Pares δ_F≠δ_S | RCS |
-|--------|---------------|-----|
-| E0 base | 4/42 | **SIM** |
-| E1 κ rich | 7/42 | **SIM** |
-| E2 3:1 | 4/42 | **SIM** |
-| E3 \|W\|=64 | 4/42 | **SIM** |
-
-**Veredito: RCS ROBUSTA 4/4.**
-
----
-
-## Pergunta de Pesquisa Principal (núcleo 09)
-
-**ANTECESSORES (superados/rebaixados):**
-> ~~Ordinal ⟹ escala exponencial~~ → REJEITADO (auditoria)
-> ~~Conjectura FP-K como "nova"~~ → REBAIXADA (originalidade não certificada)
-> ~~PPR-Reflection-1 como única saída~~ → bloqueio estrutural identificado (min_lex)
-
-**NÚCLEO ATUAL — Espectro de Reflexão:**
-
-Como evolui o déficit de cobertura diagonal
-
-$$\delta_{T_\alpha}(\Phi,b)$$
-
-ao longo de uma hierarquia de reflexão $T_0 \subseteq T_1 \subseteq \cdots$?
-
-**O que já é PROVADO (09):**
-- δ é monotônico (Teo. 2)
-- 𝒢 ≥ 0 e telescopa (§10)
-- Φ_T^{w*} ↔ Con(T) (Lema 3)
-- Reflexão dá δ_T=1 → δ_{T'}=0 (Teorema 4)
-- Ganho unitário 𝒢=1 (corolário)
-
-**O que está ABERTO:**
-- g_PA ≼_ppr g_{PA+RFN(PA)}? (R3)
-- Hipótese RCS (informação além do ordinal?)
-- ρ_b independente de codificação?
-- Transferência δ ⟹ PPR?
-
-**Documentos:** 09 (núcleo), 08 (PPR), 10–26 (exp+**RCS**+Lean+**Foundation**+**FP-δ**+**revisão externa**), 01/06/03/00/02/04/05 **corrigidos**, EVOLUCAO, **`krajicek_ddp/` (campanha DD_P — consolidado em `RELATORIO_CONSOLIDADO.md`)**
-
+DESCARTADOS / REJEITADOS (não usar)
+
+
+
+| # | Resultado antigo | Motivo |
+
+|---|------------------|--------|
+
+| D1 | Teorema 1 original (barreira de interpretabilidade) | Enumeração exponencial ≠ polinomial; Krajíček (2023) já faz |
+
+| D2 | Tabela de bounds duplamente exponenciais | Especulativa, sem derivação |
+
+| D3 | Cortes ordinais C(α) | Não sabemos se hierarquia é suficiente |
+
+| D4 | **Teorema 4: s_P ≥ 2^{c|T_α|n}** | **REJEITADO** (auditoria): contagem ≠ lower bound; \|T_α\| ambíguo |
+
+| D5 | **Teorema 5: cortes estritos** | **NÃO PROVADO** (auditoria): falta ponte teorias↔sistemas |
+
+| D6 | **Teorema 6(a)(b)(c)** | **NÃO PROVADO** (auditoria): T_* não é r.e.; hardness ≠ completude |
+
+| D7 | Observação b(n) genérico | **JÁ EXISTE** — Krajíček (2023), rodapé 3, Seção 3 |
+
+| D8 | "g_T hard para sistemas que interpretam T" | **NÃO AFIRMADO** por Krajíček — hardness universal é aberta |
+
+
+
+---
+
+
+
+## Varredura Bibliográfica (22/09/2026) — resumo
+
+
+
+| Conceito nosso | Encontrado? | Posicionamento |
+
+|----------------|-------------|----------------|
+
+| δ (déficit de cobertura) | **NÃO** (busca inicial) | Candidato a novidade; profundizar |
+
+| RBT (transição de ramo) | **NÃO** (busca inicial) | Nome proposto; candidato |
+
+| ρ_b (rank de cobertura) | **PRÓXIMO: Pakhomov–Walsh reflection rank** | DISTINTO: eles=ordinal; nós=δ=0 |
+
+| g^{a,b} (dois orçamentos) | **NÃO explícito** em Krajíček | Refinamento; verificar livro 2025 |
+
+
+
+---
+
+
+
+## Experimento 10 — Resultados (22/09/2026)
+
+
+
+| Pergunta | Resultado |
+
+|----------|-----------|
+
+| δ diminui T₀→T₁? | **SIM** (𝒢=4, b≥20) |
+
+| RBT ocorre? | **SIM** (5/9 b: `0000→ALL_COV`) |
+
+| Candidato R? | ~~`suffix0`~~ **VÁCUO/abandonado** (11 §4.3) |
+
+| δ decresce com b? | **SIM** [16,16,16,5,4,4,4,4,4] |
+
+| Teo. 4 (δ₀=1,δ₁=0)? | **Parcial** (δ₀=4, δ₁=0, b≥20) |
+
+
+
+## Reimplementação (busca real, resolução) — 22/09/2026
+
+
+
+| Verificação | Resultado |
+
+|-------------|-----------|
+
+| δ_T0, δ_T1, G | 4, 0, **4** (estável) |
+
+| RBT | **SIM** |
+
+| Con T0 / Con T1 | False / True ✓ |
+
+| Natureza | **proposicional** (não PA aritmética) |
+
+
+
+## Experimento 13 — Slow vs Fast (RCS) — 22/09/2026
+
+
+
+| Verificação | Resultado |
+
+|-------------|-----------|
+
+| Mesma Φ, hierarquias lenta/rápida | **SIM** |
+
+| ∃α,b: δ_F ≠ δ_S | **SIM** — 3–4/30 pares (α=1, b≥3) |
+
+| **RCS** | **CONFIRMADA no modelo** |
+
+
+
+## PR16 — Extensão RCS (robustez) — 22/09/2026
+
+
+
+| Config | Pares δ_F≠δ_S | RCS |
+
+|--------|---------------|-----|
+
+| E0 base | 4/42 | **SIM** |
+
+| E1 κ rich | 7/42 | **SIM** |
+
+| E2 3:1 | 4/42 | **SIM** |
+
+| E3 \|W\|=64 | 4/42 | **SIM** |
+
+
+
+**Veredito: RCS ROBUSTA 4/4.**
+
+
+
+---
+
+
+
+## Pergunta de Pesquisa Principal (núcleo 09)
+
+
+
+**ANTECESSORES (superados/rebaixados):**
+
+> ~~Ordinal ⟹ escala exponencial~~ → REJEITADO (auditoria)
+
+> ~~Conjectura FP-K como "nova"~~ → REBAIXADA (originalidade não certificada)
+
+> ~~PPR-Reflection-1 como única saída~~ → bloqueio estrutural identificado (min_lex)
+
+
+
+**NÚCLEO ATUAL — Espectro de Reflexão:**
+
+
+
+Como evolui o déficit de cobertura diagonal
+
+
+
+$$\delta_{T_\alpha}(\Phi,b)$$
+
+
+
+ao longo de uma hierarquia de reflexão $T_0 \subseteq T_1 \subseteq \cdots$?
+
+
+
+**O que já é PROVADO (09):**
+
+- δ é monotônico (Teo. 2)
+
+- 𝒢 ≥ 0 e telescopa (§10)
+
+- Φ_T^{w*} ↔ Con(T) (Lema 3)
+
+- Reflexão dá δ_T=1 → δ_{T'}=0 (Teorema 4)
+
+- Ganho unitário 𝒢=1 (corolário)
+
+
+
+**O que está ABERTO:**
+
+- g_PA ≼_ppr g_{PA+RFN(PA)}? (R3)
+
+- Hipótese RCS (informação além do ordinal?)
+
+- ρ_b independente de codificação?
+
+- Transferência δ ⟹ PPR?
+
+
+
+**Documentos:** 09 (núcleo), 08 (PPR), 10–26 (exp+**RCS**+Lean+**Foundation**+**FP-δ**+**revisão externa**), 01/06/03/00/02/04/05 **corrigidos**, EVOLUCAO, **`krajicek_ddp/` (campanha DD_P — consolidado em `RELATORIO_CONSOLIDADO.md`)**
+
+
+
 **Próximo passo:** ~~enviar a nota editorial~~ **✅ FEITO (11/10 18:14)** ·
 ~~aguardar a resposta~~ **✅ RESPOSTA PARCIAL 12/10/2026 (ponto `i₀`) e
 RESPOSTA Q2–Q4 30/11/2026** (`krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`:
@@ -373,28 +643,53 @@ constantes (A✔), `(8)` não é condição, Condition 1 = hipótese sobre `M`);
 só e-mail de agradecimento** (`krajicek_ddp/CARTA_AGRADENCIMENTO_ENCERRAMENTO.md`,
 envio manual pendente); em paralelo: Φw* rota B
 (definability); (τ_n,q) concretas para Q (antes de limite inferior); MathOverflow
-como pergunta
-
----
-
-## Referências Obrigatórias (corrigidas)
-
-1. **Krajíček, J. (2025).** "A Proof Complexity Conjecture and the Incompleteness Theorem." JSL 90(3), 1206–1210. arXiv:2303.10637. doi:10.1017/jsl.2023.69
-2. **Krajíček, J. (2025).** *Proof Complexity Generators.* Cambridge UP (LMS Lecture Notes 497).
-3. **Beklemishev, L.D. (2005).** "Reflection principles and provability algebras in formal arithmetic." Russian Math. Surveys 60(2), 197–268.
-4. **Freund, A. & Pakhomov, F. (2020).** "Short proofs for slow consistency." Notre Dame J. Formal Logic 61(1), 31–49. doi:10.1215/00294527-2019-0031
-5. **Krajíček, J. (1997).** "Interpolation theorems, lower bounds for proof systems..." JSL 62(2), 457–486.
-6. **Deutsch (1991).** Quantum mechanics near closed timelike lines.
-7. **Choquet-Bruhat–Geroch (1969).** Global solutions of nonlinear hyperbolic equations.
-8. **Markov (1958).** The insolubility of the problem of homeomorphy.
-9. **Lawvere (1969).** Diagonal arguments and cartesian closed categories.
-10. **Hogarth (1992); Etesi–Németi (2002).** Malament–Hogarth spacetimes.
-11. **Krajíček, J. (2026).** "On NP∩coNP proof complexity generators." arXiv:2506.20221 (v4 Mar 2026; **LMCS 22(2:14)**) — **alvo da campanha DD_P** (`krajicek_ddp/`).
-12. **Krajíček, J. (2020).** "A limitation on the KPT interpolation." LMCS 16(3) — [11] do artigo DD_P (Lema 2).
-
----
-
-## Contato
-
-- **Autor:** Euzebio Santos (ebiossanto)
-- **Repositório:** https://github.com/ebiossanto/IA-research-Godel-e-Krajicek
+como pergunta
+
+
+
+---
+
+
+
+## Referências Obrigatórias (corrigidas)
+
+
+
+1. **Krajíček, J. (2025).** "A Proof Complexity Conjecture and the Incompleteness Theorem." JSL 90(3), 1206–1210. arXiv:2303.10637. doi:10.1017/jsl.2023.69
+
+2. **Krajíček, J. (2025).** *Proof Complexity Generators.* Cambridge UP (LMS Lecture Notes 497).
+
+3. **Beklemishev, L.D. (2005).** "Reflection principles and provability algebras in formal arithmetic." Russian Math. Surveys 60(2), 197–268.
+
+4. **Freund, A. & Pakhomov, F. (2020).** "Short proofs for slow consistency." Notre Dame J. Formal Logic 61(1), 31–49. doi:10.1215/00294527-2019-0031
+
+5. **Krajíček, J. (1997).** "Interpolation theorems, lower bounds for proof systems..." JSL 62(2), 457–486.
+
+6. **Deutsch (1991).** Quantum mechanics near closed timelike lines.
+
+7. **Choquet-Bruhat–Geroch (1969).** Global solutions of nonlinear hyperbolic equations.
+
+8. **Markov (1958).** The insolubility of the problem of homeomorphy.
+
+9. **Lawvere (1969).** Diagonal arguments and cartesian closed categories.
+
+10. **Hogarth (1992); Etesi–Németi (2002).** Malament–Hogarth spacetimes.
+
+11. **Krajíček, J. (2026).** "On NP∩coNP proof complexity generators." arXiv:2506.20221 (v4 Mar 2026; **LMCS 22(2:14)**) — **alvo da campanha DD_P** (`krajicek_ddp/`).
+
+12. **Krajíček, J. (2020).** "A limitation on the KPT interpolation." LMCS 16(3) — [11] do artigo DD_P (Lema 2).
+
+
+
+---
+
+
+
+## Contato
+
+
+
+- **Autor:** Euzebio Santos (ebiossanto)
+
+- **Repositório:** https://github.com/ebiossanto/IA-research-Godel-e-Krajicek
+
