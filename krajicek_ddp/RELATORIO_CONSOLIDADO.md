@@ -510,3 +510,23 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** Q1 em geral (célula merge/não-padrão), a dicotomia N.2/N.3, os residuais R-α e R-β, o canto H-χ, Q-compactness e a direção `⟸` do "Sentido" de H1 §1.1. Não afirmar fechamento de Q1 além de R1*.
 
 **Próximos passos:** referee interno do lema (§2 do arquivo novo); decidir a rota para (C-coord)^tot — (D) agora, ou (B)/(E) como pesquisa aberta; formalizar em Lean 4 o fragmento padrão (K-FP′ + M.0/M.5); enviar o e-mail de agradecimento a Krajíček (manual, pendente).
+
+## 11. Adendo — DD16: Teorema E1, E-flex provado, cobertura falha no não-padrão (10/12/2026)
+
+**O que foi registrado (10/12/2026):** Euzébio decidiu atacar (C-coord)^tot via forcing (rota B) **e** via contraexemplo (rota E), começando por E; a rota (D) (hipótese explícita) ficou descartada por enquanto. O trabalho está em três arquivos novos — `krajicek_ddp/c-coord-forcing-contraexemplo.md` (ataque às rotas B e E), `krajicek_ddp/c-coord-rota-e.md` (rota E, §§1–8) e `krajicek_ddp/c-coord-abertos.md` (itens em aberto + DD16) — e registrado no `INDICE.md` v6.63 (nova frente DD16).
+
+**Vereditos:**
+
+- **`Fals_par` fixada** como `Fals_par^∀` (toda extensão total falsifica); `Compat` retida como noção auxiliar; ambiguidade 6 (índice sob merge) registrada.
+- **Trap de `N_s` fechado sob `Fals_par^∀` (P)** — fechamento parcial da célula merge/não-padrão da tabela 3×2 (sob a leitura do índice a partir do merge, ambiguidade 6).
+- **Nome de evitação `N_{i₀}`** com `W = {i*}` calculado exatamente (Teorema E-W, P); Lema E-α (P); lemas E-range/E-sat (P).
+- **E-flex provado (P):** existe `G` universal com `s(ν_G) = i₀` — poset `B(p)` (correção de framework: filtro + ultrafiltro, não construção por densos um a um), filtro próprio por colagem padrão-finita, Claims 1–2; ambiguidade 7 (finito = padrão-finito); ressalva G2 §2.3 resolvida.
+- **Teorema E1 (P, incondicional sob R1):** ¬(C-coord)^tot — **Q1-b respondida negativamente no alcance não-padrão**; a direção ⟹ do "Sentido" falha para `N_{i₀}`.
+- **Cobertura falha para `N_{i₀}` (P)** (`i₀ ∈ S^univ ∖ W`) — o lema de cobertura é falso em geral; a rota B fica delimitada ao padrão (B-std, aberto, ⟺ `Φ_{N,i}` satisfazível para nomes padrão).
+- **Direção ⟸ do "Sentido" refutada (P)** por `N_s` (sob R1, alt-total e merge+(a)) — o passo (2) do no-G (H1 Thm 1.1) tem **lacuna genuína**; a conclusão fica não-provada, não refutada. No padrão sob R1, o "Sentido" vale trivialmente (P, via K-FP′).
+- **(E-v) sob a alternativa-total — aberta (C):** a condição de disparo não está fixada; leitura global refuta (E-v) para `N_{i₀}` (P), leitura local prova (E-v) com E-flex⁺ (P). Falta fixar a condição de disparo (G vs. L).
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*): E1 é sobre coordenação (passo (2) do no-G), não sobre M.2/N.1.
+
+**O que isto NÃO fecha:** B-std, (E-v) alt-total, N.2/N.3, R-α, R-β, H-χ, Q-compactness — todos (C), inalterados. A rota H1/passo (2) para decidir (C1′) fica bloqueada: só sobrevive condicional a (C-coord) como hipótese explícita (rota D reabilitada como reparo).
+
+**Próximos passos:** (1) B-std — testar `Φ_{N,i}` num nome padrão concreto; (2) (E-v) alt-total — fixar a condição de disparo (G vs. L); (3) auditar o gap de N3 §2.4 contra o framework `B(p)`/padrão-finito (R-α/H-χ); (4) registrar a restrição de escopo do "Sentido" em H1 §1.1.
