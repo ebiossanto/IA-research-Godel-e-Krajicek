@@ -776,3 +776,18 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** (C1′), (Q-aut), (∗′_fin), R-β, (D-loc), N.2/N.3, Ambiguidades 9 e 11 — todos (C), inalterados.
 
 **Próximos passos:** (1) **fixar a codificação β** — ler a definição de sequência/projeção em Kra95 (§2) e Kra19 (§1) e provar (C-β1)/(C-β2); (2) **levantamento do código (SIM)** e **falsificadores periódicos (NÃO)**; (3) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (4) **Ambiguidade 9** — desambiguar H1 §1.1 (convenção operativa vs. leitura literal); (5) **Ambiguidade 11** — valores de `D` em índices novos; (6) **decisão (K1)/(K3)** — de Euzébio, não um teorema.
+## 26. Adendo — Codificação β fixada: (C-β1) e (C-β2) provadas; SIM segue bloqueado, NÃO avança um passo (10/12/2026)
+
+**Documento:** `krajicek_ddp/c-coord-fixar-beta.md` (10/12/2026).
+
+- **Codificação β fixada (P)** — função β de Gödel padrão: código `w = ⟨⟨c,b⟩, n⟩`, `(w)_i = rem(c, 1+(i+1)b)` para `i < n`, `0` fora (convenção de totalização do dossiê, mesma do `dget`); compatível com D-fixado (`D(α,i) = (α)_i` é a projeção β) e **descarrega a hipótese de codificação** de `c-coord-q-aut-modelos.md` §1. Corroboração aberta (A): Buss, Razborov, notas de Cambridge; Kra95 cap. 2 "Preliminaries" e Kra19 cap. 1 §§1.1–1.2 localizados. Caveat: a subseção exata de Kra95 §2 onde β é definida não foi lida diretamente (fora do preview acessível) — verificação residual, sem efeito nos vereditos.
+- **(C-β1) PROVADA (P)** — forma funcional em PV: dada sequência PV-definível com `n ≤ |t|` e entradas limitadas, o código é computado por função PV (coprimalidade dos módulos `d_i = 1+(i+1)b` com `b = K!`; CRT por indução via Bézout); forma existencial, teorema de `S^1_2` (Buss). A hipótese `n ≤ |t|` é exatamente o caso do dossiê (`m ≤ |α|`).
+- **(C-β2) PROVADA (P)** — mudar uma entrada preservando as demais, por função PV de `(w, j, v)`; o Lema CRT de `c-coord-q-aut-modelos.md` §2.3, com a hipótese de codificação descarregada.
+- **Modelo SIM — nada de novo (C)** — o CRT dá o código `c'` na extensão `M[G]`; o levantamento do código continua sendo o travamento. **Lema da testemunha antiga (P, novo)** — nenhum conjunto definível por fórmula limitada com parâmetros em `M_0` que contenha um índice novo deixa de conter um antigo; nenhuma prescrição PV uniforme pode pôr `⊤` só em índices novos.
+- **Modelo NÃO — avança um passo (P), não fecha (C)** — o passo de codificação da construção periódica está dado por (C-β1); falta o **falsificador por classe (C, novo)** — para cada classe `j < k`, precisa existir um `φ_{i'}` satisfatível fora da classe; nada em (S1)–(S4) garante isso.
+- **(Q-aut) segue ABERTA (C)**; **N.2/N.3 inalterada (C)** — travamentos independentes: (Q-aut), (∗′_fin) e R-β. K-equiv exato inalterado (P); a decisão (K1)/(K3) continua de Euzébio. **Ambiguidade 11 inalterada (P)** — os valores de `D` em índices novos agora têm forma explícita: os restos `rem(c, 1+(i+1)b)` do código β de `α`.
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*).
+
+**O que isto NÃO fecha:** (C1′), (Q-aut), (∗′_fin), R-β, (D-loc), N.2/N.3, Ambiguidades 9 e 11 — todos (C), inalterados.
+
+**Próximos passos:** (1) **falsificador por classe (NÃO)** e **levantamento do código (SIM)**; (2) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (3) **Ambiguidade 9** — desambiguar H1 §1.1 (convenção operativa vs. leitura literal); (4) **Ambiguidade 11** — valores de `D` em índices novos; (5) **decisão (K1)/(K3)** — de Euzébio, não um teorema.
