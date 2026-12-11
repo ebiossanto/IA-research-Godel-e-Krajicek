@@ -762,3 +762,17 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** (C1′), (Q-aut), (∗′_fin), (D-loc), N.2/N.3, Ambiguidades 9 e 11 — todos (C), inalterados.
 
 **Próximos passos:** (1) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (2) **Ambiguidade 9** — desambiguar H1 §1.1 (convenção operativa vs. leitura literal); (3) **Ambiguidade 11** — valores de `D` em índices novos; (4) **decisão (K1)/(K3)** — de Euzébio, não um teorema.
+
+## 25. Adendo — (Q-aut) por construção de modelos: nenhum dos dois modelos construído; falta o toolkit β (10/12/2026)
+
+**Documento:** `krajicek_ddp/c-coord-q-aut-modelos.md` (10/12/2026).
+
+- **Modelo SIM — trava no levantamento do código (C)** — realização de tipos **impossível (P)**: o tipo `{x < m} ∪ {x ≠ a : a ∈ M_0} ∪ {∀y ¬Fals(y, (α)_x)}` não é finitamente satisfatível em `M_0` — por (S4), nenhum elemento de `M_0` satisfaz `∀y ¬Fals`; compactness com predicado do modelo-base **circular (P)** — a satisfatibilidade finita é o mesmo problema (mesma circularidade da auditoria de R-α); computação CRT na extensão **provada (P)** — existe `c' ∈ M[G]` com `(c')_i = (α)_i` para `i ≠ j` e `(c')_j = ⊤` — mas `c'` vive em `M[G]`, não em `M_0`; falta um modelo-base `A ∋ c'` com `j ∉ A` e `A ⊨ T_S`.
+- **Modelo NÃO — trava no controle uniforme (C)** — nenhum esquema uniforme PV controla os índices novos **(P)** (prescrever valores "nos novos" exige distinguir velho de novo, impossível por fórmula limitada); overspill **falha (P)** (as aproximações controlam só standard-finitamente muitos índices); rota vacua **fechada (P)** (o Teorema G0 garante índices novos abaixo de `m`); rota viva — **falsificadores periódicos (C)**, esquema enunciado, construção aberta.
+- **O lema que falta para os dois — o toolkit da codificação β (C)** — (C-β1) toda sequência PV-definível limitada de comprimento `m` tem código; (C-β2) independência dos valores em índices distintos (CRT). Fatos padrão da aritmética limitada, mas não estabelecidos no dossiê — e [K19] não fixa a codificação (a forma β do §2.3 é hipótese a verificar contra Kra95/Kra19).
+- **(Q-aut) segue ABERTA (C)**; **N.2/N.3 inalterada (C)** — travamentos independentes: (Q-aut), (∗′_fin) e R-β. K-equiv exato inalterado (P); a decisão (K1)/(K3) continua de Euzébio.
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*).
+
+**O que isto NÃO fecha:** (C1′), (Q-aut), (∗′_fin), R-β, (D-loc), N.2/N.3, Ambiguidades 9 e 11 — todos (C), inalterados.
+
+**Próximos passos:** (1) **fixar a codificação β** — ler a definição de sequência/projeção em Kra95 (§2) e Kra19 (§1) e provar (C-β1)/(C-β2); (2) **levantamento do código (SIM)** e **falsificadores periódicos (NÃO)**; (3) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (4) **Ambiguidade 9** — desambiguar H1 §1.1 (convenção operativa vs. leitura literal); (5) **Ambiguidade 11** — valores de `D` em índices novos; (6) **decisão (K1)/(K3)** — de Euzébio, não um teorema.
