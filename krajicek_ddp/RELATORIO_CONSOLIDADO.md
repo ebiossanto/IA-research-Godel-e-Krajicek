@@ -678,3 +678,20 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** (C1′), (Q-aut), (Q-reach), extração do Cor. 2.2, (D-loc), N.2/N.3, R-α, R-β, H-χ, Ambiguidades 9 e 11 — todos (C), inalterados.
 
 **Próximos passos:** (1) **(Q-reach)** — decidir se todo índice novo é alcançável como `code(N,v)` (reduzido a: existe um nome com `⌈log2 m⌉` circuitos de bit independentes?); (2) **extração** — reformular sem o Cor. 2.2 como premissa (condicional a (Q-aut) SIM); (3) **auditoria de R-α** — N3 §2.4 contra o framework `B(p)`/padrão-finito; (4) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (5) **Ambiguidade 9** — desambiguar H1 §1.1; (6) **Ambiguidade 11** — valores de `D` em índices novos.
+
+## 20. Adendo — (Q-reach) respondida SIM; Teorema K-equiv exato; N.2/N.3 segue aberta (10/12/2026)
+
+**O que foi registrado (10/12/2026):** a questão (Q-reach) — o passo que tornaria exato o Teorema K-equiv — foi respondida SIM, e o resultado está num arquivo novo — `krajicek_ddp/c-coord-q-reach.md` (nome-identidade `N_id`, atribuição testemunha, corolário de realizabilidade por genérico, Teorema K-equiv exato, mapa estreitado de N.2/N.3) — registrado no `INDICE.md` v6.72.
+
+**Vereditos:**
+
+- **(Q-reach) respondida SIM (P)** — todo índice novo é alcançável; mais: todo `i < m` em `M[G]` é alcançável — via o nome-identidade `N_id = ⟨r_1,…,r_ℓ⟩` com `ℓ = ⌈log2 m⌉`, cujos circuitos são os próprios átomos `r_j` de `p` (H1 §1.1 define `p` incluindo `(r_i)_{i<m}` — os `r_i` são as variáveis livres de `φ(r)`, G2 §1, logo `m` átomos distintos); a atribuição testemunha `v(r_j) = bit_j(i)` (e `0` fora) é PV-definível a partir de `i`, logo está em `M[G]` (fechado sob funções PV, [Kra98, Thm 4.1]).
+- **Caveat dissolvido (P):** o caveat de `c-coord-n2-n3-k1-k3.md` §2.3 — a premissa do nome-identidade não estava estabelecida — está dissolvido: a premissa vale via os `r_i`, não via os espelhos `a_s`; o tamanho de `|at(α)|` é **irrelevante** para (Q-reach). A resposta SIM vale em todo `M_0 ⊨ T_S`.
+- **Corolário — realizabilidade por genérico (P):** para cada `i < m`, existe `G` universal com `ν_G(N_id) = i`; logo `S^univ_{N_id} = {i < m}` (filtro gerado pelos `ℓ` literais é próprio; Claims 1–2 estendem a ultrafiltro).
+- **Teorema K-equiv EXATO (P):** **(K1) ⟺ ¬(Q-aut)**, sem ressalva de alcançabilidade — a decisão (K1)/(K3) é agora exatamente a decisão sobre (Q-aut), sem caveat.
+- **N.2/N.3 (C), inalterada:** (Q-reach) não decide (Q-aut) — que segue um fato sobre o código `α` (Ambiguidade 11) — nem (C1′). O que muda é a **forma** da bifurcação: a lista de pontos de travamento de N.2/N.3 fica com um só item, (Q-aut).
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*).
+
+**O que isto NÃO fecha:** (C1′), (Q-aut), extração do Cor. 2.2, (D-loc), N.2/N.3, R-α, R-β, H-χ, Ambiguidades 9 e 11 — todos (C), inalterados.
+
+**Próximos passos:** (1) **extração** — reformular sem o Cor. 2.2 como premissa (condicional a (Q-aut) SIM); (2) **auditoria de R-α** — N3 §2.4 contra o framework `B(p)`/padrão-finito; (3) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (4) **Ambiguidade 9** — desambiguar H1 §1.1; (5) **Ambiguidade 11** — valores de `D` em índices novos.
