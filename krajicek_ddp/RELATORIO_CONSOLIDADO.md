@@ -713,3 +713,21 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** (C1′), (Q-aut), (D-loc), N.2/N.3, R-α, R-β, H-χ, Ambiguidades 9 e 11 — todos (C), inalterados.
 
 **Próximos passos:** (1) **auditoria de R-α** — N3 §2.4 contra o arcabouço `B(p)`/padrão-finito; (2) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (3) **Ambiguidade 9** — desambiguar H1 §1.1; (4) **Ambiguidade 11** — valores de `D` em índices novos; (5) **decisão (K1)/(K3)** — de Euzébio, não um teorema.
+
+## 22. Adendo — Auditoria de R-α: H-χ é (∗′); construção não fecha (10/12/2026)
+
+**Documento:** `krajicek_ddp/c-coord-r-alfa.md` (10/12/2026).
+
+- **R-α = lema (∗′) (N2 §2.4)** — existe `M_0 ⊨ T_PV` com (S2)(S3)(S4) verdadeiras e nenhum `e ∈ M_0` com `ValidDer(e, Taut(α̂))`; segue ABERTO (C).
+- **Lacuna de N3 §2.4 relocalizada (P)** — a pergunta "χ_⊥ é omitível em toda M ⊨ T_S?" estava errada (mais forte que o necessário); a correta é **H-om-fin (nova)** — consistência de `A + (S2)(S3)(S4) + ∀x¬ValidDer(x, Taut(α̂))` para toda subteoria finita `A ⊆ T_PV`.
+- **Lema F-sem-canto (P, novo)** — subconjuntos finitos sem `χ≡⊤` são consistentes (constantes novas como 0); subconjuntos finitos com `χ≡⊤` são consistentes ⟺ (∗′_fin) — **a compacidade não reduz a dificuldade (P, circular no sentido preciso)**.
+- **Colagem padrão-finita (P, condicional)** — fecha a parte proposicional; não toca a parte Der/ValidDer — o gap estreita-se a um ponto exato.
+- **H-χ é (∗′) (P)** sob a única reconstrução coerente de χ (`χ_⊥(x) := ValidDer(x, Taut(α̂))`; `χ≡⊤ := ∀x¬ValidDer(x, Taut(α̂))`) — N3 nunca define χ; os "dois itens" de N3 §6 colapsam em um.
+- **Construção não fecha (P)** — a rota do submodelo trava na escolha simultânea dos falsificadores para todos os `i < m` com o fecho PV evitando `D = {e : ValidDer(e, Taut(α))}`; a coleção M-finita é indispensável ali (K.2 bloqueia a versão interna; a externa fica aberta (C)).
+- **Level-2 de N3 §7.6-2 INVIÁVEL (P)** como enunciado — nenhum α padrão existe; corrigido: só regressão do mecanismo.
+- **Correções de N3 (P)** — §2.4 (pergunta), §6 (dois itens → um), §7.6-2 (Level-2), N2 §2.4 (separação de tamanhos como plausibilidade, não prova).
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*).
+
+**O que isto NÃO fecha:** (C1′), (Q-aut), (D-loc), N.2/N.3, R-β, Ambiguidades 9 e 11 — todos (C), inalterados. R-α segue rota viva fora de H1 — sobrevive mesmo se (K1) for adotada.
+
+**Próximos passos:** (1) **(∗′_fin)** — a questão de evitação (§4.1) ou uma obstrução finita; (2) **R-β** — compressão `P→EF`; (3) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (4) **Ambiguidade 9** — desambiguar H1 §1.1; (5) **Ambiguidade 11** — valores de `D` em índices novos; (6) **decisão (K1)/(K3)** — de Euzébio, não um teorema.
