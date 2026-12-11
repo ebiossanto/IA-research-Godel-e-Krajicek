@@ -98,10 +98,11 @@ confirmada como "publicada" pela narrativa §3.2), **P3** (`wide-equations-gate`
 | # | Ação | Class. | Prioridade |
 |---|---|---|---|
 | P1 | ~~Ler A-375 e cruzar com `L-gct-026`~~ → **EXECUTADO 09/12: `A375_CRUZAMENTO_LGCT026.md`** — A-375 lido + 3 `.lean` verificados (0 sorry/axiom, statements batem); **questão 4×4×14×14 resolvida na literatura: dc(per₄)=15 (arXiv:2611.06658, 04/11)**; borda ∈ [9,15]; cadeia de prior art do `L-gct-026` em 9 itens | (A)-nc | **FEITO** |
-| P2 | Ler série A-378/392/393/395 (leitura P=NP "publicada" segundo narrativa) | (A)-nc | MÉDIA |
-| P3 | Acompanhar `wide-equations-gate` (live) e pausa A-398 | — | MÉDIA |
-| P5 | Monitorar o novo canal narrativo (`files.overview`) a cada rodada — primeira evidência em prosa do hub | — | MÉDIA |
-| P6 | Vigiar novas mudanças de schema do hub (a de 09/12 foi detectada só na 3ª execução) | — | MÉDIA |
+| P2 | ~~Ler série A-378/392/393/395 (leitura P=NP "publicada" segundo narrativa)~~ → **EXECUTADO 11/12: `pequalnp/A378_392_393_395_LEITURA_PNP.md`** — 4 artigos lidos inteiros (A-393 = reedição corrigida do A-392; A-395 builda o Lean 43/43 e dá `UNDECIDED` num grafo de 22 vértices; repo `zizorobotics/pvsnp` @ `bd8740e`; kit `amantinband/pvsnp-reading`); nada sobre P vs NP é concluído; **prior art derivado: Lauria–Nordström `arXiv:2306.00125` (grau linear em coloribilidade) = (A)-nc não verificado → nova ação P9-b** | (A)-nc | **FEITO** |
+| P3 | ~~Acompanhar `wide-equations-gate` (live) e pausa A-398~~ → **CHECADO 11/12**: linha **`live`** no mapa vivo (`b3f9e53cb667`, rows `L-clb-567/572/523-525`, last 06/12, "one leg is on it"); pausa A-398 (06→07/12) **encerrada** — sem A-399+ no `news` (`1f06a753bca1` inalterado) e `checked` subindo (154 061 em 11/12) | — | **FEITO (monitorar)** |
+| P5 | Monitorar o novo canal narrativo (`files.overview`) a cada rodada — primeira evidência em prosa do hub | — | MÉDIA (rotina) |
+| P6 | Vigiar novas mudanças de schema do hub (a de 09/12 foi detectada só na 3ª execução) | — | MÉDIA (rotina; corrigido no `varredura.py` em 09/12) |
+| P7 | ~~Monitorar: o hub ingestou dc(per₄)=15?~~ → **CHECADO 11/12: NÃO** — `2611.06658`/Sheshadri/Grenet **ausentes** em `head.json`, `overview` (narrativa de 06/12 e dado `b3f9e53cb667`), `plan_v2`, `news`, `papers`, `letters`, `eliminated`; "14 by 14" só na narrativa deles (pergunta, não resposta) → **registro segue atrasado na literatura** | — | **FEITO (continua ALTA)** |
 
 *Fontes: `data.pequalnp.com/head.json` · `daily/2026-12-09_{overview,overview_LIVE_POINTER,
 overview_NARRATIVE,overview_FULL}.json` · snapshots 07/12. Correção em `pequalnp/varredura.py`.

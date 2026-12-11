@@ -251,6 +251,25 @@ apertada0,03.
 
 ---
 
+**Linha de prior art a citar na submissão (ação A3 da `varredura_web` 27/11;
+adicionada 11/12/2026 — adição bibliográfica, nenhuma hipótese/veredito muda):**
+
+- **(A)** J. H. Lutz, N. Lutz, *Algorithmic information, plane Kakeya sets, and
+  conditional dimension*, ACM Trans. Comput. Theory **10**(2):7:1–7:22, 2018,
+  DOI `10.1145/3201783` — **princípio point-to-set** (dimensão efetiva de um
+  ponto de um conjunto determina a dimensão clássica do conjunto). É a ponte
+  "dimensão fractal × lógica/complexidade": **existe na literatura** e deve ser
+  citada — o que é nosso é a régua `minref`/os estratos, **não** a ponte.
+- **(A)-nc** E. Mayordomo, A. Nies, *Fractal dimensions and profinite groups*,
+  arXiv:`2502.09995` (14/02/2025) — dimensão fractal × grupos profinitos.
+- **(A)-nc** J. H. Lutz, R. Qi, L. Yu, *The Point-to-Set Principle and the
+  Dimensions of Hamel Bases*, arXiv:`2109.10981` (2021) — bases de Hamel via
+  dimensão fractal efetiva.
+
+*Verificação: as três referências foram conferidas contra o registro/arXiv em
+11/12/2026 (DOI e arXiv IDs verificados); nenhuma delas é resultado deste
+documento. Referee da adição: r7 do arquivo `33_..._referee.md`.*
+
 **Referências:** `32_` + referee (A1–A8 → §1.1) · `31_`–`28_` (linha) ·
 `gk_proof_fractal_v6.py` (pré-registro executável) · Cochran (1954) Q ·
 Efron (1993) BCa · Politis & Romano (1994) bootstrap estratificado ·

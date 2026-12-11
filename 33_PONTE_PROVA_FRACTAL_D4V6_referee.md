@@ -147,3 +147,16 @@ H_E1 a CONFIRMADO (é PARCIAL); afirmar degradação por z0 com n=3 (A5).
 (ii) monitorar z0/`drat:cadeia−τ` (A5); (iii) se flags ≥4 de novo,
 estreitar concordância (A7); (iv) refinar frase do §4.3 para "sem
 tendência detectável" (A6); (v) H_C2 (EF) inalterada.
+
+---
+
+## r7 (11/12/2026) — adição bibliográfica (ação A3 da varredura_web 27/11)
+
+| # | Objeção | Resposta |
+|---|---|---|
+| B1 | "Adicionar 3 referências muda algum veredito?" | Não. O bloco novo é **só bibliografia** (Lutz+Lutz 2018 DOI 10.1145/3201783; Mayordomo-Nies arXiv:2502.09995; Lutz-Qi-Yu arXiv:2109.10981); nenhuma hipótese, métrica ou veredito (H_E1..H_F5) foi tocado — diff restrito ao fim do arquivo. |
+| B2 | "A ponte dimensão x lógica é nossa?" | **Não** — declarado literalmente no bloco: a ponte point-to-set é **(A)** da literatura; nosso é a régua minref/estratos. Era exatamente o risco de 'roda' apontado em A3. |
+| B3 | "Referência inventada?" | DOI/arXiv IDs verificados em 11/12/2026 (arXiv API + referência [15] de arXiv:2403.08278 para o DOI do Lutz-Lutz). Mayordomo-Nies e Lutz-Qi-Yu = (A)-nc (preprints, sem conferência de publicação). |
+| B4 | "Referee de prosa novo é obrigatório?" | Adição bibliográfica sem claim matemático: rodada registrada aqui (r7) em vez de doc novo; lints re-executados após a edição. |
+
+**Veredito r7:** adição **aprovada**; nenhum resultado novo é afirmado.

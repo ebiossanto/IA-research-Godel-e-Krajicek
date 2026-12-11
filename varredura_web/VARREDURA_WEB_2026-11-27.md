@@ -88,12 +88,12 @@ Busca (MO + blogs + "gap step (5) Log(M"): **nada** — nenhum terceiro reportou
 
 | # | Ação | Class. | Prioridade |
 |---|---|---|---|
-| A1 | Referenciar **arXiv:2604.04830** (FDP forte falha) e **2607.13540** (ZK efetiva) no corpus (via referee) | (A)-nc | **ALTA** — prior art direto do `DD_Res`/geradores |
-| A2 | Nota de errata ①: reforço — sem duplicata pública, autor acessível via INI | (P) | **ALTA** |
-| A3 | D4′: citar a linha **point-to-set/Lutz–Mayordomo–Nies** na futura submissão experimental | (A) | ALTA (evitar "roda") |
-| A4 | Monitorar **LFCW03 (30/11–04/12)** + talks do LFC (INI grava) | — | MÉDIA |
-| A5 | Ler palestra de **Ren sobre Range Avoidance** ↔ frente D | (A) | MÉDIA |
-| A6 | Repetir contagem de citações (chave própria) | — | BAIXA |
+| A1 | Referenciar **arXiv:2604.04830** (FDP forte falha) e **2607.13540** (ZK efetiva) no corpus (via referee) | (A)-nc | ~~ALTA~~ → **FEITO** (já em `krajicek_ddp/C_disjuncao_viavel.md` refs [Kra26-fdp]/[RWZ26…] + `D_geradores_consequencias.md` + `NOVAS_REFERENCIAS_2026_referee.md`, com escopo checado: "não menciona Resolução/enfraquecimento/DD_P") |
+| A2 | Nota de errata ①: reforço — sem duplicata pública, autor acessível via INI | (P) | **ALTA — AÇÃO DO AUTOR (não executável pelo agente):** janela INI Cambridge LFC (set–dez/2026, Krajíček organizador) + `27_MATHOVERFLOW_PERGUNTA.md` só com confirmação; duplicata pública = **nenhuma** (P7 da varredura web) |
+| A3 | D4′: citar a linha **point-to-set/Lutz–Mayordomo–Nies** na futura submissão experimental | (A) | ~~ALTA~~ → **FEITO 11/12/2026**: bloco em `33_PONTE_PROVA_FRACTAL_D4V6.md` (Lutz–Lutz ACM TOCT 2018 DOI `10.1145/3201783` = **(A)**; Mayordomo–Nies `arXiv:2502.09995` e Lutz–Qi–Yu `arXiv:2109.10981` = **(A)-nc**) + referee **r7** no `33_..._referee.md` |
+| A4 | Monitorar **LFCW03 (30/11–04/12)** + talks do LFC (INI grava) | — | MÉDIA → janela **encerrada 04/12**; gravações/acts: verificar em `newton.ac.uk/event/lfc` quando acessível (transporte falhou em 11/12) |
+| A5 | Ler palestra de **Ren sobre Range Avoidance** ↔ frente D | (A) | MÉDIA (aberto) |
+| A6 | Repetir contagem de citações (chave própria) | — | ~~BAIXA~~ → **FEITO 11/12/2026**: **Semantic Scholar OK (200) — 4 citações** para DOI `10.46298/lmcs-22(2:14)2026`: *Jump Operators…* (FOCS 2024), *The Proof Analysis Problem* (FOCS 2025, `arXiv:2506.16956`), *Forcing with random variables…* (`arXiv:2603.10908`), *Nonstandard combinatorial ultrafilters…* (`arXiv:2610.15018`); **Crossref = 0**; **OpenAlex = mal-attached CONFIRMADO** (o DOI devolve outro trabalho de Krajíček, `W4386850379`/`arXiv:2303.10637`, cited_by 6 — não usar) |
 
 *Fontes primárias usadas: arxiv.org/abs/2506.20221 · lmcs.episciences.org/18158 ·
 export.arxiv.org/api · api.openalex.org · newton.ac.uk/event/lfc · talks.cam.ac.uk ·

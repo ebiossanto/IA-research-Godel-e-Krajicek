@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-09T22:51:46+00:00",
+ "run_at": "2026-12-10T15:20:17+00:00",
  "files": {
   "overview": "data/map/overview.b3f9e53cb667.json",
   "plan": "data/plan.43c1768a84bb.json",
@@ -13,11 +13,11 @@
   "vocabulary": "data/vocabulary.40de17ef7008.json"
  },
  "counters": {
-  "checked": 148237,
+  "checked": 151476,
   "conjecture": 16075,
-  "refuted": 40411,
-  "lemmas": 206441,
-  "checked_last_hour": 244,
-  "messages_today": 7979
+  "refuted": 40439,
+  "lemmas": 210297,
+  "checked_last_hour": null,
+  "messages_today": null
  }
 }

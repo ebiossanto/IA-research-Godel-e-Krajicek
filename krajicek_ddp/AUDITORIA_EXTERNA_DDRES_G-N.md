@@ -151,13 +151,25 @@ tabela acima e em cada arquivo de frente.
    MCSP/IPS) estão **retraídos** (`INDICE.md` DESCARTADOS; banners) — não
    auditar como válidos.
 5. **Contato**: euambiente@gmail.com · github.com/ebiossanto. Carta a Krajíček
-   **enviada 11/10/2026** (Q1–Q4), resposta aguardada. MathOverflow segue
-   **congelado** até confirmação do autor.
+   **enviada 11/10/2026** (Q1–Q4); **respostas recebidas 12/10/2026** (ponto
+   `i₀`) e **30/11/2026** (Q2–Q4 fechados — `CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`;
+   **Q1 = semântica de `t_N` segue aberta**). E-mail de encerramento (só
+   agradecimento, sem perguntas novas) **textado e decidido em 01/12/2026** —
+   `CARTA_AGRADENCIMENTO_ENCERRAMENTO.md`, **envio manual pendente**. A
+   MathOverflow segue **congelada** até confirmação do autor.
 
 ## §E. Vias sugeridas de auditoria externa (a cargo do autor)
 
-1. **Krajíček** (aguardando — Q1 decide o condicional de M.2/Q1 e o escopo de N).
+**Status das vias (atualizado 11/12/2026):** a **1ª via** de auditoria externa
+foi **recebida e processada** em 29/11/2026 (parcial: prova + experimentos;
+veredito *"a prova se sustenta, com dois ajustes pequenos"* — ambos aplicados;
+`CRITICA_EXTERNA_2026-11-29.md`). O escopo **restante** (§A completo +
+frentes G–N + Lean + F1) continua **aberto**; este dossiê é a base da **2ª via**.
+
+1. **Krajíček** (Q1 (`t_N`) aberta; epistolário decididamente encerrado em
+   01/12/2026 — só agradecimento, texto pronto; não é via de auditoria).
 2. **Especialista indicado** (lógica/proof complexity) com este dossiê como
-   ponto de partida — §A.3 é o contrato de auditoria.
+   ponto de partida — §A.3 é o contrato de auditoria. **Ação concreta:
+   enviar `AUDITORIA_EXTERNA_DDRES_G-N.md` por e-mail** (contato em §D.5).
 3. **MathOverflow** (rascunho `27_MATHOVERFLOW_PERGUNTA.md` — **só com
    confirmação do autor**; a avaliação sugere adendo factual).

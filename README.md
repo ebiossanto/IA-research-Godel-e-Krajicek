@@ -1,7 +1,7 @@
 ﻿# IA Research: Gödel e Krajíček
 
 **Status:** Notas exploratórias + campanha DD_P com **revisão interna estruturada** (não submetido; não peer review)
-**Última atualização:** 28 de novembro de 2026
+**Última atualização:** 11 de dezembro de 2026
 
 > **Nota:** Estes trabalhos são estudos de ideias desenvolvidos com ferramentas de
 > inteligência artificial. O autor é um estudante, entusiasta e pesquisador com um
@@ -53,7 +53,10 @@ teoremas 5 e 6. **Não usar como resultado.** Banner de retração no topo de
 Verificação própria, com referee hostile **interno** por entrega, sobre
 **Krajíček, J., arXiv:2506.20221v4/v5 (LMCS 22(2:14)2026)**: pasta
 [`krajicek_ddp/`](krajicek_ddp/) — 14 frentes (A–N) + 3 entregas da terceira
-onda (N2, C2, Q2), todas com rodadas internas de crítica processadas.
+onda (N2, C2, Q2) + **quarta onda `c-coord`** (DD16, 10/12/2026: Teorema E1 e
+Q-compactness **fechados (P)**; N.2/N.3, R-α, R-β, H-χ, (∗′_fin) e (Q-aut)
+**abertos (C)** — backlog em `krajicek_ddp/c-coord-abertos.md`), todas com
+rodadas internas de crítica processadas.
 Resultados principais (todos (P), com logs):
 
 1. **Lacuna verbatim** no passo (5) da prova do Teorema 4 (v4) / Teorema 3 (v5),

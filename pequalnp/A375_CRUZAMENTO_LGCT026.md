@@ -127,7 +127,7 @@ consistente com a exclusão de car. 2 que já registramos na família 379.
 | R2 | "dc(per₄)=15 contradiz `L-gct-026`?" | Não — assintótico m ≥ 1408, vazio em m=4 (§5.1) |
 | R3 | "[37,46] implica algo em P vs NP?" | Não — disclaimer literal do próprio A-375; repetido aqui |
 | R4 | "Você compilou os .lean?" | **Não** — leitura + 0 sorry/axiom + runs Success; limitação explícita (§2) |
-| R5 | "Commit do L-pcx-746 ausente — conclusão frágil?" | Conteúdo do tip `4db4bf95` (06/12) + run Success (03/12); **equivalência run↔tip não verificada** — lacuna em P8 |
+| R5 | "Commit do L-pcx-746 ausente — conclusão frágil?" | ~~Conteúdo do tip `4db4bf95` (06/12) + run Success (03/12); **equivalência run↔tip não verificada** — lacuna em P8~~ → **FECHADA 11/12/2026 (P8):** commit `4cbe279e1d2d` (03/12 12:09:46Z) + run 12:09:53Z = **7 s**, mesmo delta do 745 |
 | R6 | "dc(per₃)=7 × '4 termos' = contradição?" | Não — medidas diferentes (§4, consistências) |
 | R7 | "Narrativa do hub está errada?" | Não afirmado — duas leituras registradas (§3), sem acusação |
 | R8 | "Taxonomia (A) vs (A)-nc arbitrária?" | Só MR04 e CCL08 têm DOI de publicação conferido → **(A)**; demais preprints → **(A)-nc**; tabela item a item (§4) |
@@ -139,9 +139,9 @@ consistente com a exclusão de car. 2 que já registramos na família 379.
 | # | Ação | Class. | Prior. |
 |---|---|---|---|
 | P1 | ~~Ler A-375 e cruzar com `L-gct-026`~~ → **EXECUTADO (este documento)** | (A)-nc | **FEITO** |
-| P7 | Monitorar: o hub ingestou dc(per₄)=15? (narrativa/plan_v2/eliminated mudarem = sinal) | — | **ALTA** |
-| P8 | Completar proveniência: commit de `L_pcx_746.lean` (API GitHub 500 na auditoria) | — | BAIXA |
-| P9 | Opcional: leitura de `L-pcx-749`/demais pcx recentes na mesma família aditiva | (A)-nc | BAIXA |
+| P7 | ~~Monitorar: o hub ingestou dc(per₄)=15?~~ → **CHECADO 11/12/2026: NÃO ingestou** (busca por `2611.06658`/Sheshadri/Grenet negativa em `head`, `overview`, `plan_v2`, `news`, `papers`, `letters`, `eliminated`) | — | **FEITO — continua ALTA (repetir a cada rodada)** |
+| P8 | ~~Completar proveniência: commit de `L_pcx_746.lean` (API GitHub 500 na auditoria)~~ → **RESOLVIDO 11/12/2026**: `open-goat/pequalnp-proofs` commit **`4cbe279e1d2d44dfa74d67e0fcbea21ed1d04336`** (03/12/2026 12:09:46Z, mensagem *"L-pcx-746 (#155653)"*, path `lean/PEqualNP/Outside/L_pcx_746.lean`); o run do feed aceitou às 12:09:53Z = **7 s depois** (mesmo delta do `L_pcx_745` ✔) — **lacuna da referee R5 fechada**; método validado: o mesmo search devolve `f332d4c1b4…` para o 745, bate com o já registrado | — | **FEITO** |
+| P9 | ~~Opcional: leitura de `L-pcx-749`/demais pcx recentes na mesma família aditiva~~ → **SEM ALIMENTO 11/12**: `L-pcx-747/748/749` **não existem** no mapa vivo; **P9-b (novo):** ler `arXiv:2306.00125` (Lauria–Nordström, grau linear do PC em coloribilidade — prior art do A-395) antes de qualquer uso | (A)-nc | **FEITO (P9-b aberto, BAIXA)** |
 | — | P2–P6 (VARREDURA 09/12) seguem em aberto | — | — |
 
 *Fontes: `data.pequalnp.com` (article A-375, feed proof_complexity, head.json) ·
