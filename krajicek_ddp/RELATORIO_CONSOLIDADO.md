@@ -661,3 +661,20 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** (Q-aut), extração do Cor. 2.2, (D-loc), N.2/N.3, R-α, R-β, H-χ, Ambiguidades 9 e 11 — todos (C), inalterados.
 
 **Próximos passos:** (1) **Decisão (K1)/(K3)** — ou construção de modelos com cada desfecho de (Q-aut); (2) **extração** — reformular sem o Cor. 2.2 como premissa; (3) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (4) **Ambiguidade 9** — desambiguar H1 §1.1; (5) **Ambiguidade 11** — valores de `D` em índices novos.
+
+## 19. Adendo — N.2/N.3 direto: (K1) é (Q-aut) reescrita; Teorema G0; dicotomia segue aberta (10/12/2026)
+
+**O que foi registrado (10/12/2026):** a dicotomia N.2/N.3 foi trabalhada diretamente, testando (K1) — a decisão pendente de `c-coord-fixar-d.md` §4 — e o resultado está num arquivo novo — `krajicek_ddp/c-coord-n2-n3-k1-k3.md` (Teorema K-equiv, três testes de (K1), Teorema G0, correção de alcance do lema da transferência, questão (Q-reach)) — registrado no `INDICE.md` v6.71.
+
+**Vereditos:**
+
+- **(K1) não é hipótese independente (P): é (Q-aut) reescrita (Teorema K-equiv)** — (K1) ⟹ (Q-aut) = NÃO, e (Q-aut) = NÃO ⟺ (K1) nos índices novos alcançáveis; a equivalência plena é condicional a **(Q-reach) (C, nova)** — todo índice novo é alcançável como `code(N,v)`? (condicional ao nome-identidade com `⌈log2 m⌉` circuitos de bit independentes; o índice novo do Teorema G0 já é alcançável, via `N_s`).
+- **(K1) não decidida pelos três testes (P):** a transferência confirma (K1) só nos índices antigos e é silenciosa nos novos; o G de E-flex só realiza índice antigo; o `T_f` de (Q-W) é silencioso (a refutação não usa nem produz fatos sobre disjuntos novos).
+- **Teorema G0 (P, novo):** existe `G` universal falsificando **todos** os disjuntos antigos; seu `s(ν_G)` é **novo** e `ν_G` satisfaz `(α)_{s(ν_G)}` — via o Lema (tautologia na extensão, P): `M[G] ⊨ Taut(α)` para todo `G` universal (M.1 + `Σ^b_1`-elementaridade). O caso (b) — genérico falsificando todos os disjuntos, antigos e novos — é **impossível (P)**, não apenas não-construído. Mesmo assim G0 é silencioso sobre (K1): satisfatibilidade na extensão não é falsificabilidade na base.
+- **Correção de alcance do lema da transferência (P):** o alcance provado é `i ∈ M_0` (a prova usa (S4) em `M_0`); a refutação de ⟸ vale para `G` com `s(ν_G) ∈ M_0` — o G de E-flex basta como testemunha, então o teorema (⟸ falsa) **permanece**; só cai a frase "`G` universal qualquer" na prova. Correção de precisão, não retração.
+- **Dicotomia N.2/N.3 (C), inalterada:** a decisão (K1)/(K3) é a bifurcação, não a decisão — se (K1) for adotada, a rota H1 morre (sem autologia não há o que extrair) e (C1′) só se decide via R-α (ou exibindo `EF ⊢ Taut(α)` diretamente, sem rota atual); se (K3) for mantida, a rota H1 vive condicionalmente a (Q-aut) SIM + extração reformulada. R-β segue com relação indeterminada e não decide diretamente.
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*).
+
+**O que isto NÃO fecha:** (C1′), (Q-aut), (Q-reach), extração do Cor. 2.2, (D-loc), N.2/N.3, R-α, R-β, H-χ, Ambiguidades 9 e 11 — todos (C), inalterados.
+
+**Próximos passos:** (1) **(Q-reach)** — decidir se todo índice novo é alcançável como `code(N,v)` (reduzido a: existe um nome com `⌈log2 m⌉` circuitos de bit independentes?); (2) **extração** — reformular sem o Cor. 2.2 como premissa (condicional a (Q-aut) SIM); (3) **auditoria de R-α** — N3 §2.4 contra o framework `B(p)`/padrão-finito; (4) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (5) **Ambiguidade 9** — desambiguar H1 §1.1; (6) **Ambiguidade 11** — valores de `D` em índices novos.
