@@ -731,3 +731,16 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** (C1′), (Q-aut), (D-loc), N.2/N.3, R-β, Ambiguidades 9 e 11 — todos (C), inalterados. R-α segue rota viva fora de H1 — sobrevive mesmo se (K1) for adotada.
 
 **Próximos passos:** (1) **(∗′_fin)** — a questão de evitação (§4.1) ou uma obstrução finita; (2) **R-β** — compressão `P→EF`; (3) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (4) **Ambiguidade 9** — desambiguar H1 §1.1; (5) **Ambiguidade 11** — valores de `D` em índices novos; (6) **decisão (K1)/(K3)** — de Euzébio, não um teorema.
+
+## 23. Adendo — (∗′_fin) aberta: evitação sem argumento nem obstrução (10/12/2026)
+
+**Documento:** `krajicek_ddp/c-coord-r-alfa-fin.md` (10/12/2026).
+
+- **(∗′_fin) = versão finita de R-α** — dado `M ⊨ T_S` com testemunha `e₀` de `ValidDer(e₀, Taut(α))`, existe uma escolha de falsificadores `y_i` (um por `i < m`) cujo fecho PV evita `D = {e : ValidDer(e, Taut(α))}`? Segue ABERTA (C).
+- **Sem argumento nem obstrução visíveis (C)** — cada `y_i` interage com os demais via termos PV, que podem cair em `D`; K.2 bloqueia só a coleção interna, não a externa; a separação de tamanhos de N2 §2.4 dá plausibilidade, não prova.
+- **R-α segue aberto exatamente nesse ponto de evitação (C)**; **N.2/N.3 segue ABERTA (C)** com (Q-aut) e (∗′_fin) como travamentos independentes.
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*).
+
+**O que isto NÃO fecha:** (C1′), (Q-aut), (D-loc), N.2/N.3, R-β, Ambiguidades 9 e 11 — todos (C), inalterados.
+
+**Próximos passos:** (1) **R-β** — compressão `P→EF`; (2) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (3) **Ambiguidade 9** — desambiguar H1 §1.1; (4) **Ambiguidade 11** — valores de `D` em índices novos; (5) **decisão (K1)/(K3)** — de Euzébio, não um teorema.
