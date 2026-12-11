@@ -695,3 +695,21 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** (C1′), (Q-aut), extração do Cor. 2.2, (D-loc), N.2/N.3, R-α, R-β, H-χ, Ambiguidades 9 e 11 — todos (C), inalterados.
 
 **Próximos passos:** (1) **extração** — reformular sem o Cor. 2.2 como premissa (condicional a (Q-aut) SIM); (2) **auditoria de R-α** — N3 §2.4 contra o framework `B(p)`/padrão-finito; (3) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (4) **Ambiguidade 9** — desambiguar H1 §1.1; (5) **Ambiguidade 11** — valores de `D` em índices novos.
+
+## 21. Adendo — Extração reformulada E*: E*-S impossível; (A) bloqueada, não refutada (10/12/2026)
+
+**Documento:** `krajicek_ddp/c-coord-extracao-reformulada.md` (10/12/2026).
+
+- **Extração original MORTA (P)** — premissa impossível: o Cor. 2.2 não segue de `T_f` (derivação quebrada na raiz); "coberto" é trivial (todo nome é coberto, por (S4)); o Thm 2.1 original de H1 é FALSO, não só lacunar. H1 não enuncia a extração como teorema preciso (só pelo candidato X) e não especifica o que o estudante faz com a refutação — especificação incompleta.
+- **Extração reformulada E* (condicional a (Q-aut) SIM)** — desambiguada em três formas, com veredito por forma:
+  - **E*-S (estudante): IMPOSSÍVEL (P)** — nenhum estudante p-tempo vence `DD_P` na entrada `(π, α, m)` em número algum de rodadas (Lema 1: nenhum índice antigo é resposta válida, por (S4); Lema 2: as saídas do estudante estão em `M_0`); corrobora TF-2 de H1 §3.2; (Q-reach) não ajuda (o `v` que realiza o índice novo está em `M[G]`).
+  - **E*-φ (interna): ABERTA (C)** — aponta para o lado errado (a autologia falsifica `φ` em `M[G]`, não a prova) e a única rota conhecida (Thm 2.1-corrigido) exige (J), que todo `T_f` refutante viola.
+  - **E*-C (circuito): ABERTA (C)** — duplamente condicional (transferência do padrão [Kra98, Claim 1] não exibida; hipótese de não-reconhecibilidade não assumida para `M_0`).
+  - **Candidato X: ABERTO (C)** — parte `δ_{N_s}` plausivelmente P-bounded (invariante de laço, `O(|α|)`); obstáculo exato na parte `¬τ_{N_s}` (prova ingênua `~2^t · poly(|α|)`, exponencial; prova uniforme/simbólica em EF não exibida); mesmo provado, X não fecharia a extração.
+- **(A) BLOQUEADA (C), não refutada** — Q-compactness (P) + extração sem rota viva; a rota H1 para (C1′) está bloqueada na extração; declarar (A) morta seria overclaim.
+- **Correção de D-2/D-3 (P)** — a lista de ingredientes de (A) passa a "(Q-aut) + extração", com a extração desambiguada em E*-S (impossível), E*-φ (aberta, lado errado), E*-C (aberta, duplamente condicional) e X (aberto).
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*).
+
+**O que isto NÃO fecha:** (C1′), (Q-aut), (D-loc), N.2/N.3, R-α, R-β, H-χ, Ambiguidades 9 e 11 — todos (C), inalterados.
+
+**Próximos passos:** (1) **auditoria de R-α** — N3 §2.4 contra o arcabouço `B(p)`/padrão-finito; (2) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (3) **Ambiguidade 9** — desambiguar H1 §1.1; (4) **Ambiguidade 11** — valores de `D` em índices novos; (5) **decisão (K1)/(K3)** — de Euzébio, não um teorema.
