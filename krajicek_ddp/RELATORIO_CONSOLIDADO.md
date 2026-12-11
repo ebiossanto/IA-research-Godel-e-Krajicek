@@ -744,3 +744,21 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** (C1′), (Q-aut), (D-loc), N.2/N.3, R-β, Ambiguidades 9 e 11 — todos (C), inalterados.
 
 **Próximos passos:** (1) **R-β** — compressão `P→EF`; (2) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (3) **Ambiguidade 9** — desambiguar H1 §1.1; (4) **Ambiguidade 11** — valores de `D` em índices novos; (5) **decisão (K1)/(K3)** — de Euzébio, não um teorema.
+
+## 24. Adendo — Auditoria de R-β: aberta e mal enunciada; atalho (Q-W)+N.1 bloqueado (10/12/2026)
+
+**Documento:** `krajicek_ddp/c-coord-r-beta.md` (10/12/2026).
+
+- **R-β desambiguado (P)** — "comprimir `π` aberta para EF" funde três perguntas nunca separadas: **R-β1** simulação (`P ⊢ α` aberta dá `EF ⊢ α` aberta? — nem a convenção de "EF provar uma fórmula aberta" está fixada); **R-β2** fechamento (`EF ⊢ α` aberta dá `EF ⊢ Taut(α)` fechada?); **R-β3** tamanho (a prova é `≤ poly(|α|)` ou apenas não-padrão `≥ 2^{at(α)}`?).
+- **Correção bibliográfica (P)** — N1 §0.3, citado como o bloqueio, não existe como seção; o conteúdo vive em N1 §0 item 3 e §4.
+- **Dois bloqueios empilhados (P)** — R-β1 já é (C) por si só; mesmo que o fechamento fosse resolvido, a simulação restaria, e vice-versa.
+- **Rota natural do fechamento morta por K.2, sem impossibilidade provada (P)** — passar da prova esquemática ao big-and fechado exige coletar instâncias por-`v` (coleção sharply-bounded, indisponível em `M_0`); mas uma prova uniforme/simbólica contornaria a coleção — nenhuma foi exibida nem refutada.
+- **K.2 mata só o esquema global BB (P)** — sobrevivem instâncias particulares de coleção, coleção externa e provas uniformes; a "montagem particular" é o nome desse espaço, não uma construção.
+- **Obstáculo de tamanho colapsa no candidato X (P)** — a prova ingênua enumera `~2^t` casos; a prova uniforme/simbólica não está exibida.
+- **Adendo §6 (P)** — o atalho (Q-W)+N.1 está **bloqueado**: a travessia é a prova literal de `¬τ_{N_s}`, de tamanho `~2^t`, cuja existência em `M_0` é aberta (Amb. 9, localizada na ponte de N.1); relações exatas R-β/(C1′); mecanismo do carregador `e_T` explicitado (C); correção da equivalência de q-compactness §1 — a direção ⟸ é completude de EF relativa a `B(p)`, aberta para `T_f` não-padrão.
+- **R-β segue ABERTA (C) e mal enunciada**; **N.2/N.3 inalterada (C)** — travamentos independentes: (Q-aut), (∗′_fin) e R-β.
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*).
+
+**O que isto NÃO fecha:** (C1′), (Q-aut), (∗′_fin), (D-loc), N.2/N.3, Ambiguidades 9 e 11 — todos (C), inalterados.
+
+**Próximos passos:** (1) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (2) **Ambiguidade 9** — desambiguar H1 §1.1 (convenção operativa vs. leitura literal); (3) **Ambiguidade 11** — valores de `D` em índices novos; (4) **decisão (K1)/(K3)** — de Euzébio, não um teorema.
