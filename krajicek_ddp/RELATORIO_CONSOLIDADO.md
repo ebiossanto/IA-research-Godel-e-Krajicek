@@ -791,3 +791,33 @@ repositório pode saltá-la.
 **O que isto NÃO fecha:** (C1′), (Q-aut), (∗′_fin), R-β, (D-loc), N.2/N.3, Ambiguidades 9 e 11 — todos (C), inalterados.
 
 **Próximos passos:** (1) **falsificador por classe (NÃO)** e **levantamento do código (SIM)**; (2) **(D-loc)** — a forma local de (C-coord) para os nomes de um `T_f` dado; (3) **Ambiguidade 9** — desambiguar H1 §1.1 (convenção operativa vs. leitura literal); (4) **Ambiguidade 11** — valores de `D` em índices novos; (5) **decisão (K1)/(K3)** — de Euzébio, não um teorema.
+
+## 27. Adendo — (D-loc): pergunta parametrizada por `T_f`; reparo do passo (2) indisponível na forma necessária (10/12/2026; enviado 12/12/2026)
+
+**Documento:** `krajicek_ddp/c-coord-d-loc.md` (10/12/2026).
+
+- **(D-loc) em geral é `T_f`-dependente (P)** — vale para alguns `T_f` refutantes, falha para outros; não é uma pergunta sim/não, é parametrizada por `T_f`, com critério exato (cobertura dos nomes).
+- **Instância positiva não-vacua SIM (P)** — `T_f^⊤` com o nome constante `N_⊤`; mas a instância é degenerada (`N_⊤` realiza só o índice 1) e não carrega o passo (2).
+- **Contraexemplo local SIM (P)** — `T_f'` com `N_{i₀}`.
+- **Como reparo do passo (2): não disponível na forma necessária (P)** — o passo (2) precisa de coordenação para os nomes canônicos que realizam `i = ν_G(N)` arbitrário, e esses são os nomes ruins (`N_{i₀}`) ou abertos: para `T_f ∋ N_id`, (D-loc) ⟺ cobertura de `N_id`, **(C) aberta**.
+- **N.2/N.3 (C), inalterada.**
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*).
+
+**O que isto NÃO fecha:** (C1′), (Q-aut), (∗′_fin), R-β, N.2/N.3, Ambiguidades 9 e 11 — todos (C), inalterados.
+
+**Próximos passos:** (1) Ambiguidades 9 e 11 (adendo §28); (2) decisão (K1)/(K3), de Euzébio; (3) falsificador por classe (NÃO) e levantamento do código (SIM).
+
+## 28. Adendo — Ambiguidades 9 e 11: uma resolvível por decisão, outra não resolvível por prova; independentes (10/12/2026; enviado 12/12/2026)
+
+**Documento:** `krajicek_ddp/c-coord-amb-9-11.md` (10/12/2026).
+
+- **Amb. 9 — resolvível por decisão (P)**: fixar H1 §1.1 na convenção operativa de `[τ_N]` (`[τ_N] = 1 ⟺ W_N ≠ ∅`, representante constante em `B(p)`), preservando Q-compactness, no-G e as refutações de (B) e M.4 como vereditos no nível de `B(p)`; a leitura literal vira a questão aberta separada **(Q-τ-lit) (C)** — a refutação interna exigiria a prova de `¬(big-OR)`, de tamanho `~2^t`, cuja existência em `M_0` é aberta. Se a leitura literal fosse canônica, os quatro vereditos reverteriam a abertos.
+- **Amb. 11 — não resolvível por prova a partir dos axiomas (P)**: os valores de `D` em índices novos são fatos sobre o código `α`, não determináveis pelos axiomas; as vias são a decisão **(K1)/(K3)** ou a construção de dois modelos (C) — e a construção decidiria a realizabilidade, não o valor no `M_0` dado.
+- **Independência (P)** — Amb. 9 afeta Q-compactness/no-G/(B)/M.4; Amb. 11 afeta (Q-aut)/rota H1 e a decisão (K1)/(K3); nenhuma resolução de uma toca na outra.
+- **O que falta são decisões de Euzébio** (adotar a convenção operativa em H1 §1.1; (K1)/(K3)), não um teorema.
+- **N.2/N.3 e (C1′) (C), inalteradas** — travamentos independentes: (Q-aut), (∗′_fin) e R-β.
+- **DD16 não altera DD7** (M.2/N.1 firmes sob R1*).
+
+**O que isto NÃO fecha:** (C1′), (Q-aut), (∗′_fin), R-β, N.2/N.3, (Q-τ-lit) — todos (C), inalterados.
+
+**Próximos passos:** (1) decisão de Euzébio sobre a convenção operativa (Amb. 9) e edição de H1 §1.1; (2) decisão (K1)/(K3) (Amb. 11); (3) falsificador por classe (NÃO) e levantamento do código (SIM).
