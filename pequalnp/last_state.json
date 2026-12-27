@@ -1,20 +1,20 @@
 {
- "run_at": "2026-12-20T19:21:54+00:00",
+ "run_at": "2026-12-27T03:07:11+00:00",
  "files": {
   "overview": "data/map/overview.b3f9e53cb667.json",
   "plan": "data/plan.43c1768a84bb.json",
   "plan_v2": "data/plan_v2.95b8a1e85377.json",
-  "papers": "data/papers.54b9360ee3a8.json",
-  "news": "data/news/live/index.json?n=1797754207",
+  "papers": "data/papers.fefeb6b1b3c3.json",
+  "news": "data/news/live/index.json?n=1798315376",
   "letters": "data/letters.57590f761c03.json",
   "graveyard": "data/graveyard.7064c2beb142.json"
  },
  "counters": {
-  "checked": 244440,
+  "checked": 294893,
   "conjecture": 16075,
-  "refuted": 43578,
-  "lemmas": 328864,
-  "checked_last_hour": 147,
-  "messages_today": 7914
+  "refuted": 44702,
+  "lemmas": 399806,
+  "checked_last_hour": 196,
+  "messages_today": 415
  }
 }
