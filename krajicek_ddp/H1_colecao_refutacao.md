@@ -29,10 +29,14 @@ dos átomos de `α` — todos os átomos de todos os `α_i` (`i < m`) estão ent
 `τ_N` ficaria fora de `B(p)`)*. Para cada nome `N = ⟨C_1,…,C_ℓ⟩ ∈ Names_M(p)`:
 - `δ_N` := "o número codificado por `⟨ν_G(C_1),…,ν_G(C_ℓ)⟩` é `< m`" — circuito em `M`
   (comparação p-tempo nos bits, `m` fixo) **(P)**;
-- `τ_N` := `⋁_q ( q` codifica atribuição ∧ `Fals(q, (α)_{code(N,q)}) = 1 )`, com `(α)_{code(N,q)}`
-  pelo circuito-projeção PV `D` de `M` espelhado sobre os `a_s` — disjunção (internamente)
-  finita de condições em `Circuit_M(p)` **(P)**. Sentido: `ν_G(τ_N)=1` ⟺
-  `M[G] ⊨ (¬(α)_{ν_G(N)}) ∈ SAT` **(P)**.
+- `τ_N` := o elemento de `B(p)` com representante constante, fixado pela convenção
+  operativa `[τ_N] = 1 ⟺ W_N ≠ ∅` **(decisão de Euzébio, 30/12/2026 — Amb. 9)**;
+  "`EF ⊢ ¬⋀T_f`" é lido no nível dos circuitos representantes. Sentido: `ν_G(τ_N)=1` ⟺
+  `M[G] ⊨ (¬(α)_{ν_G(N)}) ∈ SAT` **(P)**. A disjunção literal `⋁_q ( q` codifica
+  atribuição ∧ `Fals(q, (α)_{code(N,q)}) = 1 )` não é a definição canônica: se existe
+  em `M_0` prova EF de `¬(big-OR)` (tamanho ingênuo `~2^t`) é a questão aberta separada
+  **(Q-τ-lit) (C)**, registrada no backlog (`c-coord-abertos.md`). Os vereditos
+  Q-compactness, no-G, (B) refutada e M.4 refutada valem neste escopo, nível de `B(p)`.
 
 **Semente:** `𝒯 := {¬φ} ∪ { δ_N → τ_N : N ∈ Names } ∪ { C : C ≡ 1 em M }` **(P)**.
 

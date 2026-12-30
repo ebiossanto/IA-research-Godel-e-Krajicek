@@ -1,7 +1,7 @@
-﻿# IA Research: Gödel e Krajíček
+# IA Research: Gödel e Krajíček
 
 **Status:** Notas exploratórias + campanha DD_P com **revisão interna estruturada** (não submetido; não peer review)
-**Última atualização:** 11 de dezembro de 2026
+**Última atualização:** 30 de dezembro de 2026
 
 > **Nota:** Estes trabalhos são estudos de ideias desenvolvidos com ferramentas de
 > inteligência artificial. O autor é um estudante, entusiasta e pesquisador com um
@@ -59,16 +59,19 @@ Q-compactness **fechados (P)**; N.2/N.3, R-α, R-β, H-χ, (∗′_fin) e (Q-aut
 rodadas internas de crítica processadas.
 Resultados principais (todos (P), com logs):
 
-1. **Lacuna verbatim** no passo (5) da prova do Teorema 4 (v4) / Teorema 3 (v5),
-   em **ambas** as versões (F1).
+1. **F1 reclassificado (29/11/2026, INDICE v6.50):** a alegada lacuna no passo (5)
+   da prova do Teorema 4 (v4) / Teorema 3 (v5) **não existe** — passo **válido (i)**
+   com ressalvas abertas r1–r3 (C); ver `krajicek_ddp/F1_REVISAO_2026-11-29.md`. A
+   afirmação anterior de "lacuna verbatim" está retirada.
 2. `Log(M[G]) = Log(M)` no forcing de Kra95/98 — **`(F-b')` refutado** (G1);
    obstrução ZFC à correção via Problema 2.1 (G2).
 3. **Teorema K** (J1): coleção interna impossível; `T_PV+BB+(S2)(S3)(S4)` inconsistente.
 4. **`T_PV+(S4) ⊢ ∀rφ(r)`** (L1): `¬φ` internamente insatisfatível; **C.3 negativa**.
 5. **Canto adversarial** (M): `m` sempre não-padrão (M.0); sem falsificador global
-   (M.1); **`C_{N_s} ≡ ⊥` CONDICIONAL** (M.2 — **sob `q` total**; sob `q` parcial
-   com merge pode falhar → pergunta **Q1** da carta decide; 2ª fonte de
-   não-compactude **se o condicional fechar**).
+   (M.1); **`C_{N_s} ≡ ⊥`** (M.2 — **firme no escopo R1***, INDICE v6.62; fora dele,
+   condicional a `q` total: sob `q` parcial com merge pode falhar → pergunta **Q1**
+   da carta decide o alcance merge/não-padrão; 2ª fonte de não-compactude no escopo
+   R1*).
 6. **Redução da refutação interna de `{C_{N_s}}`** (N): existe ⟺ `Taut(α)` tem prova
    EF interna em `M_0` — dicotomia honesta (C1′).
 7. **`DD_Res ∈ P`** com refutação pura ≤ |π| (C) — resultado próprio **com
@@ -82,7 +85,7 @@ Resultados principais (todos (P), com logs):
    (`krajicek_ddp/CARTA_RESPOSTA_Q2Q4_RECEBIDA.md`: **Q2–Q4 respondidos** —
    constantes **(A✔)**, `(8)` não é condição, leituras (i)–(iii) as
    impressas, Condition 1 = hipótese sobre `M`); **Q1 da carta (semântica de
-   `τ_N`) segue sem resposta** (mantém `M.2` condicional); **01/12: decidido
+   `τ_N`) segue sem resposta** (M.2 firme sob R1*, condicional fora dele); **01/12: decidido
    enviar só agradecimento** (texto pronto em
    `krajicek_ddp/CARTA_AGRADENCIMENTO_ENCERRAMENTO.md` — envio manual pendente).
 

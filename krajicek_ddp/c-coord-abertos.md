@@ -467,3 +467,20 @@ R-α, R-β); `N2_residuals_RA_RB.md` §§0–7 ((∗′), N2.3′); `N3_construc
 `F2_versao_finita.md` §0 ((S1)–(S4), `Ref_P`); `G2_semente_Fsent.md` §2.3;
 Kra95 §4.2 p. 25, §9.4 Teo. 9.4.2 p. 175 (errata 17/07/2025); Kra19 §1.1 p. 12,
 cap. 5 pp. 96–98; [K19] arXiv:2506.20221; [Kra98] §4, Claims 1–2, Teo. 4.1.
+---
+
+## Adendo 30/12/2026 — (Q-τ-lit) registrada (Amb. 9 decidida)
+
+**Decisão de Euzébio (30/12/2026):** H1 §1.1 fixa a convenção operativa de `[τ_N]`
+(elemento de `B(p)` com representante constante, `[τ_N] = 1 ⟺ W_N ≠ ∅`).
+A leitura literal deixa de ser "a outra leitura de H1 §1.1" e passa a ser questão
+aberta separada:
+
+> **(Q-τ-lit) (C).** Existe em `M_0` uma prova EF de `¬(big-OR)`, onde big-OR é a
+> disjunção literal sobre todos os `q`? A prova ingênua custa `~2^t`; se `2^t ∉ M_0`,
+> a própria disjunção pode não estar em `M_0`. Nenhuma prova uniforme/simbólica está
+> exibida e nenhuma obstrução está provada.
+
+Q-compactness, no-G, (B) refutada e M.4 refutada permanecem, com escopo explícito:
+vereditos no nível de `B(p)`. Q1 (semântica de `τ_N` / totalidade de `q` no artigo)
+segue aberta — esta decisão fixa a convenção do dossiê, não substitui Q1.

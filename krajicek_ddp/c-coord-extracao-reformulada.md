@@ -2,7 +2,7 @@
 
 **Data:** 10/12/2026. **Status:** extração reformulada **ABERTA (C)** — com a forma-estudante **IMPOSSÍVEL (P)** e as demais formas sem rota viva. Nada no GitHub; Krajíček não contatado.
 
-**Documentos anteriores:** `c-coord-q-aut.md` (§6 — a extração órfã de premissa); `c-coord-fixar-d.md` (D fixado; (Q-aut) como fato sobre o código α); `c-coord-q-reach.md` (K-equiv exato; N.2/N.3 com (Q-aut) como único travamento); `c-coord-q-compactness.md` (§§1, 5, 6 — o papel da extração na alternativa (A) de H1 §3.3); `c-coord-n2-n3-k1-k3.md` (Teorema G0; (K1) ⟺ (Q-aut)); `c-coord-q-w.md` (o `T_f` de `N_s`; Q-compactness provada); `H1_colecao_refutacao.md` §§1.2–1.3, 2.1–2.2, 3.1–3.3, §4, §5.
+**Documentos anteriores:** `c-coord-q-aut.md` (§6 — a extração órfã de premissa); `c-coord-fixar-d.md` (D fixado; (Q-aut) como fato sobre o código α); `c-coord-q-reach.md` (K-equiv exato; N.2/N.3 com (Q-aut) entre os travamentos — (∗′_fin) e R-β são independentes, v6.74–6.76); `c-coord-q-compactness.md` (§§1, 5, 6 — o papel da extração na alternativa (A) de H1 §3.3); `c-coord-n2-n3-k1-k3.md` (Teorema G0; (K1) ⟺ (Q-aut)); `c-coord-q-w.md` (o `T_f` de `N_s`; Q-compactness provada); `H1_colecao_refutacao.md` §§1.2–1.3, 2.1–2.2, 3.1–3.3, §4, §5.
 
 **Classificação:** **(A)** = afirmação de fonte; **(P)** = leitura própria verificada a partir da fonte; **(C)** = conjectura / questão aberta. Nada marcado (P) aqui é "provado" fora do escopo indicado.
 
@@ -69,6 +69,13 @@ Cada elo está quebrado (`c-coord-q-aut.md` §§2–4, (P)):
 ---
 
 ## 3. A extração reformulada — condicional a (Q-aut) SIM
+
+> **Nota editorial (30/12/2026 — Amb. 11, decisão de Euzébio: (K3) + reformulação (d)).**
+> Nenhuma estipulação (K1) é adotada: (Q-aut) permanece aberta como fato sobre o código
+> `α`, por modelo. Todo enunciado da rota H1 neste documento que invoca autologia deve
+> ser lido com **(Q-aut) SIM como hipótese explícita sobre `α`** — parâmetro declarado
+> do dossiê, não teorema pendente. Os travamentos de N.2/N.3 são três e independentes:
+> (Q-aut), (∗′_fin) e R-β.
 
 ### 3.1 A nova premissa (P)
 
